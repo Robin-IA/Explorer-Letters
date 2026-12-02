@@ -1,11 +1,48 @@
 {
- "built": "20261202161346",
+ "built": "20261202163430",
  "congresses": [
   {
    "number": 105,
    "label": "105th Congress",
    "path": "../Explorer-Congressional-Letters-105/",
-   "samples": [],
+   "samples": [
+    {
+     "thumb": "thumbs/CRT4TRQUWMG6U6S2ZVDWSQORDJWOAYUI.webp",
+     "member": "Henry A. Waxman",
+     "member_id": "W000215",
+     "to": "Dan Burton",
+     "subject": "On Committee Subpoena Procedures \u2014 Representative Waxman to Chairman Burton, 20 February 1997",
+     "date": "1997-02-20",
+     "url": "https://web.archive.org/web/20091202034008id_/henrywaxman.house.gov/uploadedfiles/letter_on_violation_of_agreement_on_issuing_subpoenas.pdf"
+    },
+    {
+     "thumb": "thumbs/6A7YGWSXEMSJV5KXAAQDFTWSBI4Q5XK5.webp",
+     "member": "David Bonior",
+     "member_id": "B000619",
+     "to": "Attorney General Reno",
+     "subject": "On Attacks on Independent Counsel Starr \u2014 Representatives to Attorney General Reno, 17 March 1998",
+     "date": "1998-03-19",
+     "url": "https://web.archive.org/web/20010116080230id_/davidbonior.house.gov/reform/letters/ag319.pdf"
+    },
+    {
+     "thumb": "thumbs/34Y66REQLM4VX3KEJ72BKBNPT3QBEU53.webp",
+     "member": "John McCain",
+     "member_id": "M000303",
+     "to": "Executive Office of the President",
+     "subject": "On Using the Line-Item Veto on Wasteful Spending in the FY1998 Interior Appropriations Bill \u2014 to President Clinton, 28 October 1997",
+     "date": "1997-10-28",
+     "url": "https://web.archive.org/web/20140221130105id_/mccain.senate.gov/public/_cache/files/d598fe60-1e84-4710-9af7-8f02c24a3ae8/102897lettertopresidentclinton00.pdf"
+    },
+    {
+     "thumb": "thumbs/6VAGN5SEWCB3JM4W2WU3ZZYHAQTHJK77.webp",
+     "member": "Conrad Burns",
+     "member_id": "B001126",
+     "to": "Conrad Burns",
+     "subject": "On Locating the VentureStar Launch Complex at Great Falls \u2014 Montana Economic Developers Association to Senator Burns, 28 April 1998",
+     "date": "1998-04-28",
+     "url": "https://web.archive.org/web/20010110223503id_/senate.gov/~burns/letters.pdf"
+    }
+   ],
    "download": "../Explorer-Congressional-Letters-105/data/letters-from-congress-105th.csv",
    "search": true,
    "last_harvest": null
@@ -16,13 +53,40 @@
    "path": "../Explorer-Congressional-Letters-106/",
    "samples": [
     {
-     "thumb": "thumbs/3JQBBGW73GL5ALPHLXLXDIYDPIRXCDLG.webp",
-     "member": "Frank Murkowski",
-     "member_id": "M001085",
-     "to": "The President",
-     "subject": "Pdfs",
-     "date": "2000-03-21",
-     "url": "https://web.archive.org/web/20010110075732id_/murkowski.senate.gov/pdfs/letter_to_the_president.pdf"
+     "thumb": "thumbs/6YFGZH3NOG7BKWEXDDNKDESTRMS2PLOQ.webp",
+     "member": "Henry A. Waxman",
+     "member_id": "W000215",
+     "to": "Dan Burton",
+     "subject": "On the Majority's Proposed Committee Rules \u2014 to Chairman Burton, 5 January 1999",
+     "date": "1999-01-05",
+     "url": "https://web.archive.org/web/20091202034039id_/henrywaxman.house.gov/uploadedfiles/letter_on_the_majoritys_proposed_committee_rules.pdf"
+    },
+    {
+     "thumb": "thumbs/SVXW6PKBJVOXTROQO56GPJ3NVZMXN3QU.webp",
+     "member": "David Bonior",
+     "member_id": "B000619",
+     "to": "Department of State",
+     "subject": "On a Cocaine Seizure Destined for Cuba \u2014 to Secretary Albright, 6 January 1999",
+     "date": "1999-01-06",
+     "url": "https://web.archive.org/web/20010116080204id_/davidbonior.house.gov/reform/letters/99-01-06ltr.pdf"
+    },
+    {
+     "thumb": "thumbs/OXV4NB7XNTRUSPMMVGZAJACNFUDJXKHE.webp",
+     "member": "Samuel Brownback",
+     "member_id": "B000953",
+     "to": "Samuel Brownback",
+     "subject": "On the High School and College Sports Gambling Prohibition Act \u2014 College Coaches to Senator Brownback, 10 March 2000",
+     "date": "2000-03-10",
+     "url": "https://web.archive.org/web/20010112064832id_/brownback.senate.gov/coaches_letter.pdf"
+    },
+    {
+     "thumb": "thumbs/XHZACEC5ISJWJK67JWY75UWBZ4KIJZ4H.webp",
+     "member": "Frank R. Lautenberg",
+     "member_id": "L000123",
+     "to": "United States Senate",
+     "subject": "On Cosponsoring the High-Speed Rail Investment Act \u2014 Dear Colleague, 10 November 1999",
+     "date": "1999-11-10",
+     "url": "https://web.archive.org/web/20001012142532id_/lautenberg.senate.gov/highspeed/letters/sendc111099.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-106/data/letters-from-congress-106th.csv",
@@ -35,40 +99,40 @@
    "path": "../Explorer-Congressional-Letters-107/",
    "samples": [
     {
-     "thumb": "thumbs/OVK7IXE5M5POFKHBOCBYQZVAVO5YYRGH.webp",
-     "member": "Ron Wyden",
-     "member_id": "W000779",
-     "to": "Ambassador Zoellick",
-     "subject": "On Transparency in Trade Proceedings \u2014 to Ambassador Zoellick, 22 March 2002",
-     "date": "2002-03-22",
-     "url": "https://web.archive.org/web/20040124071230id_/wyden.senate.gov/~dorgan/newsroom/extras/lettertoustr.pdf"
+     "thumb": "thumbs/YSMZICYHTU3EZVPAG2MZVAMWXAWGCI7D.webp",
+     "member": "Henry A. Waxman",
+     "member_id": "W000215",
+     "to": "Christopher Shays",
+     "subject": "On Subpoenaing the National Missile Defense Testing Report \u2014 to Representative Shays, 24 January 2001",
+     "date": "2001-01-24",
+     "url": "https://web.archive.org/web/20091202103335id_/henrywaxman.house.gov/uploadedfiles/1_24_01_letter_from_rep._tierney_to_chairman_shays.pdf"
     },
     {
-     "thumb": "thumbs/DAXV2ZLQ64QMQ2W4KWGUL73GZYGZFFXY.webp",
-     "member": "Robert C. \"Bobby\" Scott",
-     "member_id": "S000185",
-     "to": "The President",
-     "subject": "On Religious Employment Discrimination in Faith-Based Programs \u2014 Coalition Against Religious Discrimination to President Bush, 30 January 2001",
-     "date": "2001-01-30",
-     "url": "https://web.archive.org/web/20090226041132id_/bobbyscott.house.gov/legislative/charitable_choice/letter.to.pres.bush.from.coalition.01.30.01.pdf"
+     "thumb": "thumbs/5VVVIWUAF3KZVXUQPL6WABZDCOU4R4NL.webp",
+     "member": "John D. Dingell",
+     "member_id": "D000355",
+     "to": "Department of Justice",
+     "subject": "On Prosecuting Attempted Firearm Purchases Under False Pretenses and the Brady Act \u2014 to Attorney General Ashcroft, 10 July 2001",
+     "date": "2001-07-10",
+     "url": "https://web.archive.org/web/20101010032447id_/dingell.house.gov/documents/letters/ashcroft710.pdf"
     },
     {
-     "thumb": "thumbs/NGQDBEI5CBIL3A4D5JSZ55L7UDNZ45ZR.webp",
-     "member": "Jack Reed",
-     "member_id": "R000122",
-     "to": "The President",
-     "subject": "On Opposing Japan's Expanded Whaling and the Revised Management Scheme \u2014 to President Bush, 9 July 2001",
-     "date": "2001-07-09",
-     "url": "https://web.archive.org/web/20030102220419id_/reed.senate.gov/releases/iwc%20letter%2007-09-01.pdf"
+     "thumb": "thumbs/S572BVHLG5WFVXAZM357PXWMUW2G4P26.webp",
+     "member": "Tom Harkin",
+     "member_id": "H000206",
+     "to": "Charles Hagel",
+     "subject": "On Fully Funding the Federal Share of Special Education Under the IDEA \u2014 Nebraska Legislative Council to Senator Hagel, 25 April 2001",
+     "date": "2001-04-25",
+     "url": "https://web.archive.org/web/20030901184343id_/harkin.senate.gov/disabilities/idea-letters/nebraska-leg-1.pdf"
     },
     {
-     "thumb": "thumbs/OHTE3I42JL6S7APGW7J3K3I36JHYZN2V.webp",
-     "member": "Zoe Lofgren",
-     "member_id": "L000397",
-     "to": "The President",
-     "subject": "On Presidential Intervention at FERC to Address the Western Energy Crisis \u2014 to the President, 30 March 2001",
-     "date": "2001-03-30",
-     "url": "https://web.archive.org/web/20070531000313id_/lofgren.house.gov/cdcd/bush_letter.pdf"
+     "thumb": "thumbs/GUFWFB4V3DQPO6WQ4S7KLIWBKCRDXPYY.webp",
+     "member": "George Radanovich",
+     "member_id": "R000004",
+     "to": "Environmental Protection Agency",
+     "subject": "On Washington Aqueduct Sediment Discharge Permit \u2014 to Administrator Whitman, 11 February 2002",
+     "date": "2002-02-11",
+     "url": "https://web.archive.org/web/20040227165807id_/house.gov/radanovich/press/2002/feb02/021102washingtonaqueductletter.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-107/data/letters-from-congress-107th.csv",
@@ -81,6 +145,15 @@
    "path": "../Explorer-Congressional-Letters-108/",
    "samples": [
     {
+     "thumb": "thumbs/HZQNG5NYW3NFSTOJQQQ5HGUCAQOWKF4P.webp",
+     "member": "Henry A. Waxman",
+     "member_id": "W000215",
+     "to": "Department of Commerce",
+     "subject": "On a Lobbyist-Funded Reception for Assistant Secretary of Commerce Nancy Victory \u2014 to the Commerce Department Inspector General, 29 January 2003",
+     "date": "2003-01-29",
+     "url": "https://web.archive.org/web/20091202085142id_/henrywaxman.house.gov/uploadedfiles/letter_to_commerce_department_ig.pdf"
+    },
+    {
      "thumb": "thumbs/3NT7Z6RI4DNLY4RNRH4PIIKQ2UU57XJR.webp",
      "member": "Charles E. Schumer",
      "member_id": "S000148",
@@ -90,31 +163,22 @@
      "url": "https://web.archive.org/web/20031224232224id_/schumer.senate.gov/schumerwebsite/pressroom/special_reports/special%20counsel%20letter%209-29-03.pdf"
     },
     {
+     "thumb": "thumbs/BYEE62MJ2YMSCM5ZA7UWGPPDIZQBOHWF.webp",
+     "member": "Carl Levin",
+     "member_id": "L000261",
+     "to": "Mr. President",
+     "subject": "On Sharing Intelligence on Suspect Iraqi WMD Sites with UN Inspectors \u2014 to President Bush, 24 January 2003",
+     "date": "2003-01-24",
+     "url": "https://web.archive.org/web/20040225081119id_/levin.senate.gov/newsroom/supporting/2003/012403unletter.pdf"
+    },
+    {
      "thumb": "thumbs/FXTLRL65DV7ZAXEWPEJHDOBLBNVIS3CP.webp",
      "member": "Ron Wyden",
      "member_id": "W000779",
      "to": "Ron Wyden",
      "subject": "On the Health Care that Works for All Americans Act \u2014 American Hospice Foundation to Senator Wyden, 24 January 2003",
      "date": "2003-01-24",
-     "url": "https://web.archive.org/web/20031224222715id_/wyden.senate.gov/leg_issues/letters/american_hospice%20foundation.pdf"
-    },
-    {
-     "thumb": "thumbs/VRWRDHKILCV5CURHFQDEEAEVNFQNRPCE.webp",
-     "member": "John Cornyn",
-     "member_id": "C001056",
-     "to": "Frist And Daschle",
-     "subject": "On Fixing the Judicial Confirmation Process \u2014 the Ten Senate Freshmen to Senators Frist and Daschle, 30 April 2003",
-     "date": "2003-04-30",
-     "url": "https://web.archive.org/web/20040623230902id_/cornyn.senate.gov/doc_archive/jcp/letter%20to%20senators%20frist%20and%20daschle.pdf"
-    },
-    {
-     "thumb": "thumbs/S76PMBD3BFTK5QRGIJF4W2LJSZJWIDGD.webp",
-     "member": "Edward Kennedy",
-     "member_id": "K000105",
-     "to": "Senator Daschle",
-     "subject": "On Support for the National Guard and Reserve Health Benefit Act \u2014 National Guard Association of the United States to Senator Daschle, 10 April 2003",
-     "date": "2003-04-10",
-     "url": "https://web.archive.org/web/20031224232742id_/kennedy.senate.gov/~daschle/pdf/supportletters.pdf"
+     "url": "https://web.archive.org/web/20031225212145id_/senate.gov/~wyden/leg_issues/letters/american_hospice%20foundation.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-108/data/letters-from-congress-108th.csv",
@@ -127,6 +191,33 @@
    "path": "../Explorer-Congressional-Letters-109/",
    "samples": [
     {
+     "thumb": "thumbs/RLRONB6VFZDS467CF3LJ7RKUUX54KZ6G.webp",
+     "member": "Henry A. Waxman",
+     "member_id": "W000215",
+     "to": "Governor of Nebraska",
+     "subject": "On Evidence Against the Canadian Feed Ban Before Reopening the Border to Canadian Cattle \u2014 to Governor Johanns, 5 January 2005",
+     "date": "2005-01-05",
+     "url": "https://web.archive.org/web/20091007125241id_/henrywaxman.house.gov/uploadedfiles/letter_to_governor_johanns.pdf"
+    },
+    {
+     "thumb": "thumbs/Y43DX55KFYA4LNGF44HQXHB3CE23EM75.webp",
+     "member": "Fortney Pete Stark",
+     "member_id": "S000810",
+     "to": "Executive Office of the President",
+     "subject": "On a Timetable for Withdrawing U.S. Troops From Iraq \u2014 to President Bush, 12 January 2005",
+     "date": "2005-01-12",
+     "url": "https://web.archive.org/web/20050214023947id_/house.gov/stark/news/109th/letters/01-12_presbush.pdf"
+    },
+    {
+     "thumb": "thumbs/SWRRU7HL3J3WZ7U5J6S232JI4WAX4FVF.webp",
+     "member": "John D. Dingell",
+     "member_id": "D000355",
+     "to": "Government Accountability Office",
+     "subject": "On a GAO Survey of Covert Propaganda Contracts by Federal Agencies \u2014 to Comptroller General Walker, 11 January 2005",
+     "date": "2005-01-11",
+     "url": "https://web.archive.org/web/20050205100017id_/house.gov/dingell/documents/letters/gao_covert_propaganda.pdf"
+    },
+    {
      "thumb": "thumbs/DEFC454OKMIMJ55YF657R6QYDQUPBXLD.webp",
      "member": "Charles E. Schumer",
      "member_id": "S000148",
@@ -134,33 +225,6 @@
      "subject": "On Reconsidering the Closure of the Camp Pharsalia Corrections Facility \u2014 to Governor Pataki",
      "date": "2005-01-19",
      "url": "https://web.archive.org/web/20050124093441id_/schumer.senate.gov/schumerwebsite/pressroom/letters/011905.pataki.pdf"
-    },
-    {
-     "thumb": "thumbs/4NUABEBWZMCZA7CCHQXLKZ725W36VAYP.webp",
-     "member": "Ron Wyden",
-     "member_id": "W000779",
-     "to": "Department of Commerce",
-     "subject": "On Disclosing the Exporters of U.S. Petroleum Products \u2014 to Secretary Gutierrez, 4 April 2005",
-     "date": "2005-04-04",
-     "url": "https://web.archive.org/web/20050426203331id_/wyden.senate.gov/media/special_feature/04052005_wyden_exports_letter.pdf"
-    },
-    {
-     "thumb": "thumbs/Q2KCKKEYFPX3XQB3PEDGHCFNX5MSXVGX.webp",
-     "member": "Doris O. Matsui",
-     "member_id": "M001163",
-     "to": "Mr. Klein",
-     "subject": "Supportingfiles Cirm Release",
-     "date": "2005-04-28",
-     "url": "https://web.archive.org/web/20050928092016id_/matsui.house.gov/supportingfiles/documents/050427_cirm_letter_release.pdf"
-    },
-    {
-     "thumb": "thumbs/RLBKSIVRQHLJ6U36LT365NXFBIBB4FZU.webp",
-     "member": "Maria Cantwell",
-     "member_id": "C000127",
-     "to": "Executive Office of the President",
-     "subject": "On Releasing the Remaining $101.5 Million in LIHEAP Contingency Funds \u2014 to President Bush, 1 March 2006",
-     "date": "2006-03-01",
-     "url": "https://web.archive.org/web/20060401193007id_/cantwell.senate.gov/news/liheap_winter_release_letter_to_the_president.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-109/data/letters-from-congress-109th.csv",
@@ -173,40 +237,40 @@
    "path": "../Explorer-Congressional-Letters-110/",
    "samples": [
     {
-     "thumb": "thumbs/MNGZ2OAM45RT2X63FXS6BSOVGNT5N2LT.webp",
-     "member": "Joe Courtney",
-     "member_id": "C001069",
-     "to": "John Murtha",
-     "subject": "On Funding Two Virginia-Class Submarines in FY2008 \u2014 to Chairman Murtha, 8 February 2007",
-     "date": "2007-02-08",
-     "url": "https://web.archive.org/web/20070725193546id_/courtney.house.gov/uploadedfiles/2-8-07%20--%20fy08%20murtha%202%20subs%20letter.pdf"
+     "thumb": "thumbs/OGMSNAOIDL5NTSEETIDWUWYC35KLEULJ.webp",
+     "member": "Henry A. Waxman",
+     "member_id": "W000215",
+     "to": "Office of the US Trade Representative",
+     "subject": "On Respecting Thailand's Compulsory License on the AIDS Drug Efavirenz \u2014 to Ambassador Schwab, 10 January 2007",
+     "date": "2007-01-10",
+     "url": "https://web.archive.org/web/20070201012104id_/henrywaxman.house.gov/pdfs/letter_thailand_aids_drug_1.10.07.pdf"
     },
     {
-     "thumb": "thumbs/45NMPW6NQAVTK56HXSQLY3Q4VPX5S6C4.webp",
-     "member": "Ron Wyden",
-     "member_id": "W000779",
-     "to": "Environmental Protection Agency",
-     "subject": "On the Proposed Mobile Source Air Toxics Rule and Gasoline Benzene in the Northwest \u2014 to Administrator Johnson, 12 January 2007",
-     "date": "2007-01-12",
-     "url": "https://web.archive.org/web/20121018144048id_/wyden.senate.gov/download/letter-to-epa-administrator-raising-concerns-about-air-toxin-rules-failure-to-address-benzene-levels?download=1"
+     "thumb": "thumbs/3WSS46YIHORMG6SPCTT4M57KW74PMB3H.webp",
+     "member": "Frank R. Wolf",
+     "member_id": "W000672",
+     "to": "Executive Office of the President",
+     "subject": "On Vigorously Enforcing Laws Against Employers Who Hire Illegal Immigrants \u2014 to President Bush, 29 March 2007",
+     "date": "2007-03-29",
+     "url": "https://web.archive.org/web/20070926231627id_/wolf.house.gov/uploads/potus%20letter%20march%2029%2020071.pdf"
     },
     {
-     "thumb": "thumbs/DEP6VNXQOJZEF2GP7ORDPYMO3QKHROF3.webp",
-     "member": "Chuck Grassley",
-     "member_id": "G000386",
+     "thumb": "thumbs/WVRDWXSKLO7PPO2LCY57AYXYEQXTE7LU.webp",
+     "member": "Barney Frank",
+     "member_id": "F000339",
      "to": "Department of Defense",
-     "subject": "On an Independent Review of Personality Disorder Discharges Across the Armed Forces \u2014 to Secretary Gates, 21 June 2007",
-     "date": "2007-06-21",
-     "url": "https://web.archive.org/web/20101104145223id_/grassley.senate.gov/about/upload/secretary-gates-letter.pdf"
+     "subject": "On the Defense Department's Use of Contractors as Interrogators at Guantanamo and Elsewhere \u2014 to Secretary Gates, 23 January 2007",
+     "date": "2007-01-23",
+     "url": "https://web.archive.org/web/20070205063010id_/house.gov/frank/letter%20to%20gates%20-%20contract%20interrogator%20final.pdf"
     },
     {
-     "thumb": "thumbs/DRCPKXU52QG4DSE7C23RWSQHAREVBYDU.webp",
-     "member": "Sheldon Whitehouse",
-     "member_id": "W000802",
-     "to": "Department of Justice",
-     "subject": "On Making the Joint OPR\u2013OIG Report on the U.S. Attorney Dismissals Public \u2014 to Solicitor General Clement, 30 April 2007",
-     "date": "2007-04-30",
-     "url": "https://web.archive.org/web/20130222124507id_/whitehouse.senate.gov/download/whitehouse-leahy-osg-letter"
+     "thumb": "thumbs/QFJDBKZWD2UUMIU5HRQVMPSXJ7QPOZGP.webp",
+     "member": "Fortney Pete Stark",
+     "member_id": "S000810",
+     "to": "Executive Office of the President",
+     "subject": "On Appointing a Special Envoy for Sri Lanka \u2014 to President Bush, 31 January 2007",
+     "date": "2007-01-31",
+     "url": "https://web.archive.org/web/20070404051530id_/house.gov/stark/news/110th/letters/20070116_srilanka.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-110/data/letters-from-congress-110th.csv",
@@ -228,31 +292,31 @@
      "url": "https://web.archive.org/web/20090724135614id_/grassley.senate.gov/news/upload/letter-from-special-ig-neil-m-barofsky-to-senator-chuck-grassley-4.pdf"
     },
     {
-     "thumb": "thumbs/6CJDDOEA2P5257EO7CK2LGYFESRD4GWN.webp",
-     "member": "Betty McCollum",
-     "member_id": "M001143",
-     "to": "Barack Obama",
-     "subject": "On Making Global Polio Eradication an International Public Health Priority \u2014 to President Obama, 10 February 2009",
-     "date": "2009-02-10",
-     "url": "https://web.archive.org/web/20090625075232id_/mccollum.house.gov/images/stories/february%2010%202009%20-%20%20letter%20-%20mccollum%20to%20president%20obama%20regarding%20global%20polio%20eradication%20initiative.pdf"
+     "thumb": "thumbs/OHS2EGVCJKMFBGIGI4BRPZKTPWGPS33Z.webp",
+     "member": "Henry A. Waxman",
+     "member_id": "W000215",
+     "to": "Governor of California",
+     "subject": "On Letting Local Educational Agencies Decide How to Spend California's State Fiscal Stabilization Funds \u2014 to Governor Schwarzenegger, Secretary Thomas and Superintendent O'Connell, 17 March 2009",
+     "date": "2009-03-17",
+     "url": "https://web.archive.org/web/20090429230611id_/henrywaxman.house.gov/uploadedfiles/delegation_letter_arra_ed_funds.pdf"
     },
     {
-     "thumb": "thumbs/E7EI3S56MBZHJOYTJNBYUMQWYPZMOLZC.webp",
-     "member": "Ron Wyden",
-     "member_id": "W000779",
-     "to": "Harry Reid",
-     "subject": "On Restoring Education and School Construction Funding in the Recovery Act Conference \u2014 to Leader Reid, 11 February 2009",
-     "date": "2009-02-11",
-     "url": "https://web.archive.org/web/20090226062513id_/wyden.senate.gov/newsroom/02112009edufundingletter.pdf"
-    },
-    {
-     "thumb": "thumbs/V4MMGFRBTUEEBT6T3SRE5AEXJEQRADGA.webp",
-     "member": "Ra\u00fal M. Grijalva",
-     "member_id": "G000551",
+     "thumb": "thumbs/X2FEG4NN435EORGYLDIO7NRNM3VXGT3W.webp",
+     "member": "Pedro R. Pierluisi",
+     "member_id": "P000596",
      "to": "Nancy Pelosi",
-     "subject": "On Principles for a Robust Public Health Insurance Option \u2014 Congressional Progressive Caucus to Speaker Pelosi, 5 June 2009",
-     "date": "2009-06-05",
-     "url": "https://web.archive.org/web/20090625021830id_/grijalva.house.gov/uploads/letter%20pelosi%20re%20health%20principles.pdf"
+     "subject": "On Equitable Treatment of the U.S. Territories in SCHIP Reauthorization and Medicaid Matching Rates in the Stimulus \u2014 to Speaker Pelosi, 12 January 2009",
+     "date": "2009-01-12",
+     "url": "https://web.archive.org/web/20090625002442id_/pierluisi.house.gov/pdf/letters/01-12-09-schip-medicaid.pdf"
+    },
+    {
+     "thumb": "thumbs/IYJE2522QZAWF2WJA5NL3US6AUILKUFT.webp",
+     "member": "Frank R. Wolf",
+     "member_id": "W000672",
+     "to": "Department of State",
+     "subject": "On a Policy for Iraq's Ethno-Religious Minorities and a Special Envoy for Human Rights in Iraq \u2014 to Secretary Clinton, 27 January 2009",
+     "date": "2009-01-27",
+     "url": "https://web.archive.org/web/20140202041003id_/wolf.house.gov/sites/wolf.house.gov/files/documents/clinton%20iraqi%20christian%20letter.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-111/data/letters-from-congress-111th.csv",
@@ -274,6 +338,24 @@
      "url": "https://web.archive.org/web/20110311011816id_/grassley.senate.gov/about/upload/judiciary-01-27-11-letter-to-atf-sw-border-strategy.pdf"
     },
     {
+     "thumb": "thumbs/ESK55GRVV4EDWOK74JBB2PYZEEDJNSD5.webp",
+     "member": "Fortney Pete Stark",
+     "member_id": "S000810",
+     "to": "The President, Office of Management and Budget, Paul D. Ryan and Chris Van Hollen",
+     "subject": "On Protecting Children from Poverty in Deficit Reduction \u2014 to President Obama, Director Lew, Chairman Ryan and Ranking Member Van Hollen, 7 January 2011",
+     "date": "2011-01-07",
+     "url": "https://web.archive.org/web/20110116065753id_/stark.house.gov/images/stories/112/letters/20110107childpoverty.pdf"
+    },
+    {
+     "thumb": "thumbs/SIPQ7MUC2FUPX3EO6EJE6EY4ETBM765I.webp",
+     "member": "Sherrod Brown",
+     "member_id": "B000944",
+     "to": "Federal Reserve",
+     "subject": "On TILA's Right of Rescission in Proposed Regulation Z Changes \u2014 to the Federal Reserve Board of Governors, 3 January 2011",
+     "date": "2011-01-03",
+     "url": "https://web.archive.org/web/20121028135209id_/brown.senate.gov/download/letter-to-fed"
+    },
+    {
      "thumb": "thumbs/YRFLTMU6K6OGGOO7ZEKLSMYXSJ6FKHIM.webp",
      "member": "Ron Wyden",
      "member_id": "W000779",
@@ -281,24 +363,6 @@
      "subject": "On Enforcement of Antidumping and Countervailing Duty Evasion \u2014 Customs and Border Protection to Senator Wyden, 11 January 2011",
      "date": "2011-01-11",
      "url": "https://web.archive.org/web/20121018110236id_/wyden.senate.gov/download/letter-from-customs-and-border-patrol-responding-to-ad-cvd-evasion?download=1"
-    },
-    {
-     "thumb": "thumbs/HQGR4NAS5KIKMDCAMW4T4XUXBFXV7IKQ.webp",
-     "member": "Ra\u00fal M. Grijalva",
-     "member_id": "G000551",
-     "to": "The President",
-     "subject": "On Protecting Social Security Ahead of the State of the Union \u2014 to President Obama, 20 January 2011",
-     "date": "2011-01-20",
-     "url": "https://web.archive.org/web/20161223123609id_/grijalva.house.gov/uploads/cpc%20letter%20to%20obama%20on%20social%20security%20and%20state%20of%20the%20union.pdf"
-    },
-    {
-     "thumb": "thumbs/ZEU57MRMPJH5XWXH2RFIFMLWALRMMJWV.webp",
-     "member": "Jerry Moran",
-     "member_id": "M000934",
-     "to": "The President",
-     "subject": "On Comprehensive Deficit Reduction \u2014 to President Obama, 15 March 2011",
-     "date": "2011-03-15",
-     "url": "https://web.archive.org/web/20240910234019id_/moran.senate.gov/public/_cache/files/5/2/5205295c-df70-4d2c-8294-0ce1b2b33f94/bee6e476045363a50141c9302b5290041bd8e3d107d1d4fe8b9d1f942cd656fb.letter-to-president-obama---spending.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-112/data/letters-from-congress-112th.csv",
@@ -311,6 +375,15 @@
    "path": "../Explorer-Congressional-Letters-113/",
    "samples": [
     {
+     "thumb": "thumbs/2JQA5UFG2YY5JRZKAWWRZRTNIF7ZLBBP.webp",
+     "member": "Claire McCaskill",
+     "member_id": "M001170",
+     "to": "The President",
+     "subject": "On Filling Vacant Inspector General Positions \u2014 to President Obama, 24 January 2013",
+     "date": "2013-01-24",
+     "url": "https://web.archive.org/web/20140711074253id_/mccaskill.senate.gov/imo/media/doc/letterpotusigvacancies.pdf"
+    },
+    {
      "thumb": "thumbs/MGVZQ3WAE6WYJTEDWMDYM3GLOI5B3EEY.webp",
      "member": "Chuck Grassley",
      "member_id": "G000386",
@@ -320,31 +393,22 @@
      "url": "https://web.archive.org/web/20130227103343id_/grassley.senate.gov/judiciary/upload/sequester-01-25-13-letter-to-holder-bop-jets-on-sequester.pdf"
     },
     {
-     "thumb": "thumbs/22CTA7JNFUTBL5OZ6K3XWMYJCLXFC4JH.webp",
-     "member": "Ra\u00fal M. Grijalva",
-     "member_id": "G000551",
-     "to": "Salazar",
-     "subject": "On BLM's Sale of Wild Horses to a Kill Buyer \u2014 to Secretary Salazar, 13 February 2013",
-     "date": "2013-02-13",
-     "url": "https://web.archive.org/web/20201210021047id_/grijalva.house.gov/sites/grijalva.house.gov/files/migrated/uploads/wild%20horse%20letter%20to%20salazar.pdf"
+     "thumb": "thumbs/DN6NPNAJRMNJQH4NFQ7O2UZEWN7EM6MM.webp",
+     "member": "Roy Blunt",
+     "member_id": "B000575",
+     "to": "Department of State",
+     "subject": "On the Imprisonment of Saeed Abedini in Iran \u2014 to Secretary Clinton, 15 January 2013",
+     "date": "2013-01-15",
+     "url": "https://web.archive.org/web/20200131083410id_/blunt.senate.gov/imo/media/doc/1-15-13%20letter%20to%20state%20re%20saeed%20abedini.pdf"
     },
     {
-     "thumb": "thumbs/VL6YKTZ3MZBQTYYVZ2EWF6726FBST6HN.webp",
-     "member": "Richard Blumenthal",
-     "member_id": "B001277",
-     "to": "The Vice President",
-     "subject": "On Reforming Gun Laws After the Newtown Shooting \u2014 to Vice President Biden, 11 January 2013",
-     "date": "2013-01-11",
-     "url": "https://web.archive.org/web/20130217162046id_/blumenthal.senate.gov/download/letter-to-biden-about-gun-violence"
-    },
-    {
-     "thumb": "thumbs/6QY6JYXTYAU3FT5ADAUI6UYVDGGRJOR3.webp",
-     "member": "Tammy Baldwin",
-     "member_id": "B001230",
-     "to": "Bureau of Alcohol, Tobacco, Firearms and Explosives",
-     "subject": "On the Alleged Failed Drug-And-Gun Operation in Milwaukee \u2014 to Acting ATF Director Jones, 1 February 2013",
-     "date": "2013-02-01",
-     "url": "https://web.archive.org/web/20160909233624id_/baldwin.senate.gov/imo/media/doc/for%20web%2012.11.13sen%20baldwin%20letter%20to%20atf.%202.1.13.pdf"
+     "thumb": "thumbs/CPZZ2IO4CAINLIAPQA4RUWLANMPJB2L6.webp",
+     "member": "Sherrod Brown",
+     "member_id": "B000944",
+     "to": "Federal Reserve and Office of the Comptroller of the Currency",
+     "subject": "On the Independent Foreclosure Review Settlement \u2014 to Chairman Bernanke and Comptroller Curry, 15 January 2013",
+     "date": "2013-01-15",
+     "url": "https://web.archive.org/web/20130216153054id_/brown.senate.gov/download/letter-to-fed-and-occ"
     }
    ],
    "download": "../Explorer-Congressional-Letters-113/data/letters-from-congress-113th.csv",
@@ -375,6 +439,15 @@
      "url": "https://web.archive.org/web/20161109062254id_/grassley.senate.gov/sites/default/files/judiciary/upload/public%20safety%20officers%20benefits,%2001-12-15,%20letter%20to%20doj,%20fallen%20iowans%20benefits.pdf"
     },
     {
+     "thumb": "thumbs/LSVCUD3P2IMJH6DAPBOKRTO4FTNAPN6D.webp",
+     "member": "Claire McCaskill",
+     "member_id": "M001170",
+     "to": "Mitch McConnell",
+     "subject": "On Rejecting a House Rule Change Affecting Social Security Disability Benefits \u2014 to Leader McConnell, 9 January 2015",
+     "date": "2015-01-09",
+     "url": "https://web.archive.org/web/20161109020019id_/mccaskill.senate.gov/imo/media/doc/lettertomcconnellonhouserulechange.pdf"
+    },
+    {
      "thumb": "thumbs/T4B4JVI4MQWA3TZYJZVNS7IYCJYLSSSA.webp",
      "member": "Ted Cruz",
      "member_id": "C001098",
@@ -382,15 +455,6 @@
      "subject": "On OneVoice and the V15 Campaign in Israel's Elections \u2014 to Secretary Kerry, 29 January 2015",
      "date": "2015-01-29",
      "url": "https://web.archive.org/web/20150206124252id_/cruz.senate.gov/files/documents/letters/20150129_letter_to_secretary_kerry.pdf"
-    },
-    {
-     "thumb": "thumbs/Q3Z7ZF67HB4UPC7RBWUXDC4YCHWJJE26.webp",
-     "member": "Tammy Baldwin",
-     "member_id": "B001230",
-     "to": "Wisconsin Department of Natural Resources",
-     "subject": "On an Environmental Impact Statement for BNSF Railway Track Expansion in La Crosse \u2014 to Secretary Stepp, 6 January 2015",
-     "date": "2015-01-06",
-     "url": "https://web.archive.org/web/20160910070020id_/baldwin.senate.gov/imo/media/doc/12.06.14%20-%20baldwin%20kind%20letter%20to%20widnr%20eis%20request.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-114/data/letters-from-congress-114th.csv",
@@ -421,6 +485,15 @@
      "url": "https://web.archive.org/web/20180926111624id_/rubio.senate.gov/public/_cache/files/657f778e-fe8f-4941-ac3d-7b05838bdf06/24BDAE9E18E78601B20D057FB184364C.letter-to-senator-corker-and-senator-cardin-from-open-russia.pdf"
     },
     {
+     "thumb": "thumbs/ZAT5ANG74GMMUTSQPQBGKU2AQWY4TRUJ.webp",
+     "member": "Jon Tester",
+     "member_id": "T000464",
+     "to": "Department of Veterans Affairs",
+     "subject": "On the Veterans Choice Program in Montana \u2014 to Secretary McDonald and, jointly, Health Net CEO Jay Gellert, 5 January 2017",
+     "date": "2017-01-05",
+     "url": "https://web.archive.org/web/20170131092605id_/tester.senate.gov/files/letters/healthnet%201_5_17.pdf"
+    },
+    {
      "thumb": "thumbs/5FS6O5GRD4M353NF7QJYZE7SW4YRAQGW.webp",
      "member": "Tammy Baldwin",
      "member_id": "B001230",
@@ -428,15 +501,6 @@
      "subject": "On Conflicts of Interest Among Cabinet Nominees \u2014 to President-Elect Trump, 10 January 2017",
      "date": "2017-01-10",
      "url": "https://web.archive.org/web/20170111233851id_/baldwin.senate.gov/imo/media/doc/letter%20to%20peotus%20trump%20cabinet%20conflict%20of%20interest.pdf"
-    },
-    {
-     "thumb": "thumbs/LWDQYDKPNCJOJH4YEOK5UAINBSHPRZSH.webp",
-     "member": "Edward J. Markey",
-     "member_id": "M000133",
-     "to": "President-elect Trump",
-     "subject": "On Philippine President Duterte's Government \u2014 to President-elect Trump, 4 January 2017",
-     "date": "2017-01-04",
-     "url": "https://web.archive.org/web/20180923030214id_/markey.senate.gov//imo/media/doc/2016-01-04-senator%20markey-letter-president-elect-trump-philippines.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-115/data/letters-from-congress-115th.csv",
