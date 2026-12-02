@@ -405,7 +405,6 @@ function fullTextSection(query, run) {
     status.textContent = (total
       ? `${num(total)} letters contain “${query.trim()}”, across ${ix.present} Congresses.`
       : `No letter’s text contains “${query.trim()}”.`)
-      + ' About two thirds of letters have readable text; scans are read by OCR.'
       + (missing ? ` ${missing} Congresses are not searchable by text yet.` : '');
     let next = 0;
     const page = async () => {

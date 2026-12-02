@@ -142,7 +142,11 @@ body.searching .searchbox { margin: 1rem 0 0; }
 .congress .bar i { display: block; height: 100%; background: var(--blue); }
 .congress .acts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.2rem; margin-top: 1.3rem; font-size: 1.35rem; font-weight: 500; }
 .congress .soon { color: var(--faint); font-weight: 400; }
-.congress.missing { opacity: .6; border-left-color: var(--hair); }
+/* Not opacity: it drags otherwise-AA-compliant text below threshold
+   (--muted 5.9:1 -> 2.6:1, --red-deep 13.1:1 -> 4.1:1 at .6; explorer-checks
+   #1448, axe color-contrast). The border-left already signals "missing". */
+.congress.missing { border-left-color: var(--hair); }
+.congress.missing .nm, .congress.missing .dt { color: var(--muted); }
 .totals { margin: 2rem 0 0; color: var(--muted); font-size: 1.3rem; }
 
 /* By topic: the vocabulary as a tree, alphabetical at every level. */
@@ -333,7 +337,7 @@ footer p.updated { margin: 0 0 1em; }
     </section>
   </main>
   <footer><div class="wrap">
-    <p class="updated">Last updated: <time datetime="2026-12-01T17:55-05:00">December 1, 2026, 5:55 PM EST</time>.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-01T19:20-05:00">December 1, 2026, 7:20 PM EST</time>.</p>
     <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
     and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
     Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
@@ -348,6 +352,6 @@ footer p.updated { margin: 0 0 1em; }
   </div>
 </footer>
 </div>
-<script type="module" src="hub.js?v=20261201175516"></script>
+<script type="module" src="hub.js?v=20261201192035"></script>
 </body>
 </html>
