@@ -1,5 +1,5 @@
 {
- "built": "20261201211716",
+ "built": "20261201232152",
  "congresses": [
   {
    "number": 105,
@@ -44,7 +44,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-105/data/letters-from-congress-105th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 106,
@@ -89,7 +90,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-106/data/letters-from-congress-106th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 107,
@@ -134,7 +136,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-107/data/letters-from-congress-107th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 108,
@@ -179,7 +182,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-108/data/letters-from-congress-108th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 109,
@@ -224,7 +228,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-109/data/letters-from-congress-109th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 110,
@@ -269,7 +274,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-110/data/letters-from-congress-110th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 111,
@@ -286,13 +292,13 @@
      "url": "https://web.archive.org/web/20090724135614id_/grassley.senate.gov/news/upload/letter-from-special-ig-neil-m-barofsky-to-senator-chuck-grassley-4.pdf"
     },
     {
-     "thumb": "thumbs/RDXU3LISITLZHRQZNTMVFM6EL7L3WK26.webp",
+     "thumb": "thumbs/OHS2EGVCJKMFBGIGI4BRPZKTPWGPS33Z.webp",
      "member": "Henry A. Waxman",
      "member_id": "W000215",
-     "to": "Ken Salazar",
-     "subject": "On Deferring Oil and Gas Lease Sales on Public Lands Proposed for Wilderness Protection \u2014 to Secretaries Salazar and Vilsack, 5 February 2009",
-     "date": "2009-02-05",
-     "url": "https://web.archive.org/web/20090325160333id_/stark.house.gov/images/stories/111/letters/020509oildrilling.pdf"
+     "to": "Governor of California",
+     "subject": "On Letting Local Educational Agencies Decide How to Spend California's State Fiscal Stabilization Funds \u2014 to Governor Schwarzenegger, Secretary Thomas and Superintendent O'Connell, 17 March 2009",
+     "date": "2009-03-17",
+     "url": "https://web.archive.org/web/20090429230611id_/henrywaxman.house.gov/uploadedfiles/delegation_letter_arra_ed_funds.pdf"
     },
     {
      "thumb": "thumbs/X2FEG4NN435EORGYLDIO7NRNM3VXGT3W.webp",
@@ -314,7 +320,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-111/data/letters-from-congress-111th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 112,
@@ -331,13 +338,13 @@
      "url": "https://web.archive.org/web/20110311011816id_/grassley.senate.gov/about/upload/judiciary-01-27-11-letter-to-atf-sw-border-strategy.pdf"
     },
     {
-     "thumb": "thumbs/JGGPH55ZUGBEP43C6VJBE7RKRTHX72U2.webp",
+     "thumb": "thumbs/ESK55GRVV4EDWOK74JBB2PYZEEDJNSD5.webp",
      "member": "Fortney Pete Stark",
      "member_id": "S000810",
-     "to": "Government Accountability Office",
-     "subject": "On a GAO Investigation of Sexual Violence in Immigration Detention \u2014 to Comptroller General Dodaro, 4 January 2011",
-     "date": "2011-01-04",
-     "url": "https://web.archive.org/web/20120416145700id_/quigley.house.gov/images/stories/010512_gao_detention_letter.pdf"
+     "to": "The President, Office of Management and Budget, Paul D. Ryan and Chris Van Hollen",
+     "subject": "On Protecting Children from Poverty in Deficit Reduction \u2014 to President Obama, Director Lew, Chairman Ryan and Ranking Member Van Hollen, 7 January 2011",
+     "date": "2011-01-07",
+     "url": "https://web.archive.org/web/20110116065753id_/stark.house.gov/images/stories/112/letters/20110107childpoverty.pdf"
     },
     {
      "thumb": "thumbs/SIPQ7MUC2FUPX3EO6EJE6EY4ETBM765I.webp",
@@ -359,7 +366,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-112/data/letters-from-congress-112th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 113,
@@ -394,17 +402,18 @@
      "url": "https://web.archive.org/web/20200131083410id_/blunt.senate.gov/imo/media/doc/1-15-13%20letter%20to%20state%20re%20saeed%20abedini.pdf"
     },
     {
-     "thumb": "thumbs/3QBXZPJVAOEFWJAYIH45TIVFAY6NAMAR.webp",
-     "member": "Ra\u00fal M. Grijalva",
-     "member_id": "G000551",
-     "to": "Office of Management and Budget",
-     "subject": "On Mental Health Program Funding \u2014 to Deputy Director Zients, 10 January 2013",
-     "date": "2013-01-10",
-     "url": "https://web.archive.org/web/20130302185605id_/alceehastings.house.gov/images/stories/pdfs/mental_health_programs_letter_-_1.10.13.pdf"
+     "thumb": "thumbs/CPZZ2IO4CAINLIAPQA4RUWLANMPJB2L6.webp",
+     "member": "Sherrod Brown",
+     "member_id": "B000944",
+     "to": "Federal Reserve and Office of the Comptroller of the Currency",
+     "subject": "On the Independent Foreclosure Review Settlement \u2014 to Chairman Bernanke and Comptroller Curry, 15 January 2013",
+     "date": "2013-01-15",
+     "url": "https://web.archive.org/web/20130216153054id_/brown.senate.gov/download/letter-to-fed-and-occ"
     }
    ],
    "download": "../Explorer-Congressional-Letters-113/data/letters-from-congress-113th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 114,
@@ -449,7 +458,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-114/data/letters-from-congress-114th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 115,
@@ -484,17 +494,18 @@
      "url": "https://web.archive.org/web/20170131092605id_/tester.senate.gov/files/letters/healthnet%201_5_17.pdf"
     },
     {
-     "thumb": "thumbs/AV4Z3PCQ7S4C2VYLRQVU7TEFAVALEXPJ.webp",
+     "thumb": "thumbs/5FS6O5GRD4M353NF7QJYZE7SW4YRAQGW.webp",
      "member": "Tammy Baldwin",
      "member_id": "B001230",
-     "to": "The Speaker of the House",
-     "subject": "On Defunding Planned Parenthood \u2014 to Speaker Ryan, 6 January 2017",
-     "date": "2017-01-06",
-     "url": "https://web.archive.org/web/20201028135307id_/menendez.senate.gov/imo/media/doc/lettertoryan.pdf"
+     "to": "The President",
+     "subject": "On Conflicts of Interest Among Cabinet Nominees \u2014 to President-Elect Trump, 10 January 2017",
+     "date": "2017-01-10",
+     "url": "https://web.archive.org/web/20170111233851id_/baldwin.senate.gov/imo/media/doc/letter%20to%20peotus%20trump%20cabinet%20conflict%20of%20interest.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-115/data/letters-from-congress-115th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 116,
@@ -511,22 +522,22 @@
      "url": "https://web.archive.org/web/20190501133105id_/warren.senate.gov/imo/media/doc/2019.01.07%20letter%20to%20oig%20re%20dol%20child%20labor%20nprm.pdf"
     },
     {
-     "thumb": "thumbs/PWYE5NA7LJIINZFLY4XJRUVYADZBE55F.webp",
+     "thumb": "thumbs/O6RBVA3MRYFCPZZQ23IWMLI2TDULYAZU.webp",
      "member": "Marco Rubio",
      "member_id": "R000595",
-     "to": "Department of Health and Human Services",
-     "subject": "On the Separate Payment for Abortion Coverage \u2014 to Secretary Azar, 8 January 2019",
+     "to": "Governor of Florida",
+     "subject": "On Florida State Agencies During the Federal Government Shutdown \u2014 to Governor DeSantis, 8 January 2019",
      "date": "2019-01-08",
-     "url": "https://web.archive.org/web/20200116125028id_/lankford.senate.gov/imo/media/doc/abortion%20surcharge%20letter%201.8.19.pdf"
+     "url": "https://web.archive.org/web/20190319150428id_/rubio.senate.gov/public/_cache/files/fa3f30b2-9c5b-4acc-bfeb-6e6c44b8ae9f/6F3240E1246FCE9A4625FF355032E43B.19.01.08-mr-letter-to-gov-desantis-re-citrus-block-grant.pdf"
     },
     {
-     "thumb": "thumbs/CIVOQYFINS4DXUJ2JZMSAFMKBBD7AITJ.webp",
+     "thumb": "thumbs/SLWVR4K27ILQ5W5NDMBNQACQOPBVBLOE.webp",
      "member": "Michael F. Bennet",
      "member_id": "B001267",
-     "to": "Department of the Interior",
-     "subject": "On Lengthening the Comment Period for the Arctic Refuge Oil and Gas Leasing Impact Statement \u2014 to Acting Secretary Bernhardt, 8 January 2019",
-     "date": "2019-01-08",
-     "url": "https://web.archive.org/web/20200120122432id_/cantwell.senate.gov/imo/media/doc/01092019%20anwr%20letter%20to%20bernhardt.pdf"
+     "to": "The White House",
+     "subject": "On the Government Shutdown's Effect on Wildfire Preparedness \u2014 to President Trump, 14 January 2019",
+     "date": "2019-01-14",
+     "url": "https://web.archive.org/web/20200114050000id_/bennet.senate.gov/public/_cache/files/8/7/876f4002-c757-40b5-8c6b-06385514d0c9/25E7E3378E90A53697F61C0AEB4BFA48.2019-1-11-bennet-merkley-shutdown-fire-letter.pdf"
     },
     {
      "thumb": "thumbs/KOVLAS3KQTINEZDQYSZGFDZ6GNEQRFHG.webp",
@@ -539,7 +550,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-116/data/letters-from-congress-116th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 117,
@@ -556,13 +568,13 @@
      "url": "https://web.archive.org/web/20210113124413id_/rubio.senate.gov/public/_cache/files/831d2006-b4c9-4931-a222-11ced40714d3/1BEC095117A5E11990E4411458B101AF.01.12.21-smr-letter-to-president-elect-joe-biden-on-stimulus-checks-2-.pdf"
     },
     {
-     "thumb": "thumbs/KDVCFE3AGHFN4PQOOXSNMBGL7RR3FLNR.webp",
+     "thumb": "thumbs/T6AYCEQFHOUW7PDD3666OAZ55U2QGVUU.webp",
      "member": "Elizabeth Warren",
      "member_id": "W000817",
      "to": "Department of Health and Human Services",
-     "subject": "On COVID-19 Vaccine Distribution \u2014 to HHS Secretary Azar, 11 January 2021",
+     "subject": "On Funding Community Organizations for the COVID-19 Response in Underserved Communities \u2014 to Secretary Azar, 11 January 2021",
      "date": "2021-01-11",
-     "url": "https://web.archive.org/web/20210121043736id_/baldwin.senate.gov/imo/media/doc/011121%20vaccine%20distribution%20letter%20final%20signed.pdf"
+     "url": "https://web.archive.org/web/20210120201543id_/warren.senate.gov/imo/media/doc/2021.01.11%20letter%20to%20hhs%20re%20funds%20for%20underserved%20communities_v2.pdf"
     },
     {
      "thumb": "thumbs/UNUKXYZBAMJKDQC72B6THSJD4W5NHGO4.webp",
@@ -584,7 +596,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-117/data/letters-from-congress-117th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 118,
@@ -610,13 +623,13 @@
      "url": "https://web.archive.org/web/20230106054254id_/rubio.senate.gov/public/_cache/files/65897086-f246-437a-b317-8b421bb21164/C586CEDB5B3B934F04BFBD9188B0C167.01.05.23---rubio-letter-to-dhs---migrant-landings-in-florida-keys.pdf"
     },
     {
-     "thumb": "thumbs/AZBVI4BO6L2GW3MGHT5CC7MWA7RHGPI5.webp",
+     "thumb": "thumbs/UOTUP3SBQY3BZT27IPIPVFP3XRDUPSZ7.webp",
      "member": "Michael F. Bennet",
      "member_id": "B001267",
-     "to": "Office of Management and Budget",
-     "subject": "On Federal Housing Prices for Wildland Firefighters \u2014 to Director Young, 18 January 2023",
-     "date": "2023-01-18",
-     "url": "https://web.archive.org/web/20230123071053id_/daines.senate.gov/wp-content/uploads/2023/01/omb-firefighter-housing-policies-letter.pdf"
+     "to": "Department of Homeland Security",
+     "subject": "On Extending Temporary Protected Status for Venezuela \u2014 to Secretary Mayorkas, 23 January 2023",
+     "date": "2023-01-23",
+     "url": "https://web.archive.org/web/20230206165146id_/bennet.senate.gov/public/_cache/files/e/8/e86ff048-1d4e-4eab-b7fd-3e1c9d4dc445/9798E1BA0A9D404D6BB13DD086E1A507.tps-venezuela-letter-1.23.23.pdf"
     },
     {
      "thumb": "thumbs/DCEOV375RNGU3XBFOKHE7A52SQLOX3GY.webp",
@@ -629,7 +642,8 @@
     }
    ],
    "download": "../Explorer-Congressional-Letters-118/data/letters-from-congress-118th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   },
   {
    "number": 119,
@@ -646,35 +660,36 @@
      "url": "https://web.archive.org/web/20250108025030id_/warren.senate.gov/imo/media/doc/letter_to_mrpetehegseth.pdf"
     },
     {
-     "thumb": "thumbs/I7WSZT6CORUVK5AOQJ57I3UOQGHAOBMD.webp",
+     "thumb": "thumbs/XKKDHRNQECGOUASNGDPBUS5NFKYCRKFA.webp",
      "member": "Julia Brownley",
      "member_id": "B001285",
-     "to": "Department of the Interior and Fish and Wildlife Service",
-     "subject": "On Opposing Delisting of the Grizzly Bear \u2014 to Secretary Haaland and Director Williams, 8 January 2025",
-     "date": "2025-01-08",
-     "url": "https://web.archive.org/web/20250130124123id_/booker.senate.gov/imo/media/doc/1825lettertofwsongrizzlyesadecision.pdf"
+     "to": "Office of Management and Budget and National Economic Council",
+     "subject": "On Funding Paused by the January 20 Executive Order \u2014 to Acting Director Vaeth and Director Hassett, 27 January 2025",
+     "date": "2025-01-27",
+     "url": "https://web.archive.org/web/20250729010306id_/juliabrownley.house.gov/wp-content/uploads/2025/05/hoyer-eo-projects-letter-to-omb-nec-signed-ii-1.27.2558491-1-1.pdf"
     },
     {
-     "thumb": "thumbs/LPKLITCSNVIKNLZCAOEJRBQXKS7WRGD3.webp",
+     "thumb": "thumbs/POG3MEKFFHS4RX7XPEC2QIM74FLCBKTD.webp",
      "member": "Adam B. Schiff",
      "member_id": "S001150",
      "to": "The President",
-     "subject": "On Supporting California's Request for a Major Disaster Declaration \u2014 to President Biden, 8 January 2025",
-     "date": "2025-01-08",
-     "url": "https://web.archive.org/web/20250307155125id_/valadao.house.gov/uploadedfiles/letter-to-president-re-major-disaster-declaration-la-fires-2025.pdf"
+     "subject": "On Inviting the President-Elect to Tour the Los Angeles Wildfire Damage \u2014 to President-Elect Trump, 13 January 2025",
+     "date": "2025-01-13",
+     "url": "https://web.archive.org/web/20250124173311id_/schiff.senate.gov/wp-content/uploads/2025/01/1-13-25-ca-member-letter-invite-donald-trump-to-visit-la-fires-1.pdf"
     },
     {
-     "thumb": "thumbs/JTZZE273IEUMG4WADU4UH5S2CPUOS2UW.webp",
+     "thumb": "thumbs/CEJNR6TD2WZRZB74J2B3GWJHZL6YIQGT.webp",
      "member": "Mark R. Warner",
      "member_id": "W000805",
      "to": "John Thune and Mike Crapo",
-     "subject": "On Bipartisan Tax and Budget Reform Before the TCJA Expires \u2014 to Majority Leader Thune and Chairman Crapo, 9 January 2025",
+     "subject": "On Bipartisan Tax and Debt Ceiling Negotiations \u2014 to Majority Leader Thune and Chairman Crapo, 9 January 2025",
      "date": "2025-01-09",
-     "url": "https://web.archive.org/web/20250113044054id_/kaine.senate.gov/imo/media/doc/deficit_and_tax_hikes_letter_january_2025.pdf"
+     "url": "https://web.archive.org/web/20250111070836id_/warner.senate.gov/public/_cache/files/7/6/7604b5a9-2b08-4da6-b771-abafc2867cb2/d566f4ae7cd32915b9442ed4f21dc33070ab31d8adf473b36d46232052e07464.tcja-final-letter.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-119/data/letters-from-congress-119th.csv",
-   "search": true
+   "search": true,
+   "last_harvest": null
   }
  ]
 }
