@@ -162,6 +162,50 @@ let HUB = null;
 const INDEXES = new Map();   // number -> index.json, or {failed}
 const SEARCHES = new Map();  // number -> Promise of search.json
 
+// Shared dataviz tokens (#42): the same categorical palette as topics.html,
+// one SVG helper (hub.js otherwise only builds HTML nodes with el()), and a
+// single shared tooltip element for every chart on this page.
+const SERIES_COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)',
+                        'var(--series-5)', 'var(--series-6)', 'var(--series-7)'];
+const OTHER_COLOR = 'var(--series-other)';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) node.setAttribute(k, v);
+  return node;
+}
+let TOOLTIP = null;
+function tooltip() {
+  if (!TOOLTIP) {
+    TOOLTIP = el('div', { id: 'tooltip', hidden: true });
+    document.body.append(TOOLTIP);
+  }
+  return TOOLTIP;
+}
+function showTooltip(x, y, kids) {
+  fill(tooltip(), kids);
+  tooltip().style.left = `${x + 14}px`;
+  tooltip().style.top = `${y + 14}px`;
+  tooltip().hidden = false;
+}
+function hideTooltip() { if (TOOLTIP) TOOLTIP.hidden = true; }
+function tooltipRow(color, label, value) {
+  return el('div', {}, el('span', { class: 'key', style: `background:${color}` }),
+    el('span', { class: 'val' }, `${value} `), el('span', { class: 'lbl' }, label));
+}
+function attachSegTooltip(node, label, color, html) {
+  const show = evt => {
+    const [x, y] = evt.type === 'focus'
+      ? (r => [r.left, r.top])(node.getBoundingClientRect()) : [evt.clientX, evt.clientY];
+    showTooltip(x, y, html);
+  };
+  node.addEventListener('pointermove', show);
+  node.addEventListener('pointerenter', show);
+  node.addEventListener('focus', show);
+  node.addEventListener('pointerleave', hideTooltip);
+  node.addEventListener('blur', hideTooltip);
+}
+
 const base = c => c.path.endsWith('/') ? c.path : `${c.path}/`;
 const stampOf = n => (INDEXES.get(n) || {}).stamp || '';
 const congressLink = (c, qs = '') => `${base(c)}${qs ? `?${qs}` : ''}`;
@@ -872,11 +916,182 @@ function partyLine(parties) {
   return keep.join(', ');
 }
 
+// A member's own letter topics over time (#42): the same controlled topic
+// vocabulary as topics.html (kind=topic, read from the vocabulary tree, never
+// a letter's named organizations/offices/members -- #1636's "about what
+// letters are about, not who or what they name" rule applies here too), one
+// stacked bar per Congress they wrote in. Pulled client-side from each
+// Congress's own payload/member/<id>.json (already fetched cross-origin by
+// letterUrl() for search), so no new build step or JSON artifact is needed.
+const TIMELINE_TOP_N = 6;
+
+function topicLabelSet() {
+  const out = new Set();
+  const walk = nodes => { for (const n of nodes || []) { if (n.kind === 'topic') out.add(n.label); walk(n.children); } };
+  walk(TREE);
+  return out;
+}
+
+async function memberTopicTimeline(p) {
+  await ensureTermIds();
+  const labels = topicLabelSet();
+  const congresses = [...p.terms].filter(([, n]) => n > 0).map(([c]) => c)
+    .filter(c => { const idx = INDEXES.get(c.number); return idx && !idx.failed; })
+    .sort((a, b) => a.number - b.number);
+  const perCongress = new Map();
+  await Promise.all(congresses.map(async c => {
+    const idx = INDEXES.get(c.number);
+    const cols = idx.columns || [];
+    const ci = Object.fromEntries(cols.map((name, i) => [name, i]));
+    const key = `${c.number}/${p.id}`;
+    if (!MEMBER_FILES.has(key)) {
+      MEMBER_FILES.set(key, fetch(`${base(c)}${idx.data_base || 'payload/member/'}${encodeURIComponent(p.id)}.json?v=${stampOf(c.number)}`)
+        .then(r => (r.ok ? r.json() : [])).catch(() => []));
+    }
+    const rows = (await MEMBER_FILES.get(key)) || [];
+    const counts = new Map();
+    const seenKeys = new Set();
+    let total = 0;
+    for (const row of rows) {
+      if (row[ci.direction] === 'received') continue;   // a copy on a recipient's page, #352
+      const k = row[ci.key];
+      if (seenKeys.has(k)) continue;
+      seenKeys.add(k);
+      total += 1;
+      for (const t of String(row[ci.topics] || '').split(/[;,]/).map(s => s.trim()).filter(Boolean)) {
+        if (labels.has(t)) counts.set(t, (counts.get(t) || 0) + 1);
+      }
+    }
+    perCongress.set(c.number, { total, counts });
+  }));
+  const overall = new Map();
+  for (const { counts } of perCongress.values()) {
+    for (const [t, n] of counts) overall.set(t, (overall.get(t) || 0) + n);
+  }
+  const top = [...overall.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, TIMELINE_TOP_N).map(([t]) => t);
+  return { congresses: congresses.map(c => c.number), perCongress, top };
+}
+
+function ordinalOf(n) {
+  const idx = INDEXES.get(n);
+  return (idx && idx.congress && idx.congress.ordinal) || `${n}th`;
+}
+
+function buildTimelineChart(congresses, perCongress, top) {
+  const svg = svgEl('svg', { role: 'img' });
+  const maxTotal = Math.max(1, ...congresses.map(n => (perCongress.get(n) || {}).total || 0));
+  const W = Math.max(420, congresses.length * 64 + 100);
+  const H = 260, padL = 44, padB = 32, padT = 10, padR = 10;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const bw = Math.min(40, plotW / congresses.length - 10);
+  const gap = (plotW / congresses.length) - bw;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.setAttribute('aria-label',
+    `Letters by topic, one bar per Congress, top ${top.length} topics plus Other.`);
+
+  const ticks = maxTotal <= 5 ? maxTotal : 4;
+  for (let i = 0; i <= ticks; i += 1) {
+    const v = Math.round((maxTotal / ticks) * i);
+    const y = padT + plotH * (1 - v / maxTotal);
+    svg.append(svgEl('line', { x1: padL, x2: W - padR, y1: y, y2: y, stroke: 'var(--gridline)', 'stroke-width': 1 }));
+    const t = svgEl('text', { x: padL - 8, y: y + 4, 'text-anchor': 'end', class: 'axis-label' });
+    t.textContent = v;
+    svg.append(t);
+  }
+
+  congresses.forEach((n, i) => {
+    const row = perCongress.get(n) || { total: 0, counts: new Map() };
+    const x = padL + i * (bw + gap) + gap / 2;
+    let stacked = 0;
+    top.forEach((topic, si) => {
+      const c = row.counts.get(topic) || 0;
+      if (!c) return;
+      const segH = (c / maxTotal) * plotH;
+      const rect = svgEl('rect', {
+        class: 'bar-seg', x, y: padT + plotH - (stacked + c / maxTotal) * plotH,
+        width: bw, height: Math.max(segH - 2, 0), fill: SERIES_COLORS[si],
+        tabindex: '0', role: 'img',
+        'aria-label': `${topic}, ${ordinalOf(n)} Congress: ${num(c)} letters`,
+      });
+      attachSegTooltip(rect, topic, SERIES_COLORS[si],
+        [tooltipRow(SERIES_COLORS[si], topic, num(c)),
+          el('div', { class: 'lbl' }, `${ordinalOf(n)} Congress`)]);
+      svg.append(rect);
+      stacked += c / maxTotal;
+    });
+    const used = top.reduce((s, t) => s + (row.counts.get(t) || 0), 0);
+    const other = Math.max(row.total - used, 0);
+    if (other > 0) {
+      const segH = (other / maxTotal) * plotH;
+      const orect = svgEl('rect', {
+        class: 'bar-seg', x, y: padT + plotH - (stacked + other / maxTotal) * plotH,
+        width: bw, height: Math.max(segH - 2, 0), fill: OTHER_COLOR,
+        tabindex: '0', role: 'img',
+        'aria-label': `Other topics, ${ordinalOf(n)} Congress: ${num(other)} letters`,
+      });
+      attachSegTooltip(orect, 'Other topics', OTHER_COLOR,
+        [tooltipRow(OTHER_COLOR, 'Other topics', num(other)),
+          el('div', { class: 'lbl' }, `${ordinalOf(n)} Congress`)]);
+      svg.append(orect);
+    }
+    const lbl = svgEl('text', { x: x + bw / 2, y: H - padB + 18, 'text-anchor': 'middle', class: 'axis-label' });
+    lbl.textContent = ordinalOf(n);
+    svg.append(lbl);
+  });
+  return svg;
+}
+
+function buildTimelineTable(congresses, perCongress, top) {
+  return el('table', {},
+    el('caption', {}, 'Letters by topic, one row per Congress (top topics plus Other).'),
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, ''),
+      ...top.map(t => el('th', { scope: 'col' }, t)),
+      el('th', { scope: 'col' }, 'Other'), el('th', { scope: 'col' }, 'Total'))),
+    el('tbody', {}, ...congresses.map(n => {
+      const row = perCongress.get(n) || { total: 0, counts: new Map() };
+      const used = top.reduce((s, t) => s + (row.counts.get(t) || 0), 0);
+      return el('tr', {}, el('th', { scope: 'row' }, `${ordinalOf(n)} Congress`),
+        ...top.map(t => el('td', {}, num(row.counts.get(t) || 0))),
+        el('td', {}, num(Math.max(row.total - used, 0))), el('td', {}, num(row.total)));
+    })));
+}
+
+function renderMemberTimeline(p, node) {
+  memberTopicTimeline(p).then(({ congresses, perCongress, top }) => {
+    if (!congresses.length || !top.length) {
+      fill(node, el('p', { class: 'small' }, 'Not enough letters with a recognized topic to chart.'));
+      return;
+    }
+    const chartWrap = el('div', { class: 'mt-chart-wrap' },
+      el('div', { class: 'legend', role: 'list' },
+        ...top.map((t, i) => el('span', { class: 'key', role: 'listitem' },
+          el('span', { class: 'swatch', style: `background:${SERIES_COLORS[i]}` }), t)),
+        el('span', { class: 'key', role: 'listitem' },
+          el('span', { class: 'swatch', style: `background:${OTHER_COLOR}` }), 'Other topics')),
+      buildTimelineChart(congresses, perCongress, top));
+    const tableWrap = el('div', { class: 'table-wrap', hidden: true },
+      buildTimelineTable(congresses, perCongress, top));
+    const toggle = el('button', { type: 'button', class: 'view-toggle', 'aria-pressed': 'false' }, 'View as table');
+    toggle.addEventListener('click', () => {
+      const asTable = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(asTable));
+      toggle.textContent = asTable ? 'View as chart' : 'View as table';
+      chartWrap.hidden = asTable;
+      tableWrap.hidden = !asTable;
+    });
+    fill(node, chartWrap, tableWrap, el('div', { class: 'mt-foot' }, toggle));
+  });
+}
+
 function showPerson(id) {
   const p = everyMember().find(x => x.id === id);
   const out = $('#results');
   if (!p) { fill(out, el('p', { class: 'status' }, 'No member with that ID in these Congresses.')); return; }
   const back = el('a', { href: '?view=by-member' }, '← By member');
+  const timelineBody = el('div', { class: 'mt-chart-wrap status' }, 'Loading their letter topics over time…');
   fill(out, el('section', { class: 'members-sec' },
     el('p', { class: 'secnote' }, back),
     el('div', { class: 'person' },
@@ -890,7 +1105,10 @@ function showPerson(id) {
       el('div', { class: 'chips' }, ...[...p.terms].reverse().map(([c, n]) =>
         el('a', { href: congressLink(c, `member=${encodeURIComponent(p.id)}`),
                   title: `${p.name} in the ${(INDEXES.get(c.number).congress || {}).ordinal} Congress` },
-          `${(INDEXES.get(c.number).congress || {}).ordinal || c.number} · ${num(n)}`))))));
+          `${(INDEXES.get(c.number).congress || {}).ordinal || c.number} · ${num(n)}`)))),
+    p.letters ? el('div', { class: 'member-timeline' },
+      el('h3', {}, 'Letter topics over time'), timelineBody) : null));
+  if (p.letters) renderMemberTimeline(p, timelineBody);
 }
 
 function showMembers(find, sort) {

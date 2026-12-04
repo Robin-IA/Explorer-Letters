@@ -20,6 +20,12 @@
   --hair: #e6dfd8;
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
+  /* Dataviz: the same categorical palette as topics.html (#42), re-validated
+     there against this site's own surface -- see that page's :root comment. */
+  --series-1: #1f6feb; --series-2: #d4a017; --series-3: #0fae92;
+  --series-4: #d9541f; --series-5: #a8459e; --series-6: #7fa31f;
+  --series-7: #8f2a35; --series-other: #9a9490;
+  --chart-surface: #fcfcfb; --gridline: #e6dfd8; --axis: #c3c2b7;
 }
 html { font-size: 10px; -webkit-text-size-adjust: 100%; }
 *, *::before, *::after { box-sizing: border-box; }
@@ -186,6 +192,28 @@ body.searching .searchbox { margin: 1rem 0 0; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .chips a { border: 1px solid var(--blue-tint); background: var(--blue-tint); border-radius: 999px; padding: .1rem .9rem; font-size: 1.25rem; white-space: nowrap; }
 .chips a:hover { border-color: var(--blue); text-decoration: none; }
+
+/* A member's letter topics over time (#42): the same stacked-bar chart as
+   topics.html, scoped to one person, reusing its class names and tokens. */
+.member-timeline { margin-top: 1.6rem; }
+.member-timeline h3 { font: 1.9rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.mt-chart-wrap { background: var(--chart-surface); border: 1px solid var(--hair); border-radius: 6px; padding: 1.6rem; overflow-x: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; font-size: 1.3rem; color: var(--muted); margin: 0 0 1.2rem; }
+.legend .key { display: inline-flex; align-items: center; gap: .6rem; }
+.legend .swatch { width: 1.2rem; height: 1.2rem; border-radius: 2px; flex: none; }
+.bar-seg { cursor: pointer; }
+.bar-seg:hover, .bar-seg:focus-visible { filter: brightness(1.08); outline: none; }
+.axis-label { font-size: 1.2rem; fill: var(--muted); }
+.mt-foot { display: flex; justify-content: flex-end; margin-top: 1rem; }
+.view-toggle { font-size: 1.3rem; color: var(--blue); background: none; border: 1px solid var(--hair); border-radius: 4px; padding: .5rem 1rem; }
+.view-toggle[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue); }
+.table-wrap table { font-size: 1.3rem; }
+.table-wrap th, .table-wrap td { padding: .6rem .8rem; border-bottom: 1px solid var(--hair); text-align: right; }
+.table-wrap th:first-child, .table-wrap td:first-child { text-align: left; }
+#tooltip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: .8rem 1rem; border-radius: 4px; font-size: 1.3rem; line-height: 1.4; max-width: 28rem; z-index: 20; }
+#tooltip .val { font-weight: 700; font-size: 1.5rem; }
+#tooltip .lbl { color: #d9d4d2; }
+#tooltip .key { display: inline-block; width: 1.4rem; height: .3rem; border-radius: 2px; margin-right: .5rem; vertical-align: middle; }
 .group { margin: 0 0 2.6rem; background: var(--panel); border: 1px solid var(--hair); border-radius: 8px; padding: 1.4rem 1.8rem; }
 .group:empty { display: none; }
 /* Collapsible per-Congress results (#1523), the same <details>/<summary>
@@ -344,7 +372,7 @@ footer p.updated { margin: 0 0 1em; }
     </section>
   </main>
   <footer><div class="wrap">
-    <p class="updated">Last updated: <time datetime="2026-12-04T13:31-05:00">December 4, 2026, 1:31 PM EST</time>.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-04T14:56-05:00">December 4, 2026, 2:56 PM EST</time>.</p>
     <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
     and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
     Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
@@ -359,6 +387,6 @@ footer p.updated { margin: 0 0 1em; }
   </div>
 </footer>
 </div>
-<script type="module" src="hub.js?v=20261204133149"></script>
+<script type="module" src="hub.js?v=20261204145640"></script>
 </body>
 </html>
