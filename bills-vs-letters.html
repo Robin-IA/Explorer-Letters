@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year in Review: Top 10 Topic Tracker · Letters from Congress</title>
+<meta name="description" content="Ten topics, traced from members' letters to their own bills in the 119th Congress.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227; --gold-tint: #f8f1dc;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; text-align: left; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+p { margin: 0; }
+table { border-collapse: collapse; width: 100%; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.masthead { background: var(--red); color: #fff; }
+.masthead .wrap { padding-top: 1.6rem; padding-bottom: 1.6rem; display: flex; align-items: baseline; gap: 1.6rem; flex-wrap: wrap; }
+.masthead a { color: #fff; }
+.masthead .home { font: 1.8rem/1 var(--serif); font-weight: 700; }
+.masthead nav { font-size: 1.4rem; opacity: .9; }
+.masthead nav a { text-decoration: underline; text-underline-offset: 2px; }
+
+main { padding: 3.2rem 0 6.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 1.2rem; }
+.caveat { max-width: 72ch; background: var(--red-tint); border: 1px solid var(--hair); border-left: 4px solid var(--red); border-radius: 4px; padding: 1.2rem 1.6rem; font-size: 1.35rem; color: var(--ink); margin-bottom: 3.2rem; }
+.caveat strong { color: var(--red-deep); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: 1.6rem; margin-bottom: 3.2rem; }
+.topic-card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 1.8rem; cursor: pointer; }
+.topic-card:hover { border-color: var(--blue); }
+.topic-card[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-tint); }
+.topic-card h2 { font: 1.7rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .8rem; }
+.topic-card .stat { display: flex; justify-content: space-between; font-size: 1.3rem; color: var(--muted); padding: .2rem 0; }
+.topic-card .stat b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.detail { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem; }
+.detail h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .4rem; }
+.detail .sub { color: var(--muted); margin-bottom: 2rem; }
+.detail table { font-size: 1.35rem; }
+.detail th, .detail td { padding: .9rem 1rem; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+.detail th.n, .detail td.n { text-align: right; font-variant-numeric: tabular-nums; width: 8rem; }
+.detail .bills { font-size: 1.25rem; }
+.detail .bills li { margin-bottom: .3rem; }
+.detail .bills .role { color: var(--muted); }
+.empty { color: var(--faint); padding: 2.4rem; text-align: center; }
+
+footer.site { border-top: 1px solid var(--hair); padding: 2.4rem 0; font-size: 1.2rem; color: var(--faint); margin-top: 4.8rem; }
+</style>
+</head>
+<body>
+<div class="masthead">
+  <div class="wrap">
+    <a class="home" href="./">Letters from Congress</a>
+    <nav><a href="./">All Congresses</a> &middot; <a href="patterns.html">Patterns</a> &middot; Year in Review</nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1 class="title">Year in Review: Top 10 Topic Tracker</h1>
+  <p class="lede">Ten topics from members' own letters, followed through to their own bills in the
+    119th Congress (2025&ndash;26).</p>
+  <p class="caveat"><strong>A letter and a bill here are not cause and effect.</strong> This only shows that
+    the same member, in the same Congress, wrote a letter about a topic <em>and</em> put their name on a bill
+    Congress itself filed under that same subject. It doesn't say the bill answers the letter, or came from it.
+    Every bill links to its real page on congress.gov so you can check for yourself.</p>
+
+  <div class="grid" id="grid" role="list"></div>
+
+  <section class="detail" id="detail" aria-live="polite">
+    <p class="empty">Pick a topic above to see which members wrote letters about it and also have a
+      matching bill this Congress.</p>
+  </section>
+
+  <footer class="site">
+    Letters come from this project's own topic list, the same one <a href="topics.html">Topics over time</a>
+    and the <a href="knowledge-graph.html">knowledge graph</a> use. Bills and their subjects come from
+    the Library of Congress's <a href="https://api.congress.gov/">congress.gov API</a>, current as of when
+    this page was last built.
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var grid = document.getElementById("grid");
+  var detail = document.getElementById("detail");
+  var DATA = null;
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  fetch("bills-vs-letters.json").then(function (r) {
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function (data) {
+    DATA = data;
+    renderGrid();
+  }).catch(function (err) {
+    grid.innerHTML = '<p class="empty">Could not load this page’s data (' + escapeHtml(err.message) + ").</p>";
+  });
+
+  function renderGrid() {
+    grid.innerHTML = "";
+    Object.keys(DATA.topics).forEach(function (topic) {
+      var row = DATA.topics[topic];
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "topic-card";
+      card.setAttribute("role", "listitem");
+      card.setAttribute("aria-pressed", "false");
+      card.innerHTML =
+        "<h2>" + escapeHtml(topic) + "</h2>" +
+        '<div class="stat"><span>Letters</span><b>' + row.letters_total + "</b></div>" +
+        '<div class="stat"><span>Members who wrote in</span><b>' + row.members_with_letters + "</b></div>" +
+        '<div class="stat"><span>Also have a matching bill</span><b>' + row.members_aligned + "</b></div>";
+      card.addEventListener("click", function () {
+        Array.prototype.forEach.call(grid.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+        card.setAttribute("aria-pressed", "true");
+        renderDetail(topic, row);
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function renderDetail(topic, row) {
+    if (!row.members.length) {
+      detail.innerHTML = "<h2>" + escapeHtml(topic) + "</h2><p class=\"sub\">Policy area: " +
+        escapeHtml(row.policy_area) + "</p><p class=\"empty\">Nobody who wrote a letter about this topic " +
+        "also has a matching bill yet.</p>";
+      return;
+    }
+    var rows = row.members.map(function (m) {
+      var chamber = m.chamber === "sen" ? "Senate" : "House";
+      var bills = m.bills.map(function (b) {
+        // A bare title search drowns in noise for common words ("Act",
+        // "SPARKS" as a plain word); quoting it as an exact phrase plus
+        // "Congress" cuts that down a lot. For a long descriptive title
+        // (bills with no short name get a full sentence instead), quote
+        // only the first few words -- the whole sentence as an exact
+        // phrase almost never matches how anyone actually writes about it.
+        var words = b.title.split(/\s+/).slice(0, 8).join(" ");
+        var newsUrl = "https://news.google.com/search?q=" +
+          encodeURIComponent('"' + words + '" Congress') + "&hl=en-US&gl=US";
+        return "<li><a href=\"" + b.url + "\" target=\"_blank\" rel=\"noopener\">" +
+          escapeHtml(b.type) + " " + escapeHtml(b.number) + "</a>: " + escapeHtml(b.title) +
+          " <span class=\"role\">(" + b.role + ", " + escapeHtml(b.date || "") + ")</span>" +
+          " &middot; <a href=\"" + newsUrl + "\" target=\"_blank\" rel=\"noopener\">In the news</a></li>";
+      }).join("");
+      return "<tr><td>" + escapeHtml(m.name) + "<br><span class=\"sub\" style=\"font-size:1.2rem\">" +
+        chamber + (m.party ? " · " + escapeHtml(m.party) : "") + (m.state ? " · " + escapeHtml(m.state) : "") +
+        "</span></td><td class=\"n\">" + m.letters + "</td><td><ul class=\"bills\">" + bills + "</ul></td></tr>";
+    }).join("");
+    detail.innerHTML =
+      "<h2>" + escapeHtml(topic) + "</h2>" +
+      "<p class=\"sub\">Policy area: " + escapeHtml(row.policy_area) + " &middot; " +
+      row.members_aligned + " of " + row.members_with_letters + " members who wrote in also have a matching bill</p>" +
+      "<table><thead><tr><th>Member</th><th class=\"n\">Letters</th><th>Matching bills</th></tr></thead><tbody>" +
+      rows + "</tbody></table>";
+  }
+})();
+</script>
+</body>
+</html>

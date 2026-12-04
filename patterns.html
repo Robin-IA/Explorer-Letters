@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patterns · Letters from Congress</title>
-<meta name="description" content="Two ways to see the corpus as a whole: what members' letters have been about over time, and how members and topics connect.">
+<meta name="description" content="Two ways to see everything at once: what members' letters have been about over time, and how members and topics connect.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root {
@@ -26,12 +26,28 @@ h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
 p { margin: 0; }
 
 .wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
-.masthead { background: var(--red); color: #fff; }
-.masthead .wrap { padding-top: 1.6rem; padding-bottom: 1.6rem; display: flex; align-items: baseline; gap: 1.6rem; flex-wrap: wrap; }
-.masthead a { color: #fff; }
-.masthead .home { font: 1.8rem/1 var(--serif); font-weight: 700; }
-.masthead nav { font-size: 1.4rem; opacity: .9; }
-.masthead nav a { text-decoration: underline; text-underline-offset: 2px; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+
+/* Masthead: the same bar as the home page and every Congress's explorer,
+   so moving between them reads as one site (#1636). */
+header.bar { background: #2c2c2c; color: #fff; position: relative; }
+header.bar::after { content: ""; display: block; height: 12px;
+  background: linear-gradient(180deg, var(--blue) 0 4px, var(--red) 4px 8px, var(--gold) 8px 12px); }
+header.bar .wrap { min-height: 5.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; flex-wrap: wrap; }
+header.bar a { color: #fff; }
+header.bar a.brand { display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; font-weight: 500; }
+header.bar a.brand:hover { text-decoration: none; }
+header.bar nav { display: flex; gap: 2rem; font-size: 1.35rem; margin-left: auto; }
+header.bar a.dl { display: block; line-height: 0; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.25); }
+header.bar a.dl img { display: block; height: 3.2rem; width: auto; }
+header.bar nav a { opacity: .9; }
+header.bar nav a:hover { opacity: 1; }
+@media (max-width: 700px) {
+  header.bar nav { display: none; }
+  header.bar a.dl { padding-left: 0; border-left: 0; }
+  header.bar a.dl img { height: 2.6rem; }
+}
 
 main { padding: 3.2rem 0 6.4rem; }
 h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
@@ -46,20 +62,29 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 .card .go { margin-top: auto; align-self: flex-start; font-weight: 700; border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; }
 .card .go:hover { background: var(--blue-tint); text-decoration: none; }
 
-footer.site { border-top: 1px solid var(--hair); padding: 2.4rem 0; font-size: 1.2rem; color: var(--faint); margin-top: 4.8rem; }
+footer { background: var(--red-deep); color: #f3e6e8; font-size: 1.3rem; padding: 2.4rem 0 3rem; }
+footer a { color: #fff; text-decoration: underline; }
+footer p + p { margin-top: 1em; }
 </style>
 </head>
 <body>
-<div class="masthead">
+<div class="page">
+<header class="bar">
   <div class="wrap">
-    <a class="home" href="./">Letters from Congress</a>
-    <nav><a href="./">All Congresses</a> &middot; Patterns</nav>
+    <a class="brand" href="https://archive.org/" title="Internet Archive">
+      <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
+      <span>Internet Archive</span>
+    </a>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html" aria-current="page">Patterns</a><a href="./?view=about">About</a></nav>
+    <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
+      <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
+    </a>
   </div>
-</div>
+</header>
 <main class="wrap">
   <h1 class="title">Patterns</h1>
-  <p class="lede">Two ways to look at the corpus as a whole, rather than one letter or one member at a time.
-    Both start from the same topic list this project uses to file every letter.</p>
+  <p class="lede">Two ways to look at everything at once, instead of one letter or one member at a time.
+    Both start from the same topic list we use to file every letter.</p>
 
   <div class="cards">
     <div class="card">
@@ -88,13 +113,32 @@ footer.site { border-top: 1px solid var(--hair); padding: 2.4rem 0; font-size: 1
         against it.</p>
       <a class="go" href="knowledge-graph.html">Open the knowledge graph &rarr;</a>
     </div>
+
+    <div class="card">
+      <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="4" y="30" width="8" height="14" fill="var(--blue)"/><rect x="16" y="22" width="8" height="22" fill="var(--blue)"/>
+        <path d="M30 44 L30 20 L38 20 L38 44 Z" fill="var(--gold)"/>
+        <path d="M30 20 L34 8 L38 20 Z" fill="var(--gold)"/>
+        <rect x="26" y="44" width="16" height="2" fill="var(--gold)"/>
+      </svg>
+      <h2>Year in Review: Top 10 Topic Tracker</h2>
+      <p>Ten topics from members' own letters, followed through to their own bills in the 119th Congress.
+        Not a claim that one caused the other &mdash; a real, linked connection you can check yourself.</p>
+      <a class="go" href="bills-vs-letters.html">Open the tracker &rarr;</a>
+    </div>
   </div>
 
-  <footer class="site">
-    Both pages are built from the same letters and the same controlled topic list
-    (<code>vocabulary/terms.csv</code>, kind <code>topic</code> only) &mdash; never a member's name, an
-    organization, or an office. Every number traces back to real, archived letters.
-  </footer>
-</main>
+  </main>
+<footer><div class="wrap">
+  <!-- last-updated -->
+  <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
+  and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
+  Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.</p>
+  <p>All three pages here use the same list of topics &mdash; never a member's name, a
+  company, or an office. Every number comes from real, archived letters.</p>
+  <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+</div></footer>
+</div>
 </body>
 </html>
