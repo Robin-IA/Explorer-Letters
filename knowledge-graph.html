@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge graph (prototype) · Letters from Congress</title>
+<meta name="description" content="A graph of which members have written about which topics. Prototype.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  /* Two node kinds only -- member and topic -- so color plus shape (circle
+     vs diamond) carries identity; no CVD validator run needed for a
+     two-way categorical split, but the pair is still a high-contrast
+     brand blue/red, consistent with topics.html's palette. */
+  --node-member: #2c5aa0; --node-member-dim: #9db3d6;
+  --node-topic: #b23a1f; --node-topic-dim: #dba79a;
+  --edge: #c7beb5;
+  --chart-surface: #fcfcfb; --gridline: #e6dfd8;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+p { margin: 0; }
+table { border-collapse: collapse; width: 100%; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.masthead { background: var(--red); color: #fff; }
+.masthead .wrap { padding-top: 1.6rem; padding-bottom: 1.6rem; display: flex; align-items: baseline; gap: 1.6rem; flex-wrap: wrap; }
+.masthead a { color: #fff; }
+.masthead .home { font: 1.8rem/1 var(--serif); font-weight: 700; }
+.masthead nav { font-size: 1.4rem; opacity: .9; }
+.masthead nav a { text-decoration: underline; text-underline-offset: 2px; }
+
+main { padding: 3.2rem 0 6.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 1.2rem; }
+.caveat { max-width: 72ch; background: var(--red-tint); border: 1px solid var(--hair); border-left: 4px solid var(--red); border-radius: 4px; padding: 1.2rem 1.6rem; font-size: 1.35rem; color: var(--ink); margin-bottom: 3.2rem; }
+.caveat strong { color: var(--red-deep); }
+
+.card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem; margin-bottom: 2.4rem; }
+.card h2 { font: 1.9rem/1.3 var(--serif); font-weight: 700; margin-bottom: 1.6rem; }
+
+.controls { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.search-wrap { position: relative; flex: 1 1 32rem; max-width: 42rem; }
+#search { width: 100%; padding: .9rem 1.2rem; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
+#search-results { position: absolute; top: 100%; left: 0; right: 0; background: var(--panel); border: 1px solid var(--hair); border-top: none; border-radius: 0 0 4px 4px; max-height: 26rem; overflow: auto; z-index: 5; }
+#search-results button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding: .8rem 1.2rem; border: 0; background: none; font-size: 1.4rem; }
+#search-results button:hover, #search-results button:focus-visible { background: var(--blue-tint); }
+#search-results .kind { color: var(--muted); font-size: 1.2rem; }
+.view-toggle, .reset-btn { font-size: 1.3rem; color: var(--blue); background: none; border: 1px solid var(--hair); border-radius: 4px; padding: .7rem 1.2rem; }
+.view-toggle[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; font-size: 1.3rem; color: var(--muted); margin-bottom: 1.6rem; }
+.legend .key { display: inline-flex; align-items: center; gap: .6rem; }
+.legend .swatch { width: 1.3rem; height: 1.3rem; flex: none; }
+.legend .swatch.member { border-radius: 50%; background: var(--node-member); }
+.legend .swatch.topic { background: var(--node-topic); transform: rotate(45deg); }
+
+.graph-scroll { overflow: hidden; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
+#graph { display: block; width: 100%; height: auto; cursor: grab; }
+#graph:active { cursor: grabbing; }
+.node-topic { fill: var(--node-topic); }
+.node-member { fill: var(--node-member); }
+.node-dim.node-topic { fill: var(--node-topic-dim); }
+.node-dim.node-member { fill: var(--node-member-dim); }
+.node-label { font-size: 1.5rem; fill: var(--ink); pointer-events: none; }
+.node-label.dim { fill: var(--faint); }
+.edge { stroke: var(--edge); fill: none; }
+.edge.hi { stroke: var(--ink); stroke-opacity: .55; }
+.node-ring:hover, .node-ring:focus-visible { outline: none; }
+
+#tooltip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: .8rem 1rem; border-radius: 4px; font-size: 1.3rem; line-height: 1.4; max-width: 30rem; z-index: 20; }
+#tooltip .ttl { font-weight: 700; }
+#tooltip .sub { color: #d9d4d2; font-size: 1.2rem; }
+
+.table-wrap table { font-size: 1.3rem; }
+.table-wrap th, .table-wrap td { padding: .7rem 1rem; border-bottom: 1px solid var(--hair); text-align: left; }
+.table-wrap td.n, .table-wrap th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap caption { text-align: left; font-size: 1.3rem; color: var(--muted); margin-bottom: .8rem; }
+
+.graph-empty { color: var(--faint); font-size: 1.4rem; padding: 2.4rem; text-align: center; }
+footer.site { border-top: 1px solid var(--hair); padding: 2.4rem 0; font-size: 1.2rem; color: var(--faint); }
+.proto-flag { display: inline-block; background: var(--gold); color: var(--ink); font-size: 1.1rem; font-weight: 700; padding: .2rem .7rem; border-radius: 3px; vertical-align: middle; margin-left: .8rem; }
+</style>
+</head>
+<body>
+<div class="masthead">
+  <div class="wrap">
+    <a class="home" href="./">Letters from Congress</a>
+    <nav><a href="./">All Congresses</a> &middot; Knowledge graph</nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1 class="title">Knowledge graph<span class="proto-flag">Prototype</span></h1>
+  <p class="lede">Which members have written or signed letters about which topics, using the same
+    topic list as <a href="topics.html">Topics over time</a>.</p>
+  <p class="caveat"><strong>This shows who wrote about a topic &mdash; not what they said.</strong> A line
+    means a member wrote or signed a letter about that topic. It doesn't say whether they were for it,
+    against it, or just raised it. Click a name to see the real letters behind it.
+    (See <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/issues/43">issue #43</a>.)</p>
+
+  <section class="card" aria-labelledby="graph-h">
+    <h2 id="graph-h">Members and topics</h2>
+    <div class="controls">
+      <div class="search-wrap">
+        <label for="search" class="sr-only" style="position:absolute;left:-9999px;">Search a member or topic</label>
+        <input type="text" id="search" placeholder="Search a member or a topic (e.g. “Pelosi”, “Opioids”)" autocomplete="off">
+        <div id="search-results" role="listbox" hidden></div>
+      </div>
+      <button type="button" class="reset-btn" id="reset-btn">Reset</button>
+      <button type="button" class="view-toggle" id="toggle-table" aria-pressed="false">View as table</button>
+    </div>
+    <p class="legend" role="list">
+      <span class="key"><span class="swatch member"></span> Member (circle)</span>
+      <span class="key"><span class="swatch topic"></span> Topic (diamond)</span>
+      <span style="color:var(--faint)">Bigger shapes mean more letters. Search for a name or topic to zoom in,
+        or click "Reset" to go back to the most common topics.</span>
+    </p>
+    <div class="graph-scroll">
+      <svg id="graph" viewBox="0 0 960 640" role="img" aria-label="Loading the knowledge graph…"></svg>
+      <p id="graph-status" class="graph-empty" hidden>Loading&hellip;</p>
+    </div>
+    <div class="table-wrap" id="table-view" hidden></div>
+  </section>
+
+  <footer class="site">
+    Built from the same letters and topic list as <a href="topics.html">Topics over time</a>. A letter
+    is only counted once, even if it's posted on more than one page. Members and topics with very few
+    letters are left out to keep the graph readable.
+  </footer>
+</main>
+
+<div id="tooltip" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var svg = document.getElementById("graph");
+  var statusEl = document.getElementById("graph-status");
+  var tooltip = document.getElementById("tooltip");
+  var searchInput = document.getElementById("search");
+  var searchResults = document.getElementById("search-results");
+  var resetBtn = document.getElementById("reset-btn");
+  var toggleBtn = document.getElementById("toggle-table");
+  var tableWrap = document.getElementById("table-view");
+  var W = 960, H = 640;
+
+  var DATA = null;          // {members, topics, edges}
+  var memberList = [];      // [[id, rec]]
+  var topicList = [];       // [[label, count]]
+  var edgesByMember = {};   // id -> [[topic, weight]]
+  var edgesByTopic = {};    // label -> [[id, weight]]
+
+  var OVERVIEW_TOPICS = 8;
+  var OVERVIEW_MEMBERS_PER_TOPIC = 3;
+  var FOCUS_MAX_NEIGHBORS = 40;
+
+  function setStatus(msg) {
+    if (msg) { statusEl.hidden = false; statusEl.textContent = msg; svg.setAttribute("aria-label", msg); }
+    else { statusEl.hidden = true; }
+  }
+
+  fetch("knowledge-graph.json").then(function (r) {
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function (data) {
+    DATA = data;
+    memberList = Object.keys(data.members).map(function (id) { return [id, data.members[id]]; });
+    topicList = Object.keys(data.topics).map(function (t) { return [t, data.topics[t]]; });
+    data.edges.forEach(function (e) {
+      var id = e[0], topic = e[1], w = e[2];
+      (edgesByMember[id] = edgesByMember[id] || []).push([topic, w]);
+      (edgesByTopic[topic] = edgesByTopic[topic] || []).push([id, w]);
+    });
+    renderOverview();
+  }).catch(function (err) {
+    setStatus("Could not load the graph data (" + err.message + ").");
+  });
+
+  function topicRec(label) { return { kind: "topic", id: label, label: label, letters: DATA.topics[label] || 0 }; }
+  function memberRec(id) {
+    var m = DATA.members[id];
+    return { kind: "member", id: id, label: m.name, letters: m.letters, party: m.party, chamber: m.chamber, state: m.state };
+  }
+
+  function buildOverviewGraph() {
+    var topics = topicList.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, OVERVIEW_TOPICS);
+    var nodes = {}, links = [];
+    topics.forEach(function (t) {
+      var label = t[0];
+      nodes[label] = topicRec(label);
+      var members = (edgesByTopic[label] || []).slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, OVERVIEW_MEMBERS_PER_TOPIC);
+      members.forEach(function (pair) {
+        var id = pair[0];
+        nodes[id] = nodes[id] || memberRec(id);
+        links.push({ source: id, target: label, w: pair[1] });
+      });
+    });
+    return { nodes: Object.keys(nodes).map(function (k) { return nodes[k]; }), links: links };
+  }
+
+  function buildFocusGraph(kind, key) {
+    var nodes = {}, links = [];
+    var center = kind === "topic" ? topicRec(key) : memberRec(key);
+    nodes[center.id] = center;
+    var neigh = (kind === "topic" ? edgesByTopic[key] : edgesByMember[key]) || [];
+    neigh = neigh.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, FOCUS_MAX_NEIGHBORS);
+    neigh.forEach(function (pair) {
+      var otherKey = pair[0], w = pair[1];
+      var rec = kind === "topic" ? memberRec(otherKey) : topicRec(otherKey);
+      nodes[rec.id] = rec;
+      links.push({ source: kind === "topic" ? otherKey : key, target: kind === "topic" ? key : otherKey, w: w });
+    });
+    return { nodes: Object.keys(nodes).map(function (k) { return nodes[k]; }), links: links, center: center.id };
+  }
+
+  // The overview is several topic hubs sharing some of the same members --
+  // a force simulation has no concept of "this member belongs near this
+  // topic" and just pulls everything toward one shared center, which is
+  // what kept overlapping no matter how hard repulsion pushed back. This
+  // places every topic on its own ring position, then each member in a
+  // small arc next to whichever of its topics it's most tied to -- a
+  // member shared with another topic still draws a line there, but only
+  // has to find room in one neighborhood, not fight the whole graph for
+  // space in the middle.
+  function clusterLayout(graph) {
+    var topicNodes = graph.nodes.filter(function (n) { return n.kind === "topic"; });
+    var memberNodes = graph.nodes.filter(function (n) { return n.kind === "member"; });
+    var byId = {}; graph.nodes.forEach(function (n) { byId[n.id] = n; });
+
+    var nT = topicNodes.length;
+    var topicGap = 150;
+    var topicRingRadius = Math.max(220, (nT * topicGap) / (2 * Math.PI));
+    topicNodes.forEach(function (n, i) {
+      var a = (i / nT) * Math.PI * 2 - Math.PI / 2;
+      n.x = Math.cos(a) * topicRingRadius;
+      n.y = Math.sin(a) * topicRingRadius;
+      n._anchorAngle = a;
+    });
+
+    // Each member sits near its single strongest topic link in this graph.
+    var bestTopic = {};
+    graph.links.forEach(function (l) {
+      var cur = bestTopic[l.source];
+      if (!cur || l.w > cur.w) bestTopic[l.source] = { topic: l.target, w: l.w };
+    });
+    var groups = {};
+    memberNodes.forEach(function (n) {
+      var t = (bestTopic[n.id] || {}).topic;
+      (groups[t] = groups[t] || []).push(n);
+    });
+    Object.keys(groups).forEach(function (topicLabel) {
+      var anchor = byId[topicLabel];
+      if (!anchor) return;
+      var members = groups[topicLabel];
+      var satRadius = 95;
+      var spread = Math.min(Math.PI * 0.85, 0.5 * members.length);
+      members.forEach(function (n, i) {
+        var a = members.length > 1
+          ? anchor._anchorAngle - spread / 2 + spread * (i / (members.length - 1))
+          : anchor._anchorAngle;
+        n.x = anchor.x + Math.cos(a) * satRadius;
+        n.y = anchor.y + Math.sin(a) * satRadius;
+      });
+    });
+
+    // A short relaxation pass mops up anything still too close (a member
+    // shared by two adjacent topic clusters, mainly) without undoing the
+    // cluster structure above. The minimum distance accounts for label
+    // width, not just shape size -- a 15px label reads much further than
+    // the diamond or circle under it, and two labels can still collide
+    // even when their shapes don't touch.
+    var all = graph.nodes;
+    for (var pass = 0; pass < 40; pass++) {
+      for (var i = 0; i < all.length; i++) {
+        for (var j = i + 1; j < all.length; j++) {
+          var a = all[i], b = all[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+          var minD = sizeFor(a) + sizeFor(b) + labelHalfWidth(a) + labelHalfWidth(b) + 20;
+          if (d < minD) {
+            var push = (minD - d) / 2;
+            var ux = dx / d, uy = dy / d;
+            a.x += ux * push; a.y += uy * push;
+            b.x -= ux * push; b.y -= uy * push;
+          }
+        }
+      }
+    }
+
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    all.forEach(function (n) {
+      minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+      minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+    });
+    var pad = 90;
+    var w = (maxX - minX) + pad * 2, h = (maxY - minY) + pad * 2;
+    var size = Math.max(w, h);
+    var shiftX = pad - minX + (size - w) / 2, shiftY = pad - minY + (size - h) / 2;
+    all.forEach(function (n) { n.x += shiftX; n.y += shiftY; });
+
+    var links = graph.links.map(function (l) {
+      return { source: byId[l.source], target: byId[l.target], w: l.w };
+    });
+    return { nodes: all, links: links, viewSize: size };
+  }
+
+  // The focus (ego) graph is always a star: one center, direct neighbors,
+  // no neighbor-to-neighbor edges. A force simulation has no reason to
+  // space those neighbors apart -- with 20-40 same-size nodes it packs
+  // them into a tight ring and their labels overlap into noise. Placing
+  // them on a real ring instead, with each node's own angular width
+  // reserved up front, guarantees no two labels fight for the same spot.
+  function radialLayout(graph) {
+    var center = graph.nodes.filter(function (n) { return n.id === graph.center; })[0];
+    var neighbors = graph.nodes.filter(function (n) { return n.id !== graph.center; });
+    neighbors.sort(function (a, b) { return sizeFor(b) - sizeFor(a); });
+
+    var gap = 14;
+    var widths = neighbors.map(function (n) {
+      return Math.max(sizeFor(n) * 2, labelHalfWidth(n) * 2) + gap;
+    });
+    var totalWidth = widths.reduce(function (a, b) { return a + b; }, 0);
+    // The circle has to be exactly as big as the labels need, never shrunk
+    // to fit a fixed box -- that's what caused the overlap in the first
+    // place. The SVG's own viewBox grows to match instead (see render()).
+    var radius = Math.max(170, totalWidth / (2 * Math.PI));
+    var size = radius + 110;
+    center.x = size; center.y = size;
+
+    var angle = -Math.PI / 2;
+    neighbors.forEach(function (n, i) {
+      var widthAngle = (widths[i] / radius);
+      angle += widthAngle / 2;
+      n.x = center.x + Math.cos(angle) * radius;
+      n.y = center.y + Math.sin(angle) * radius;
+      n._labelSide = Math.cos(angle) >= 0 ? "start" : "end";
+      n._labelAngle = angle;
+      angle += widthAngle / 2;
+    });
+
+    var idx = {}; graph.nodes.forEach(function (n) { idx[n.id] = n; });
+    var links = graph.links.map(function (l) {
+      return { source: idx[l.source], target: idx[l.target], w: l.w };
+    });
+    return { nodes: graph.nodes, links: links, viewSize: size * 2 };
+  }
+
+  function sizeFor(node) {
+    var letters = node.letters || 1;
+    return Math.max(4, Math.min(22, 4 + Math.sqrt(letters) * 2.2));
+  }
+
+  // .node-label is 1.5rem (15px); ~9.5px/char is a safe estimate for this
+  // font at that size. Capped the same way the label text itself is
+  // truncated, so the estimate matches what's actually drawn.
+  var LABEL_CAP = 20;
+  function labelHalfWidth(node) {
+    return Math.min(node.label.length, LABEL_CAP) * 9.5 / 2;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function render(graph, centerId) {
+    var placed = centerId ? radialLayout(graph) : clusterLayout(graph);
+    svg.setAttribute("viewBox", "0 0 " + (placed.viewSize || W) + " " + (placed.viewSize || H));
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    setStatus("");
+
+    var edgeGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    placed.links.forEach(function (l) {
+      var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", l.source.x); line.setAttribute("y1", l.source.y);
+      line.setAttribute("x2", l.target.x); line.setAttribute("y2", l.target.y);
+      line.setAttribute("class", "edge");
+      line.setAttribute("stroke-width", Math.max(0.6, Math.min(4, Math.sqrt(l.w))));
+      edgeGroup.appendChild(line);
+    });
+    svg.appendChild(edgeGroup);
+
+    var nodeGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    placed.nodes.forEach(function (node) {
+      var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      var r = sizeFor(node);
+      var isCenter = node.id === centerId;
+      var shape;
+      if (node.kind === "member") {
+        shape = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        shape.setAttribute("cx", node.x); shape.setAttribute("cy", node.y); shape.setAttribute("r", r);
+      } else {
+        shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        shape.setAttribute("x", node.x - r * 0.78); shape.setAttribute("y", node.y - r * 0.78);
+        shape.setAttribute("width", r * 1.56); shape.setAttribute("height", r * 1.56);
+        shape.setAttribute("transform", "rotate(45 " + node.x + " " + node.y + ")");
+      }
+      shape.setAttribute("class", "node-" + node.kind);
+      if (isCenter) { shape.setAttribute("stroke", "#2a2526"); shape.setAttribute("stroke-width", "2.5"); }
+      g.appendChild(shape);
+
+      // In the radial (focus) layout every node has a reserved arc of its
+      // own, so every label can be shown -- but it has to sit along the
+      // outward radial direction, not always "above," or it drifts back
+      // toward the center and crosses its neighbors' labels.
+      var showLabel = isCenter || r > 7 || node._labelAngle !== undefined;
+      if (showLabel) {
+        var label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        var text = node.label.length > LABEL_CAP ? node.label.slice(0, LABEL_CAP - 1) + "…" : node.label;
+        if (node._labelAngle !== undefined) {
+          var dx = Math.cos(node._labelAngle), dy = Math.sin(node._labelAngle);
+          label.setAttribute("x", node.x + dx * (r + 6));
+          label.setAttribute("y", node.y + dy * (r + 6) + 4);
+          label.setAttribute("text-anchor", Math.abs(dx) < 0.3 ? "middle" : node._labelSide);
+        } else {
+          label.setAttribute("x", node.x); label.setAttribute("y", node.y - r - 4);
+          label.setAttribute("text-anchor", "middle");
+        }
+        label.setAttribute("class", "node-label");
+        label.textContent = text;
+        g.appendChild(label);
+      }
+
+      var sub = node.kind === "member"
+        ? [node.chamber === "sen" ? "Senate" : "House", node.party, node.state].filter(Boolean).join(" · ")
+        : "Topic";
+      var show = function () {
+        tooltip.innerHTML = '<div class="ttl">' + escapeHtml(node.label) + '</div><div class="sub">' +
+          escapeHtml(sub) + " &middot; " + node.letters + " letter" + (node.letters === 1 ? "" : "s") + "</div>";
+        tooltip.hidden = false;
+      };
+      var move = function (evt) {
+        tooltip.style.left = (evt.clientX + 14) + "px";
+        tooltip.style.top = (evt.clientY + 14) + "px";
+      };
+      var hide = function () { tooltip.hidden = true; };
+      g.addEventListener("mouseenter", show);
+      g.addEventListener("mousemove", move);
+      g.addEventListener("mouseleave", hide);
+      g.addEventListener("focus", function (evt) { show(); move({ clientX: node.x, clientY: node.y }); });
+      g.addEventListener("blur", hide);
+      g.addEventListener("click", function () { focusOn(node.kind, node.id); });
+      g.addEventListener("keydown", function (evt) {
+        if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); focusOn(node.kind, node.id); }
+      });
+      nodeGroup.appendChild(g);
+    });
+    svg.appendChild(nodeGroup);
+    return placed;
+  }
+
+  function renderOverview() {
+    searchInput.value = "";
+    searchResults.hidden = true;
+    toggleBtn.setAttribute("aria-pressed", "false");
+    tableWrap.hidden = true;
+    svg.closest(".graph-scroll").hidden = false;
+    renderTable(render(buildOverviewGraph(), null));
+  }
+
+  function focusOn(kind, key) {
+    var graph = buildFocusGraph(kind, key);
+    renderTable(render(graph, graph.center));
+    searchInput.value = (kind === "topic" ? key : DATA.members[key].name);
+  }
+
+  function renderTable(graph) {
+    var rows = graph.links.slice().sort(function (a, b) { return b.w - a.w; });
+    var html = '<table><caption>Every edge drawn above, as a list.</caption><thead><tr>' +
+      '<th>Member</th><th>Topic</th><th class="n">Letters</th></tr></thead><tbody>';
+    rows.forEach(function (l) {
+      var member = l.source.kind === "member" ? l.source : l.target;
+      var topic = l.source.kind === "topic" ? l.source : l.target;
+      html += "<tr><td>" + escapeHtml(member.label) + "</td><td>" + escapeHtml(topic.label) +
+        '</td><td class="n">' + l.w + "</td></tr>";
+    });
+    html += "</tbody></table>";
+    tableWrap.innerHTML = html;
+  }
+
+  resetBtn.addEventListener("click", renderOverview);
+
+  toggleBtn.addEventListener("click", function () {
+    var on = toggleBtn.getAttribute("aria-pressed") !== "true";
+    toggleBtn.setAttribute("aria-pressed", String(on));
+    tableWrap.hidden = !on;
+    svg.closest(".graph-scroll").hidden = on;
+  });
+
+  var searchTimer = null;
+  searchInput.addEventListener("input", function () {
+    clearTimeout(searchTimer);
+    var q = searchInput.value.trim().toLowerCase();
+    if (!q) { searchResults.hidden = true; return; }
+    searchTimer = setTimeout(function () {
+      var hits = [];
+      topicList.forEach(function (t) {
+        if (t[0].toLowerCase().indexOf(q) !== -1) hits.push({ kind: "topic", key: t[0], label: t[0], n: t[1] });
+      });
+      memberList.forEach(function (pair) {
+        if (pair[1].name.toLowerCase().indexOf(q) !== -1) hits.push({ kind: "member", key: pair[0], label: pair[1].name, n: pair[1].letters });
+      });
+      hits.sort(function (a, b) { return b.n - a.n; });
+      hits = hits.slice(0, 20);
+      if (!hits.length) { searchResults.hidden = true; return; }
+      searchResults.innerHTML = "";
+      hits.forEach(function (h) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.innerHTML = '<span>' + escapeHtml(h.label) + '</span><span class="kind">' +
+          (h.kind === "topic" ? "topic" : "member") + " · " + h.n + "</span>";
+        btn.addEventListener("click", function () {
+          searchResults.hidden = true;
+          focusOn(h.kind, h.key);
+        });
+        searchResults.appendChild(btn);
+      });
+      searchResults.hidden = false;
+    }, 120);
+  });
+  document.addEventListener("click", function (evt) {
+    if (!searchResults.contains(evt.target) && evt.target !== searchInput) searchResults.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

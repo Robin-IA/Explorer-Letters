@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patterns · Letters from Congress</title>
+<meta name="description" content="Two ways to see the corpus as a whole: what members' letters have been about over time, and how members and topics connect.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+p { margin: 0; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.masthead { background: var(--red); color: #fff; }
+.masthead .wrap { padding-top: 1.6rem; padding-bottom: 1.6rem; display: flex; align-items: baseline; gap: 1.6rem; flex-wrap: wrap; }
+.masthead a { color: #fff; }
+.masthead .home { font: 1.8rem/1 var(--serif); font-weight: 700; }
+.masthead nav { font-size: 1.4rem; opacity: .9; }
+.masthead nav a { text-decoration: underline; text-underline-offset: 2px; }
+
+main { padding: 3.2rem 0 6.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 3.2rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 2.4rem; }
+.card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.8rem; display: flex; flex-direction: column; gap: 1.4rem; }
+.card .icon { width: 4.4rem; height: 4.4rem; }
+.card h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); display: flex; align-items: center; gap: 1.2rem; }
+.card .flag { display: inline-block; background: var(--gold); color: var(--ink); font-size: 1.1rem; font-weight: 700; padding: .2rem .7rem; border-radius: 3px; vertical-align: middle; }
+.card p { color: var(--ink); }
+.card .go { margin-top: auto; align-self: flex-start; font-weight: 700; border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; }
+.card .go:hover { background: var(--blue-tint); text-decoration: none; }
+
+footer.site { border-top: 1px solid var(--hair); padding: 2.4rem 0; font-size: 1.2rem; color: var(--faint); margin-top: 4.8rem; }
+</style>
+</head>
+<body>
+<div class="masthead">
+  <div class="wrap">
+    <a class="home" href="./">Letters from Congress</a>
+    <nav><a href="./">All Congresses</a> &middot; Patterns</nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1 class="title">Patterns</h1>
+  <p class="lede">Two ways to look at the corpus as a whole, rather than one letter or one member at a time.
+    Both start from the same topic list this project uses to file every letter.</p>
+
+  <div class="cards">
+    <div class="card">
+      <svg class="icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="26" width="8" height="18" fill="var(--blue)"/><rect x="16" y="14" width="8" height="30" fill="var(--gold)"/><rect x="28" y="20" width="8" height="24" fill="var(--red)"/><rect x="40" y="6" width="8" height="38" fill="var(--blue)"/></svg>
+      <h2>Topics over time</h2>
+      <p>What members' letters have been about, Congress by Congress, 105th (1997&ndash;98) through 119th
+        (2025&ndash;26). Shows the overall mix as it's shifted, and lets you look up any single topic's
+        own share over time.</p>
+      <a class="go" href="topics.html">Open Topics over time &rarr;</a>
+    </div>
+
+    <div class="card">
+      <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="6" fill="var(--blue)"/>
+        <circle cx="6" cy="10" r="4" fill="var(--blue)"/><circle cx="42" cy="10" r="4" fill="var(--blue)"/>
+        <circle cx="6" cy="38" r="4" fill="var(--blue)"/><circle cx="42" cy="38" r="4" fill="var(--blue)"/>
+        <rect x="21" y="3" width="6" height="6" fill="var(--red)" transform="rotate(45 24 6)"/>
+        <rect x="21" y="39" width="6" height="6" fill="var(--red)" transform="rotate(45 24 42)"/>
+        <g stroke="var(--hair)" stroke-width="2"><line x1="24" y1="24" x2="6" y2="10"/><line x1="24" y1="24" x2="42" y2="10"/>
+        <line x1="24" y1="24" x2="6" y2="38"/><line x1="24" y1="24" x2="42" y2="38"/>
+        <line x1="24" y1="24" x2="24" y2="6"/><line x1="24" y1="24" x2="24" y2="42"/></g>
+      </svg>
+      <h2>Knowledge graph <span class="flag">Prototype</span></h2>
+      <p>Which members have written or signed letters about which topics, as a network you can search and
+        zoom into. Shows who wrote about a topic &mdash; not what they said, or whether they were for or
+        against it.</p>
+      <a class="go" href="knowledge-graph.html">Open the knowledge graph &rarr;</a>
+    </div>
+  </div>
+
+  <footer class="site">
+    Both pages are built from the same letters and the same controlled topic list
+    (<code>vocabulary/terms.csv</code>, kind <code>topic</code> only) &mdash; never a member's name, an
+    organization, or an office. Every number traces back to real, archived letters.
+  </footer>
+</main>
+</body>
+</html>
