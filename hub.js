@@ -522,7 +522,11 @@ async function runSearch(query, term, { focus = false } = {}) {
     .sort((a, b) => b.terms.reduce((s, t) => s + t[1], 0) - a.terms.reduce((s, t) => s + t[1], 0));
 
   const status = el('p', { class: 'status', role: 'status' }, `Searching ${newest.length} Congresses…`);
-  const groups = new Map(newest.map(c => [c.number, el('div', { class: 'group' })]));
+  // Newest Congress first (#1523): newest is already sorted that way, so the
+  // first group here is the most recent. Each Congress's results collapse
+  // into a <details>, matching the vocabulary tree's convention (treeNode);
+  // only the most recent starts open, the rest collapsed.
+  const groups = new Map(newest.map((c, i) => [c.number, el('details', { class: 'group', open: i === 0 })]));
   const topics = term ? [] : topicsFor(query, acro);
   const lettersCount = el('span', { class: 'ct' }, '');
 
@@ -599,7 +603,9 @@ async function runSearch(query, term, { focus = false } = {}) {
     const k = idx.congress || {};
     if (!data || data.failed || !Array.isArray(data.rows)) {
       failed += 1;
-      box.replaceChildren(el('p', { class: 'small' }, `${k.ordinal} Congress: search could not be loaded.`));
+      box.replaceChildren(
+        el('summary', {}, el('h3', {}, el('span', { class: 'nm' }, `${k.ordinal} Congress`))),
+        el('p', { class: 'small' }, 'Search could not be loaded.'));
     } else {
       const names = new Map((idx.members || []).map(m => [m.id, m.name]));
       const hits = [];
@@ -674,9 +680,9 @@ async function runSearch(query, term, { focus = false } = {}) {
           : el('p', { class: 'more' }, el('a', { href: congressLink(c, all) },
             `All ${num(hits.length)} in the ${k.ordinal} Congress →`));
         fill(box,
-          el('h3', {},
+          el('summary', {}, el('h3', {},
             el('a', { class: 'nm', href: congressLink(c) }, `${k.ordinal} Congress`),
-            el('span', { class: 'ct tab' }, `${num(hits.length)}${hits.length >= CAP ? '+' : ''} letters`)),
+            el('span', { class: 'ct tab' }, `${num(hits.length)}${hits.length >= CAP ? '+' : ''} letters`))),
           el('table', { class: 'hits' }, tbody),
           more);
       }

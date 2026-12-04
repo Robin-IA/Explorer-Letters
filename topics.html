@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topics over time · Letters from Congress</title>
+<meta name="description" content="What members of Congress's letters have been about, Congress by Congress, 105th through 119th.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  /* Dataviz: a categorical palette in this site's brand family, brightened
+     per Robin (2026-12-03) while keeping slot 7 (the red/maroon) exactly
+     as first chosen. Re-validated with the dataviz skill's
+     validate_palette.js against this chart's own surface -- passes
+     lightness band, chroma floor, CVD separation (worst adjacent Delta E
+     12.1) and the normal-vision floor (worst adjacent 20.3); gold, teal
+     and olive warn under 3:1 contrast, mitigated by the table view
+     (relief channel). Slot 8, gray, is "Other", not a ramp color -- it
+     never competes with a real topic. */
+  --series-1: #1f6feb; --series-2: #d4a017; --series-3: #0fae92;
+  --series-4: #d9541f; --series-5: #a8459e; --series-6: #7fa31f;
+  --series-7: #8f2a35; --series-other: #9a9490;
+  --chart-surface: #fcfcfb; --gridline: #e6dfd8; --axis: #c3c2b7;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input { font: inherit; color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+p { margin: 0; }
+table { border-collapse: collapse; width: 100%; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.masthead { background: var(--red); color: #fff; }
+.masthead .wrap { padding-top: 1.6rem; padding-bottom: 1.6rem; display: flex; align-items: baseline; gap: 1.6rem; flex-wrap: wrap; }
+.masthead a { color: #fff; }
+.masthead .home { font: 1.8rem/1 var(--serif); font-weight: 700; }
+.masthead nav { font-size: 1.4rem; opacity: .9; }
+.masthead nav a { text-decoration: underline; text-underline-offset: 2px; }
+
+main { padding: 3.2rem 0 6.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 3.2rem; }
+
+.card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem; margin-bottom: 2.4rem; }
+.card h2 { font: 1.9rem/1.3 var(--serif); font-weight: 700; margin-bottom: 1.6rem; }
+
+/* Filters: one row above the chart, standard controls (interaction.md). */
+.controls { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.search-wrap { position: relative; flex: 1 1 32rem; max-width: 42rem; }
+#topic-search { width: 100%; padding: .9rem 1.2rem; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
+#topic-results { position: absolute; top: 100%; left: 0; right: 0; background: var(--panel); border: 1px solid var(--hair); border-top: none; border-radius: 0 0 4px 4px; max-height: 26rem; overflow: auto; z-index: 5; }
+#topic-results button { display: block; width: 100%; text-align: left; padding: .8rem 1.2rem; border: 0; background: none; font-size: 1.4rem; }
+#topic-results button:hover, #topic-results button:focus-visible { background: var(--blue-tint); }
+.view-toggle { font-size: 1.3rem; color: var(--blue); background: none; border: 1px solid var(--hair); border-radius: 4px; padding: .7rem 1.2rem; }
+.view-toggle[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue); }
+
+/* Legend: always present for >=2 series (marks-and-anatomy.md). */
+.legend { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; font-size: 1.3rem; color: var(--muted); margin-bottom: 1.6rem; }
+.legend .key { display: inline-flex; align-items: center; gap: .6rem; }
+.legend .swatch { width: 1.2rem; height: 1.2rem; border-radius: 2px; flex: none; }
+
+.chart-scroll { overflow-x: auto; }
+#stack-chart, #trend-chart { display: block; }
+.bar-seg { cursor: pointer; }
+.bar-seg:hover, .bar-seg:focus-visible { filter: brightness(1.08); outline: none; }
+.axis-label { font-size: 1.2rem; fill: var(--muted); }
+.gap-row { fill: var(--muted); }
+
+#tooltip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: .8rem 1rem; border-radius: 4px; font-size: 1.3rem; line-height: 1.4; max-width: 28rem; z-index: 20; }
+#tooltip .val { font-weight: 700; font-size: 1.5rem; }
+#tooltip .lbl { color: #d9d4d2; }
+#tooltip .key { display: inline-block; width: 1.4rem; height: .3rem; border-radius: 2px; margin-right: .5rem; vertical-align: middle; }
+
+.table-wrap table { font-size: 1.3rem; }
+.table-wrap th, .table-wrap td { padding: .7rem 1rem; border-bottom: 1px solid var(--hair); text-align: right; }
+.table-wrap th:first-child, .table-wrap td:first-child { text-align: left; }
+.table-wrap caption { text-align: left; font-size: 1.3rem; color: var(--muted); margin-bottom: .8rem; }
+
+.trend-empty { color: var(--faint); font-size: 1.4rem; }
+.trend-stats { display: flex; gap: 2.4rem; margin-top: 1.6rem; flex-wrap: wrap; }
+.trend-stats .stat b { display: block; font-size: 2.2rem; color: var(--red-deep); }
+.trend-stats .stat span { font-size: 1.2rem; color: var(--muted); }
+
+footer.site { border-top: 1px solid var(--hair); padding: 2.4rem 0; font-size: 1.2rem; color: var(--faint); }
+</style>
+</head>
+<body>
+<div class="masthead">
+  <div class="wrap">
+    <a class="home" href="./">Letters from Congress</a>
+    <nav><a href="./">All Congresses</a> &middot; Topics over time</nav>
+  </div>
+</div>
+<main class="wrap">
+  <h1 class="title">Topics over time</h1>
+  <p class="lede">What members of Congress's own letters have been about, Congress by Congress,
+    105th (1997&ndash;98) through 119th (2025&ndash;26) &mdash; counting only each letter's
+    <em>topics</em>, never the people, companies or offices it names.</p>
+
+  <section class="card" aria-labelledby="overview-h">
+    <h2 id="overview-h">The overall mix</h2>
+    <div class="controls">
+      <button type="button" class="view-toggle" id="toggle-table" aria-pressed="false">View as table</button>
+    </div>
+    <p id="legend" class="legend" role="list"></p>
+    <div class="chart-scroll">
+      <svg id="stack-chart" role="img" aria-label="Loading topics over time…"></svg>
+    </div>
+    <div class="table-wrap" id="table-view" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="drilldown-h">
+    <h2 id="drilldown-h">Look up a topic</h2>
+    <div class="controls">
+      <div class="search-wrap">
+        <label for="topic-search" class="sr-only" style="position:absolute;left:-9999px;">Search topics</label>
+        <input type="text" id="topic-search" placeholder="Search any of the project's topics (e.g. “Opioids”, “Tariffs”)" autocomplete="off">
+        <div id="topic-results" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div id="trend-wrap">
+      <p class="trend-empty">Pick a topic above, or click one in the legend, to see its share of each Congress's letters.</p>
+    </div>
+  </section>
+
+  <footer class="site">
+    Data from this project's own controlled vocabulary (<code>vocabulary/terms.csv</code>,
+    kind <code>topic</code> only) and the built explorers. A received-copy posting
+    (a letter addressed to a member, also shown on their own page) is counted once,
+    under its sender, the same way the "Download data" files are.
+  </footer>
+</main>
+
+<div id="tooltip" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var SERIES_COLORS = ["var(--series-1)", "var(--series-2)", "var(--series-3)",
+    "var(--series-4)", "var(--series-5)", "var(--series-6)", "var(--series-7)"];
+  var OTHER_COLOR = "var(--series-other)";
+  var TOP_N = 7;
+
+  var svgNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    var e = document.createElementNS(svgNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function resolveColor(token) {
+    return getComputedStyle(document.documentElement).getPropertyValue(token.replace(/^var\(|\)$/g, "")).trim() || token;
+  }
+
+  var tooltip = document.getElementById("tooltip");
+  function showTooltip(x, y, html) {
+    tooltip.innerHTML = "";
+    html.forEach(function (node) { tooltip.appendChild(node); });
+    tooltip.style.left = (x + 14) + "px";
+    tooltip.style.top = (y + 14) + "px";
+    tooltip.hidden = false;
+  }
+  function hideTooltip() { tooltip.hidden = true; }
+  function tooltipRow(colorToken, label, value) {
+    var row = document.createElement("div");
+    var key = document.createElement("span");
+    key.className = "key";
+    key.style.background = colorToken;
+    row.appendChild(key);
+    var val = document.createElement("span");
+    val.className = "val";
+    val.appendChild(document.createTextNode(value + " "));
+    var lbl = document.createElement("span");
+    lbl.className = "lbl";
+    lbl.appendChild(document.createTextNode(label));
+    row.appendChild(val);
+    row.appendChild(lbl);
+    return row;
+  }
+
+  fetch("topics-over-time.json").then(function (r) { return r.json(); }).then(render)
+    .catch(function (err) {
+      document.getElementById("stack-chart").setAttribute("aria-label", "Topic data failed to load.");
+      console.error(err);
+    });
+
+  function render(data) {
+    var congresses = data.congresses;
+    var letters = data.letters_by_congress;
+    var topics = data.topics_by_congress;
+    var overallRank = data.overall_rank;
+
+    var top = overallRank.slice(0, TOP_N);
+    var colorOf = {};
+    top.forEach(function (t, i) { colorOf[t] = SERIES_COLORS[i]; });
+
+    buildLegend(top);
+    buildStack(congresses, letters, topics, top, colorOf);
+    buildTable(congresses, letters, topics, top);
+    buildSearch(overallRank, congresses, letters, topics);
+  }
+
+  function ordinal(n) {
+    var s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  function buildLegend(top) {
+    var legend = document.getElementById("legend");
+    legend.innerHTML = "";
+    top.forEach(function (t, i) {
+      var li = document.createElement("span");
+      li.className = "key";
+      li.setAttribute("role", "listitem");
+      var sw = document.createElement("span");
+      sw.className = "swatch";
+      sw.style.background = SERIES_COLORS[i];
+      li.appendChild(sw);
+      li.appendChild(document.createTextNode(t));
+      legend.appendChild(li);
+    });
+    var other = document.createElement("span");
+    other.className = "key";
+    other.setAttribute("role", "listitem");
+    var sw = document.createElement("span");
+    sw.className = "swatch";
+    sw.style.background = OTHER_COLOR;
+    other.appendChild(sw);
+    other.appendChild(document.createTextNode("Other topics"));
+    legend.appendChild(other);
+  }
+
+  function buildStack(congresses, letters, topics, top, colorOf) {
+    var svg = document.getElementById("stack-chart");
+    var W = Math.max(760, congresses.length * 64 + 120);
+    var H = 360, padL = 48, padB = 36, padT = 10, padR = 10;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var bw = Math.min(40, plotW / congresses.length - 10);
+    var gap = (plotW / congresses.length) - bw;
+
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("aria-label", "Share of each Congress's letters, by topic, top " + top.length + " topics plus Other.");
+    svg.innerHTML = "";
+
+    // Gridlines at 0/25/50/75/100%.
+    [0, 25, 50, 75, 100].forEach(function (pct) {
+      var y = padT + plotH * (1 - pct / 100);
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "var(--gridline)", "stroke-width": 1 }));
+      var t = el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", class: "axis-label" });
+      t.textContent = pct + "%";
+      svg.appendChild(t);
+    });
+
+    congresses.forEach(function (n, i) {
+      var total = letters[n] || 0;
+      var x = padL + i * (bw + gap) + gap / 2;
+      var yTop = padT;
+      var counts = topics[n] || {};
+      var stacked = 0;
+      top.forEach(function (topic, si) {
+        var c = counts[topic] || 0;
+        var share = total ? c / total : 0;
+        var segH = share * plotH;
+        if (segH > 0.3) {
+          var rect = el("rect", {
+            class: "bar-seg", x: x, y: padT + plotH - (stacked + share) * plotH,
+            width: bw, height: Math.max(segH - 2, 0), fill: SERIES_COLORS[si],
+            tabindex: "0", role: "img",
+            "aria-label": topic + ", " + ordinal(Number(n)) + " Congress: " + c.toLocaleString() + " letters, " + (share * 100).toFixed(1) + "%"
+          });
+          attachSegTooltip(rect, topic, SERIES_COLORS[si], c, share, n);
+          svg.appendChild(rect);
+        }
+        stacked += share;
+      });
+      var otherCount = Math.max(total - top.reduce(function (s, t) { return s + (counts[t] || 0); }, 0), 0);
+      var otherShare = total ? otherCount / total : 0;
+      if (otherShare > 0.003) {
+        var orect = el("rect", {
+          class: "bar-seg", x: x, y: padT + plotH - (stacked + otherShare) * plotH,
+          width: bw, height: Math.max(otherShare * plotH - 2, 0), fill: OTHER_COLOR,
+          tabindex: "0", role: "img",
+          "aria-label": "Other topics, " + ordinal(Number(n)) + " Congress: " + otherCount.toLocaleString() + " letters, " + (otherShare * 100).toFixed(1) + "%"
+        });
+        attachSegTooltip(orect, "Other topics", OTHER_COLOR, otherCount, otherShare, n);
+        svg.appendChild(orect);
+      }
+      var lbl = el("text", { x: x + bw / 2, y: H - padB + 18, "text-anchor": "middle", class: "axis-label" });
+      lbl.textContent = ordinal(Number(n));
+      svg.appendChild(lbl);
+    });
+  }
+
+  function attachSegTooltip(node, label, color, count, share, congress) {
+    function show(evt) {
+      var x = evt.clientX, y = evt.clientY;
+      if (evt.type === "focus") {
+        var r = node.getBoundingClientRect();
+        x = r.left; y = r.top;
+      }
+      showTooltip(x, y, [
+        tooltipRow(color, label, (share * 100).toFixed(1) + "%"),
+        (function () { var d = document.createElement("div"); d.className = "lbl";
+          d.textContent = count.toLocaleString() + " of " + ordinal(Number(congress)) + " Congress's letters"; return d; })()
+      ]);
+    }
+    node.addEventListener("pointermove", show);
+    node.addEventListener("pointerenter", show);
+    node.addEventListener("focus", show);
+    node.addEventListener("pointerleave", hideTooltip);
+    node.addEventListener("blur", hideTooltip);
+  }
+
+  function buildTable(congresses, letters, topics, top) {
+    var wrap = document.getElementById("table-view");
+    var table = document.createElement("table");
+    var caption = document.createElement("caption");
+    caption.textContent = "Share of each Congress's letters, by topic (top " + top.length + " plus Other).";
+    table.appendChild(caption);
+    var thead = document.createElement("thead");
+    var hr = document.createElement("tr");
+    [""].concat(top, ["Other", "Total letters"]).forEach(function (h) {
+      var th = document.createElement("th");
+      th.textContent = h;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    congresses.forEach(function (n) {
+      var total = letters[n] || 0;
+      var counts = topics[n] || {};
+      var tr = document.createElement("tr");
+      var th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = ordinal(Number(n)) + " Congress";
+      tr.appendChild(th);
+      var usedTop = 0;
+      top.forEach(function (t) {
+        var c = counts[t] || 0;
+        usedTop += c;
+        var td = document.createElement("td");
+        td.textContent = total ? (100 * c / total).toFixed(1) + "%" : "—";
+        tr.appendChild(td);
+      });
+      var otherTd = document.createElement("td");
+      var otherCount = Math.max(total - usedTop, 0);
+      otherTd.textContent = total ? (100 * otherCount / total).toFixed(1) + "%" : "—";
+      tr.appendChild(otherTd);
+      var totalTd = document.createElement("td");
+      totalTd.textContent = total.toLocaleString();
+      tr.appendChild(totalTd);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    wrap.innerHTML = "";
+    wrap.appendChild(table);
+
+    var toggle = document.getElementById("toggle-table");
+    toggle.addEventListener("click", function () {
+      var showing = toggle.getAttribute("aria-pressed") === "true";
+      toggle.setAttribute("aria-pressed", String(!showing));
+      wrap.hidden = showing;
+      document.getElementById("stack-chart").closest(".chart-scroll").hidden = !showing;
+      toggle.textContent = showing ? "View as table" : "View as chart";
+    });
+  }
+
+  function buildSearch(overallRank, congresses, letters, topics) {
+    var input = document.getElementById("topic-search");
+    var results = document.getElementById("topic-results");
+
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase();
+      results.innerHTML = "";
+      if (!q) { results.hidden = true; return; }
+      var matches = overallRank.filter(function (t) { return t.toLowerCase().indexOf(q) !== -1; }).slice(0, 12);
+      if (!matches.length) { results.hidden = true; return; }
+      matches.forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "option");
+        b.textContent = t;
+        b.addEventListener("click", function () {
+          input.value = t;
+          results.hidden = true;
+          drawTrend(t, congresses, letters, topics);
+        });
+        results.appendChild(b);
+      });
+      results.hidden = false;
+    });
+    document.addEventListener("click", function (e) {
+      if (!results.contains(e.target) && e.target !== input) results.hidden = true;
+    });
+
+    // Clicking a legend swatch drills into that topic too.
+    document.getElementById("legend").addEventListener("click", function (e) {
+      var key = e.target.closest(".key");
+      if (!key) return;
+      var label = key.textContent.trim();
+      if (label === "Other topics") return;
+      input.value = label;
+      drawTrend(label, congresses, letters, topics);
+    });
+  }
+
+  function drawTrend(topic, congresses, letters, topics) {
+    var wrap = document.getElementById("trend-wrap");
+    wrap.innerHTML = "";
+
+    var shares = congresses.map(function (n) {
+      var total = letters[n] || 0;
+      var c = (topics[n] || {})[topic] || 0;
+      return { n: n, count: c, share: total ? c / total : 0 };
+    });
+    var totalCount = shares.reduce(function (s, r) { return s + r.count; }, 0);
+    var peak = shares.reduce(function (a, b) { return b.share > a.share ? b : a; }, shares[0]);
+
+    var W = Math.max(720, congresses.length * 56 + 80), H = 220, padL = 44, padB = 30, padT = 16, padR = 16;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var maxShare = Math.max(0.02, Math.max.apply(null, shares.map(function (r) { return r.share; })) * 1.15);
+
+    var svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", topic + ": share of each Congress's letters, " + ordinal(Number(congresses[0])) + " through " + ordinal(Number(congresses[congresses.length - 1])) + ".");
+
+    [0, 0.5, 1].forEach(function (f) {
+      var y = padT + plotH * (1 - f);
+      svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "var(--gridline)", "stroke-width": 1 }));
+      var t = el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", class: "axis-label" });
+      t.textContent = (maxShare * f * 100).toFixed(0) + "%";
+      svg.appendChild(t);
+    });
+
+    var pts = shares.map(function (r, i) {
+      var x = padL + (plotW / (shares.length - 1 || 1)) * i;
+      var y = padT + plotH * (1 - r.share / maxShare);
+      return [x, y];
+    });
+    var path = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    svg.appendChild(el("path", { d: path, fill: "none", stroke: "var(--red)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+    shares.forEach(function (r, i) {
+      var x = pts[i][0], y = pts[i][1];
+      var dot = el("circle", { cx: x, cy: y, r: 4, fill: "var(--red)", stroke: "var(--chart-surface)", "stroke-width": 2, tabindex: "0", role: "img",
+        "aria-label": ordinal(Number(r.n)) + " Congress: " + (r.share * 100).toFixed(1) + "%, " + r.count.toLocaleString() + " letters" });
+      function show(evt) {
+        var cx = evt.clientX, cy = evt.clientY;
+        if (evt.type === "focus") { var rect = dot.getBoundingClientRect(); cx = rect.left; cy = rect.top; }
+        showTooltip(cx, cy, [
+          tooltipRow("var(--red)", ordinal(Number(r.n)) + " Congress", (r.share * 100).toFixed(1) + "%"),
+          (function () { var d = document.createElement("div"); d.className = "lbl"; d.textContent = r.count.toLocaleString() + " letters"; return d; })()
+        ]);
+      }
+      dot.addEventListener("pointerenter", show);
+      dot.addEventListener("pointermove", show);
+      dot.addEventListener("focus", show);
+      dot.addEventListener("pointerleave", hideTooltip);
+      dot.addEventListener("blur", hideTooltip);
+      svg.appendChild(dot);
+      var lbl = el("text", { x: x, y: H - padB + 18, "text-anchor": "middle", class: "axis-label" });
+      lbl.textContent = ordinal(Number(r.n));
+      svg.appendChild(lbl);
+    });
+
+    var h3 = document.createElement("h3");
+    h3.style.cssText = "font:1.6rem/1.3 var(--serif);font-weight:700;margin-bottom:1rem;";
+    h3.textContent = topic;
+    wrap.appendChild(h3);
+    var chartScroll = document.createElement("div");
+    chartScroll.className = "chart-scroll";
+    chartScroll.appendChild(svg);
+    wrap.appendChild(chartScroll);
+
+    var stats = document.createElement("div");
+    stats.className = "trend-stats";
+    function stat(value, label) {
+      var d = document.createElement("div");
+      d.className = "stat";
+      var b = document.createElement("b"); b.textContent = value;
+      var s = document.createElement("span"); s.textContent = label;
+      d.appendChild(b); d.appendChild(s);
+      return d;
+    }
+    stats.appendChild(stat(totalCount.toLocaleString(), "letters total, 105th–119th"));
+    stats.appendChild(stat(ordinal(Number(peak.n)) + " Congress", "peak share (" + (peak.share * 100).toFixed(1) + "%)"));
+    wrap.appendChild(stats);
+  }
+})();
+</script>
+</body>
+</html>
