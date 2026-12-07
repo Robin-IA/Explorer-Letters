@@ -1087,6 +1087,7 @@ function renderMemberTimeline(p, node) {
 }
 
 function showPerson(id) {
+  $('#list').hidden = true;   // same as showMembers -- no duplicate Congress grid under a member's page
   const p = everyMember().find(x => x.id === id);
   const out = $('#results');
   if (!p) { fill(out, el('p', { class: 'status' }, 'No member with that ID in these Congresses.')); return; }
@@ -1169,6 +1170,10 @@ function showMembers(find, sort) {
 // data download; this one adds them up from the same index.json files.
 
 function showAbout() {
+  // Same reasoning as showTopics/showMembers above: without this, the
+  // generic "Each Congress" cards grid still renders under the About page's
+  // own, narrower table of the same Congresses.
+  $('#list').hidden = true;
   const out = $('#results');
   const ok = [...HUB.congresses].sort((a, b) => a.number - b.number)
     .map(c => [c, INDEXES.get(c.number)]).filter(([, i]) => i && !i.failed);
@@ -1242,9 +1247,24 @@ function showAbout() {
 
 // ------------------------------------------------------------- boot
 
+// Matches patterns.html's own static aria-current="page" on its nav link,
+// for the views this one document serves under ?view=. A plain
+// search stays on the Home link: the results still render on the home page.
+function setNavCurrent(view) {
+  const href = view === 'by-member' ? '?view=by-member'
+    : view === 'about' ? '?view=about'
+    : view === 'topics' ? '?view=topics'
+    : './';
+  for (const a of document.querySelectorAll('header.bar nav a')) {
+    if (a.getAttribute('href') === href) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+}
+
 function fromUrl() {
   const p = new URLSearchParams(location.search);
   searching(false);
+  setNavCurrent(p.get('view'));
   const q = p.get('q') || '';
   $('#q').value = q;
   if (p.get('term')) {
