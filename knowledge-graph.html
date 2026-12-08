@@ -96,19 +96,19 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 .node-detail .name { font-weight: 700; }
 .node-detail .sub { color: var(--muted); }
 .node-detail a.open-letters { font-weight: 700; }
+.truncation-note { font-size: 1.3rem; color: var(--muted); margin: .8rem 0 0; }
 
-/* A focus (ego) graph with many neighbors needs a viewBox far bigger than
-   the overview's -- stretching that to the container's fixed CSS width
-   (the old width:100%) scaled every label down with it, to the point of
-   being unreadable on a busy topic (#1872: Robin, "when you open a topic,
-   there is way too much space and the font is unreadable because it is
-   too small"). The SVG now renders at its own true pixel size (set as
-   width/height attributes in JS, one viewBox unit per px) instead of
-   being force-fit to the container, so label text stays its real
-   14-15px regardless of how many nodes are on screen; the scroll
-   container below picks up the overflow instead of shrinking it away. */
-.graph-scroll { overflow: auto; max-height: 75vh; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
-#graph { display: block; cursor: grab; }
+/* The diagram is a bounded box that scales with the screen, not a canvas
+   to scroll around in (#1872: Robin, on a 40-neighbor focus view rendered
+   at true size, "not usable... lines are way too long... this should be
+   bounded by a box and resize per screen size"). What actually made that
+   view unreadable was letting an unbounded neighbor count blow up the
+   layout's own radius (fixed by capping FOCUS_MAX_NEIGHBORS, above) --
+   with that bounded, a plain responsive SVG (scale to the container's
+   width, height follows the viewBox's aspect ratio) stays legible without
+   needing to scroll to find the rest of the diagram. */
+.graph-scroll { overflow: hidden; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
+#graph { display: block; width: 100%; height: auto; max-height: 70vh; cursor: grab; }
 #graph:active { cursor: grabbing; }
 .node-topic { fill: var(--node-topic); }
 .node-member { fill: var(--node-member); }
@@ -183,6 +183,7 @@ footer p + p { margin-top: 1em; }
       <svg id="graph" viewBox="0 0 960 640" role="group" aria-label="Loading the knowledge graph…"></svg>
       <p id="graph-status" class="graph-empty" hidden>Loading&hellip;</p>
     </div>
+    <p id="truncation-note" class="truncation-note" hidden></p>
     <div class="table-wrap" id="table-view" hidden></div>
   </section>
 
@@ -224,7 +225,17 @@ footer p + p { margin-top: 1em; }
 
   var OVERVIEW_TOPICS = 8;
   var OVERVIEW_MEMBERS_PER_TOPIC = 3;
-  var FOCUS_MAX_NEIGHBORS = 40;
+  // A high-degree node (a member who wrote about 40 different topics, say)
+  // used to draw every one of its neighbors as its own spoke -- the radius
+  // a radial layout needs grows with the neighbor count, so that produced
+  // a diagram thousands of pixels across with the center and most spokes
+  // scrolled out of view in every direction (#1872: Robin's screenshots of
+  // Angie Craig's 40-topic focus view, "not usable," "lines are way too
+  // long"). The diagram now only ever draws the strongest FOCUS_MAX_NEIGHBORS
+  // connections, so its size stays bounded regardless of how connected a
+  // node is; the complete, uncapped list still shows in the table below it
+  // (buildFocusGraph's allNeighbors), so no data is actually hidden.
+  var FOCUS_MAX_NEIGHBORS = 14;
 
   function setStatus(msg) {
     if (msg) { statusEl.hidden = false; statusEl.textContent = msg; svg.setAttribute("aria-label", msg); }
@@ -288,15 +299,24 @@ footer p + p { margin-top: 1em; }
     var nodes = {}, links = [];
     var center = kind === "topic" ? topicRec(key) : memberRec(key);
     nodes[center.id] = center;
-    var neigh = (kind === "topic" ? edgesByTopic[key] : edgesByMember[key]) || [];
-    neigh = neigh.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, FOCUS_MAX_NEIGHBORS);
+    var allNeigh = ((kind === "topic" ? edgesByTopic[key] : edgesByMember[key]) || [])
+      .slice().sort(function (a, b) { return b[1] - a[1]; });
+    var neigh = allNeigh.slice(0, FOCUS_MAX_NEIGHBORS);
     neigh.forEach(function (pair) {
       var otherKey = pair[0], w = pair[1];
       var rec = kind === "topic" ? memberRec(otherKey) : topicRec(otherKey);
       nodes[rec.id] = rec;
       links.push({ source: kind === "topic" ? otherKey : key, target: kind === "topic" ? key : otherKey, w: w });
     });
-    return { nodes: Object.keys(nodes).map(function (k) { return nodes[k]; }), links: links, center: center.id };
+    // The full list, regardless of the diagram's FOCUS_MAX_NEIGHBORS cap --
+    // every connection still shows in the table view, just not all drawn.
+    var allLinks = allNeigh.map(function (pair) {
+      var otherKey = pair[0], w = pair[1];
+      var rec = kind === "topic" ? memberRec(otherKey) : topicRec(otherKey);
+      return { source: kind === "topic" ? rec : center, target: kind === "topic" ? center : rec, w: w };
+    });
+    return { nodes: Object.keys(nodes).map(function (k) { return nodes[k]; }), links: links, center: center.id,
+      allLinks: allLinks, truncated: allNeigh.length > FOCUS_MAX_NEIGHBORS, totalNeighbors: allNeigh.length };
   }
 
   // The overview is several topic hubs sharing some of the same members --
@@ -479,24 +499,20 @@ footer p + p { margin-top: 1em; }
     });
   }
 
-  // A floor on the rendered size, not a ceiling: a graph smaller than this
-  // (a 2-3 neighbor focus, say) still displays at a comfortable size
-  // instead of a tiny box, but nothing above it is ever scaled down --
-  // see the width/height attributes below.
-  var MIN_DISPLAY_SIZE = 480;
   function render(graph, centerId) {
     var placed = centerId ? radialLayout(graph) : clusterLayout(graph);
     var size = placed.viewSize || W;
     svg.setAttribute("viewBox", "0 0 " + size + " " + size);
-    // One viewBox unit per on-screen pixel, so label font-size (set in CSS,
-    // in rem) is never shrunk by the browser stretching a big viewBox down
-    // to a fixed container width -- a graph bigger than the container
-    // scrolls (.graph-scroll) instead of shrinking (#1872).
-    var displaySize = Math.max(size, MIN_DISPLAY_SIZE);
-    svg.setAttribute("width", displaySize);
-    svg.setAttribute("height", displaySize);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     setStatus("");
+    var note = document.getElementById("truncation-note");
+    if (graph.truncated) {
+      note.hidden = false;
+      note.textContent = "Showing the strongest " + graph.links.length + " of " + graph.totalNeighbors +
+        " connections. Every connection is listed in the table below.";
+    } else {
+      note.hidden = true;
+    }
 
     var edgeGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
     placed.links.forEach(function (l) {
@@ -593,7 +609,13 @@ footer p + p { margin-top: 1em; }
 
   function focusOn(kind, key) {
     var graph = buildFocusGraph(kind, key);
-    renderTable(render(graph, graph.center));
+    render(graph, graph.center);
+    // The diagram only ever draws FOCUS_MAX_NEIGHBORS spokes so its size
+    // stays bounded (#1872); the table shows every connection regardless,
+    // so a highly-connected node's full depth is still there, just not
+    // all drawn as spokes.
+    renderTable({ links: graph.allLinks }, graph.truncated ?
+      { shown: graph.links.length, total: graph.totalNeighbors } : null);
     searchInput.value = (kind === "topic" ? key : DATA.members[key].name);
     var centerRec = kind === "topic" ? topicRec(key) : memberRec(key);
     var sub = kind === "member"
@@ -602,9 +624,13 @@ footer p + p { margin-top: 1em; }
     showDetail(centerRec, sub);
   }
 
-  function renderTable(graph) {
+  function renderTable(graph, truncation) {
     var rows = graph.links.slice().sort(function (a, b) { return b.w - a.w; });
-    var html = '<table><caption>Every edge drawn above, as a list.</caption><thead><tr>' +
+    var caption = truncation
+      ? "The diagram above shows the strongest " + truncation.shown + " of " + truncation.total +
+        " connections; every connection is listed here."
+      : "Every edge drawn above, as a list.";
+    var html = '<table><caption>' + escapeHtml(caption) + '</caption><thead><tr>' +
       '<th>Member</th><th>Topic</th><th class="n">Letters</th></tr></thead><tbody>';
     rows.forEach(function (l) {
       var member = l.source.kind === "member" ? l.source : l.target;
