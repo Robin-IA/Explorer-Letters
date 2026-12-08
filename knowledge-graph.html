@@ -66,6 +66,12 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 .lede { max-width: 72ch; color: var(--muted); margin-bottom: 1.2rem; }
 .caveat { max-width: 72ch; background: var(--red-tint); border: 1px solid var(--hair); border-left: 4px solid var(--red); border-radius: 4px; padding: 1.2rem 1.6rem; font-size: 1.35rem; color: var(--ink); margin-bottom: 3.2rem; }
 .caveat strong { color: var(--red-deep); }
+/* Inline links inside body prose can't rely on color alone (WCAG 1.4.1):
+   --blue against --muted/--ink body text only reaches ~1.15:1, well short
+   of the 3:1 a non-text cue needs, so underline these specifically rather
+   than the whole page (nav links and button-like controls are link-shaped
+   UI and stay as-is). */
+.lede a, .caveat a { text-decoration: underline; }
 
 .card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem; margin-bottom: 2.4rem; }
 .card h2 { font: 1.9rem/1.3 var(--serif); font-weight: 700; margin-bottom: 1.6rem; }
@@ -86,8 +92,23 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 .legend .swatch.member { border-radius: 50%; background: var(--node-member); }
 .legend .swatch.topic { background: var(--node-topic); transform: rotate(45deg); }
 
-.graph-scroll { overflow: hidden; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
-#graph { display: block; width: 100%; height: auto; cursor: grab; }
+.node-detail { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; font-size: 1.4rem; background: var(--panel); border: 1px solid var(--hair); border-left: 4px solid var(--blue); border-radius: 4px; padding: 1.4rem 2rem; margin-bottom: 1.2rem; }
+.node-detail .name { font-weight: 700; }
+.node-detail .sub { color: var(--muted); }
+.node-detail a.open-letters { font-weight: 700; }
+
+/* A focus (ego) graph with many neighbors needs a viewBox far bigger than
+   the overview's -- stretching that to the container's fixed CSS width
+   (the old width:100%) scaled every label down with it, to the point of
+   being unreadable on a busy topic (#1872: Robin, "when you open a topic,
+   there is way too much space and the font is unreadable because it is
+   too small"). The SVG now renders at its own true pixel size (set as
+   width/height attributes in JS, one viewBox unit per px) instead of
+   being force-fit to the container, so label text stays its real
+   14-15px regardless of how many nodes are on screen; the scroll
+   container below picks up the overflow instead of shrinking it away. */
+.graph-scroll { overflow: auto; max-height: 75vh; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
+#graph { display: block; cursor: grab; }
 #graph:active { cursor: grabbing; }
 .node-topic { fill: var(--node-topic); }
 .node-member { fill: var(--node-member); }
@@ -149,14 +170,17 @@ footer p + p { margin-top: 1em; }
       <button type="button" class="reset-btn" id="reset-btn">Reset</button>
       <button type="button" class="view-toggle" id="toggle-table" aria-pressed="false">View as table</button>
     </div>
-    <p class="legend" role="list">
-      <span class="key"><span class="swatch member"></span> Member (circle)</span>
-      <span class="key"><span class="swatch topic"></span> Topic (diamond)</span>
+    <p class="legend">
+      <span role="list" style="display:contents">
+        <span class="key" role="listitem"><span class="swatch member"></span> Member (circle)</span>
+        <span class="key" role="listitem"><span class="swatch topic"></span> Topic (diamond)</span>
+      </span>
       <span style="color:var(--faint)">Bigger shapes mean more letters. Search for a name or topic to zoom in,
         or click "Reset" to go back to the most common topics.</span>
     </p>
+    <p id="node-detail" class="node-detail" role="status" hidden></p>
     <div class="graph-scroll">
-      <svg id="graph" viewBox="0 0 960 640" role="img" aria-label="Loading the knowledge graph…"></svg>
+      <svg id="graph" viewBox="0 0 960 640" role="group" aria-label="Loading the knowledge graph…"></svg>
       <p id="graph-status" class="graph-empty" hidden>Loading&hellip;</p>
     </div>
     <div class="table-wrap" id="table-view" hidden></div>
@@ -184,6 +208,7 @@ footer p + p { margin-top: 1em; }
   var svg = document.getElementById("graph");
   var statusEl = document.getElementById("graph-status");
   var tooltip = document.getElementById("tooltip");
+  var detailEl = document.getElementById("node-detail");
   var searchInput = document.getElementById("search");
   var searchResults = document.getElementById("search-results");
   var resetBtn = document.getElementById("reset-btn");
@@ -212,7 +237,7 @@ footer p + p { margin-top: 1em; }
   }).then(function (data) {
     DATA = data;
     memberList = Object.keys(data.members).map(function (id) { return [id, data.members[id]]; });
-    topicList = Object.keys(data.topics).map(function (t) { return [t, data.topics[t]]; });
+    topicList = Object.keys(data.topics).map(function (t) { return [t, data.topics[t].letters]; });
     data.edges.forEach(function (e) {
       var id = e[0], topic = e[1], w = e[2];
       (edgesByMember[id] = edgesByMember[id] || []).push([topic, w]);
@@ -223,10 +248,24 @@ footer p + p { margin-top: 1em; }
     setStatus("Could not load the graph data (" + err.message + ").");
   });
 
-  function topicRec(label) { return { kind: "topic", id: label, label: label, letters: DATA.topics[label] || 0 }; }
+  // The real letters behind a node (#1872): the graph aggregates across
+  // every Congress, but each Congress's explorer is a separate static site
+  // (its own ?member=/?view=search view) with no cross-Congress page to
+  // link to -- build_knowledge_graph.py already picked the single busiest
+  // Congress for this node (the one most likely to actually show what a
+  // reader clicked for) and recorded it as "congress".
+  function explorerBase(congress) { return "../Explorer-Congressional-Letters-" + congress + "/"; }
+  function topicRec(label) {
+    var t = DATA.topics[label] || { letters: 0, congress: null };
+    return { kind: "topic", id: label, label: label, letters: t.letters,
+      href: t.congress ? explorerBase(t.congress) + "?view=search&q=" + encodeURIComponent(label) : null,
+      hrefCongress: t.congress };
+  }
   function memberRec(id) {
     var m = DATA.members[id];
-    return { kind: "member", id: id, label: m.name, letters: m.letters, party: m.party, chamber: m.chamber, state: m.state };
+    return { kind: "member", id: id, label: m.name, letters: m.letters, party: m.party, chamber: m.chamber, state: m.state,
+      href: m.congress ? explorerBase(m.congress) + "?member=" + encodeURIComponent(id) : null,
+      hrefCongress: m.congress };
   }
 
   function buildOverviewGraph() {
@@ -275,7 +314,7 @@ footer p + p { margin-top: 1em; }
     var byId = {}; graph.nodes.forEach(function (n) { byId[n.id] = n; });
 
     var nT = topicNodes.length;
-    var topicGap = 150;
+    var topicGap = 190;
     var topicRingRadius = Math.max(220, (nT * topicGap) / (2 * Math.PI));
     topicNodes.forEach(function (n, i) {
       var a = (i / nT) * Math.PI * 2 - Math.PI / 2;
@@ -299,7 +338,7 @@ footer p + p { margin-top: 1em; }
       var anchor = byId[topicLabel];
       if (!anchor) return;
       var members = groups[topicLabel];
-      var satRadius = 95;
+      var satRadius = 120;
       var spread = Math.min(Math.PI * 0.85, 0.5 * members.length);
       members.forEach(function (n, i) {
         var a = members.length > 1
@@ -323,7 +362,7 @@ footer p + p { margin-top: 1em; }
           var a = all[i], b = all[j];
           var dx = a.x - b.x, dy = a.y - b.y;
           var d = Math.sqrt(dx * dx + dy * dy) || 0.01;
-          var minD = sizeFor(a) + sizeFor(b) + labelHalfWidth(a) + labelHalfWidth(b) + 20;
+          var minD = sizeFor(a) + sizeFor(b) + labelHalfWidth(a) + labelHalfWidth(b) + 48;
           if (d < minD) {
             var push = (minD - d) / 2;
             var ux = dx / d, uy = dy / d;
@@ -339,7 +378,7 @@ footer p + p { margin-top: 1em; }
       minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
       minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
     });
-    var pad = 90;
+    var pad = 130;
     var w = (maxX - minX) + pad * 2, h = (maxY - minY) + pad * 2;
     var size = Math.max(w, h);
     var shiftX = pad - minX + (size - w) / 2, shiftY = pad - minY + (size - h) / 2;
@@ -362,7 +401,7 @@ footer p + p { margin-top: 1em; }
     var neighbors = graph.nodes.filter(function (n) { return n.id !== graph.center; });
     neighbors.sort(function (a, b) { return sizeFor(b) - sizeFor(a); });
 
-    var gap = 14;
+    var gap = 32;
     var widths = neighbors.map(function (n) {
       return Math.max(sizeFor(n) * 2, labelHalfWidth(n) * 2) + gap;
     });
@@ -371,7 +410,7 @@ footer p + p { margin-top: 1em; }
     // to fit a fixed box -- that's what caused the overlap in the first
     // place. The SVG's own viewBox grows to match instead (see render()).
     var radius = Math.max(170, totalWidth / (2 * Math.PI));
-    var size = radius + 110;
+    var size = radius + 140;
     center.x = size; center.y = size;
 
     var angle = -Math.PI / 2;
@@ -397,6 +436,35 @@ footer p + p { margin-top: 1em; }
     return Math.max(4, Math.min(22, 4 + Math.sqrt(letters) * 2.2));
   }
 
+  // The real-letters link (#1872: "Click a name to see the real letters
+  // behind it" -- previously a click only re-centered the graph on that
+  // node, with nothing actually linking out). This panel is separate from
+  // the ephemeral mouse tooltip above: it persists after mouseleave/blur
+  // so a mouse user can move from the node to the link, and it updates on
+  // keyboard focus too, so the link is reachable without a mouse at all.
+  function showDetail(node, sub) {
+    var congressWord = node.hrefCongress ? ordinal(node.hrefCongress) + " Congress" : null;
+    var link = node.href
+      ? '<a class="open-letters" href="' + node.href + '">Open ' + (node.kind === "member" ? "their" : "its") +
+        " letters in the " + congressWord + " explorer →</a>"
+      : '<span class="sub">No explorer page has this ' + node.kind + " (too few letters to pass the explorer's own cutoff).</span>";
+    detailEl.innerHTML = '<span class="name">' + escapeHtml(node.label) + '</span>' +
+      '<span class="sub">' + escapeHtml(sub) + " &middot; " + node.letters + " letter" + (node.letters === 1 ? "" : "s") + "</span>" +
+      link;
+    detailEl.hidden = false;
+  }
+
+  function ordinal(n) {
+    var r = n % 100;
+    if (r >= 11 && r <= 13) return n + "th";
+    switch (n % 10) {
+      case 1: return n + "st";
+      case 2: return n + "nd";
+      case 3: return n + "rd";
+      default: return n + "th";
+    }
+  }
+
   // .node-label is 1.5rem (15px); ~9.5px/char is a safe estimate for this
   // font at that size. Capped the same way the label text itself is
   // truncated, so the estimate matches what's actually drawn.
@@ -411,9 +479,22 @@ footer p + p { margin-top: 1em; }
     });
   }
 
+  // A floor on the rendered size, not a ceiling: a graph smaller than this
+  // (a 2-3 neighbor focus, say) still displays at a comfortable size
+  // instead of a tiny box, but nothing above it is ever scaled down --
+  // see the width/height attributes below.
+  var MIN_DISPLAY_SIZE = 480;
   function render(graph, centerId) {
     var placed = centerId ? radialLayout(graph) : clusterLayout(graph);
-    svg.setAttribute("viewBox", "0 0 " + (placed.viewSize || W) + " " + (placed.viewSize || H));
+    var size = placed.viewSize || W;
+    svg.setAttribute("viewBox", "0 0 " + size + " " + size);
+    // One viewBox unit per on-screen pixel, so label font-size (set in CSS,
+    // in rem) is never shrunk by the browser stretching a big viewBox down
+    // to a fixed container width -- a graph bigger than the container
+    // scrolls (.graph-scroll) instead of shrinking (#1872).
+    var displaySize = Math.max(size, MIN_DISPLAY_SIZE);
+    svg.setAttribute("width", displaySize);
+    svg.setAttribute("height", displaySize);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     setStatus("");
 
@@ -478,6 +559,7 @@ footer p + p { margin-top: 1em; }
         tooltip.innerHTML = '<div class="ttl">' + escapeHtml(node.label) + '</div><div class="sub">' +
           escapeHtml(sub) + " &middot; " + node.letters + " letter" + (node.letters === 1 ? "" : "s") + "</div>";
         tooltip.hidden = false;
+        showDetail(node, sub);
       };
       var move = function (evt) {
         tooltip.style.left = (evt.clientX + 14) + "px";
@@ -505,6 +587,7 @@ footer p + p { margin-top: 1em; }
     toggleBtn.setAttribute("aria-pressed", "false");
     tableWrap.hidden = true;
     svg.closest(".graph-scroll").hidden = false;
+    detailEl.hidden = true;
     renderTable(render(buildOverviewGraph(), null));
   }
 
@@ -512,6 +595,11 @@ footer p + p { margin-top: 1em; }
     var graph = buildFocusGraph(kind, key);
     renderTable(render(graph, graph.center));
     searchInput.value = (kind === "topic" ? key : DATA.members[key].name);
+    var centerRec = kind === "topic" ? topicRec(key) : memberRec(key);
+    var sub = kind === "member"
+      ? [centerRec.chamber === "sen" ? "Senate" : "House", centerRec.party, centerRec.state].filter(Boolean).join(" · ")
+      : "Topic";
+    showDetail(centerRec, sub);
   }
 
   function renderTable(graph) {
