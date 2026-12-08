@@ -92,7 +92,14 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 .legend .swatch.member { border-radius: 50%; background: var(--node-member); }
 .legend .swatch.topic { background: var(--node-topic); transform: rotate(45deg); }
 
-.node-detail { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; font-size: 1.4rem; background: var(--panel); border: 1px solid var(--hair); border-left: 4px solid var(--blue); border-radius: 4px; padding: 1.4rem 2rem; margin-bottom: 1.2rem; }
+/* Fixed min-height, and the panel is never display:none (see clearDetail())
+   -- so showing real content on hover can never change the page's layout.
+   A layout shift here (toggling the panel on/off, or its height jumping
+   between a placeholder and real content) used to move the graph below it
+   right as a user's click landed, so the click hit wherever the link ended
+   up instead of the node (#1872, Robin: Chrome, "clicking a node just opens
+   the member page"). */
+.node-detail { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; min-height: 3.2rem; font-size: 1.4rem; background: var(--panel); border: 1px solid var(--hair); border-left: 4px solid var(--blue); border-radius: 4px; padding: 1.4rem 2rem; margin-bottom: 1.2rem; }
 .node-detail .name { font-weight: 700; }
 .node-detail .sub { color: var(--muted); }
 .node-detail a.open-letters { font-weight: 700; }
@@ -108,8 +115,7 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
    width, height follows the viewBox's aspect ratio) stays legible without
    needing to scroll to find the rest of the diagram. */
 .graph-scroll { overflow: hidden; border: 1px solid var(--hair); border-radius: 4px; background: var(--chart-surface); }
-#graph { display: block; width: 100%; height: auto; max-height: 70vh; cursor: grab; }
-#graph:active { cursor: grabbing; }
+#graph { display: block; width: 100%; height: auto; max-height: 70vh; }
 .node-topic { fill: var(--node-topic); }
 .node-member { fill: var(--node-member); }
 .node-dim.node-topic { fill: var(--node-topic-dim); }
@@ -119,6 +125,7 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 .edge { stroke: var(--edge); fill: none; }
 .edge.hi { stroke: var(--ink); stroke-opacity: .55; }
 .node-ring:hover, .node-ring:focus-visible { outline: none; }
+g[role="button"] { cursor: pointer; }
 
 #tooltip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: .8rem 1rem; border-radius: 4px; font-size: 1.3rem; line-height: 1.4; max-width: 30rem; z-index: 20; }
 #tooltip .ttl { font-weight: 700; }
@@ -156,8 +163,7 @@ footer p + p { margin-top: 1em; }
     topic list as <a href="topics.html">Topics over time</a>.</p>
   <p class="caveat"><strong>This shows who wrote about a topic &mdash; not what they said.</strong> A line
     means a member wrote or signed a letter about that topic. It doesn't say whether they were for it,
-    against it, or just raised it. Click a name to see the real letters behind it.
-    (See <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/issues/43">issue #43</a>.)</p>
+    against it, or just raised it. Click a name to see the real letters behind it.</p>
 
   <section class="card" aria-labelledby="graph-h">
     <h2 id="graph-h">Members and topics</h2>
@@ -178,7 +184,7 @@ footer p + p { margin-top: 1em; }
       <span style="color:var(--faint)">Bigger shapes mean more letters. Search for a name or topic to zoom in,
         or click "Reset" to go back to the most common topics.</span>
     </p>
-    <p id="node-detail" class="node-detail" role="status" hidden></p>
+    <p id="node-detail" class="node-detail" role="status"><span class="sub">Hover or click a node for a direct link to its real letters.</span></p>
     <div class="graph-scroll">
       <svg id="graph" viewBox="0 0 960 640" role="group" aria-label="Loading the knowledge graph…"></svg>
       <p id="graph-status" class="graph-empty" hidden>Loading&hellip;</p>
@@ -471,7 +477,18 @@ footer p + p { margin-top: 1em; }
     detailEl.innerHTML = '<span class="name">' + escapeHtml(node.label) + '</span>' +
       '<span class="sub">' + escapeHtml(sub) + " &middot; " + node.letters + " letter" + (node.letters === 1 ? "" : "s") + "</span>" +
       link;
-    detailEl.hidden = false;
+  }
+
+  // The panel is always present, never hidden -- it has a fixed min-height
+  // (see .node-detail CSS) so showing real content on hover never changes
+  // the page's layout. Toggling it with `hidden` used to reflow the graph
+  // below it: hovering a node inserted the panel, pushing the graph down,
+  // and a mouse click that followed without the cursor moving (the normal
+  // case) landed wherever the link ended up instead of the node -- in
+  // Chrome this read as "clicking a node just opens the member page"
+  // without ever showing the graph centered on it (#1872, Robin).
+  function clearDetail() {
+    detailEl.innerHTML = '<span class="sub">Hover or click a node for a direct link to its real letters.</span>';
   }
 
   function ordinal(n) {
@@ -603,7 +620,7 @@ footer p + p { margin-top: 1em; }
     toggleBtn.setAttribute("aria-pressed", "false");
     tableWrap.hidden = true;
     svg.closest(".graph-scroll").hidden = false;
-    detailEl.hidden = true;
+    clearDetail();
     renderTable(render(buildOverviewGraph(), null));
   }
 
