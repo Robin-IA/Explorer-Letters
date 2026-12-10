@@ -38,8 +38,8 @@
   "Medicare",
   "Human rights",
   "Technology",
-  "Taxes",
   "Civil rights",
+  "Taxes",
   "Housing",
   "Medicaid",
   "Crime",
@@ -50,310 +50,208 @@
  ],
  "states": [
   {
-   "code": "AL",
-   "name": "Alabama",
-   "row": 5,
-   "col": 6
-  },
-  {
    "code": "AK",
-   "name": "Alaska",
-   "row": 0,
-   "col": 0
+   "name": "Alaska"
   },
   {
-   "code": "AZ",
-   "name": "Arizona",
-   "row": 5,
-   "col": 1
+   "code": "AL",
+   "name": "Alabama"
   },
   {
    "code": "AR",
-   "name": "Arkansas",
-   "row": 5,
-   "col": 4
+   "name": "Arkansas"
+  },
+  {
+   "code": "AZ",
+   "name": "Arizona"
   },
   {
    "code": "CA",
-   "name": "California",
-   "row": 5,
-   "col": 0
+   "name": "California"
   },
   {
    "code": "CO",
-   "name": "Colorado",
-   "row": 4,
-   "col": 2
+   "name": "Colorado"
   },
   {
    "code": "CT",
-   "name": "Connecticut",
-   "row": 1,
-   "col": 9
-  },
-  {
-   "code": "DE",
-   "name": "Delaware",
-   "row": 3,
-   "col": 10
-  },
-  {
-   "code": "FL",
-   "name": "Florida",
-   "row": 6,
-   "col": 8
-  },
-  {
-   "code": "GA",
-   "name": "Georgia",
-   "row": 5,
-   "col": 7
-  },
-  {
-   "code": "HI",
-   "name": "Hawaii",
-   "row": 7,
-   "col": 0
-  },
-  {
-   "code": "ID",
-   "name": "Idaho",
-   "row": 3,
-   "col": 1
-  },
-  {
-   "code": "IL",
-   "name": "Illinois",
-   "row": 3,
-   "col": 5
-  },
-  {
-   "code": "IN",
-   "name": "Indiana",
-   "row": 3,
-   "col": 6
-  },
-  {
-   "code": "IA",
-   "name": "Iowa",
-   "row": 3,
-   "col": 4
-  },
-  {
-   "code": "KS",
-   "name": "Kansas",
-   "row": 4,
-   "col": 3
-  },
-  {
-   "code": "KY",
-   "name": "Kentucky",
-   "row": 4,
-   "col": 6
-  },
-  {
-   "code": "LA",
-   "name": "Louisiana",
-   "row": 6,
-   "col": 4
-  },
-  {
-   "code": "ME",
-   "name": "Maine",
-   "row": 0,
-   "col": 11
-  },
-  {
-   "code": "MD",
-   "name": "Maryland",
-   "row": 4,
-   "col": 9
-  },
-  {
-   "code": "MA",
-   "name": "Massachusetts",
-   "row": 1,
-   "col": 10
-  },
-  {
-   "code": "MI",
-   "name": "Michigan",
-   "row": 2,
-   "col": 6
-  },
-  {
-   "code": "MN",
-   "name": "Minnesota",
-   "row": 2,
-   "col": 4
-  },
-  {
-   "code": "MS",
-   "name": "Mississippi",
-   "row": 5,
-   "col": 5
-  },
-  {
-   "code": "MO",
-   "name": "Missouri",
-   "row": 4,
-   "col": 4
-  },
-  {
-   "code": "MT",
-   "name": "Montana",
-   "row": 2,
-   "col": 1
-  },
-  {
-   "code": "NE",
-   "name": "Nebraska",
-   "row": 3,
-   "col": 3
-  },
-  {
-   "code": "NV",
-   "name": "Nevada",
-   "row": 4,
-   "col": 0
-  },
-  {
-   "code": "NH",
-   "name": "New Hampshire",
-   "row": 0,
-   "col": 10
-  },
-  {
-   "code": "NJ",
-   "name": "New Jersey",
-   "row": 2,
-   "col": 9
-  },
-  {
-   "code": "NM",
-   "name": "New Mexico",
-   "row": 5,
-   "col": 2
-  },
-  {
-   "code": "NY",
-   "name": "New York",
-   "row": 1,
-   "col": 8
-  },
-  {
-   "code": "NC",
-   "name": "North Carolina",
-   "row": 4,
-   "col": 8
-  },
-  {
-   "code": "ND",
-   "name": "North Dakota",
-   "row": 2,
-   "col": 2
-  },
-  {
-   "code": "OH",
-   "name": "Ohio",
-   "row": 3,
-   "col": 7
-  },
-  {
-   "code": "OK",
-   "name": "Oklahoma",
-   "row": 5,
-   "col": 3
-  },
-  {
-   "code": "OR",
-   "name": "Oregon",
-   "row": 3,
-   "col": 0
-  },
-  {
-   "code": "PA",
-   "name": "Pennsylvania",
-   "row": 2,
-   "col": 8
-  },
-  {
-   "code": "RI",
-   "name": "Rhode Island",
-   "row": 2,
-   "col": 10
-  },
-  {
-   "code": "SC",
-   "name": "South Carolina",
-   "row": 5,
-   "col": 8
-  },
-  {
-   "code": "SD",
-   "name": "South Dakota",
-   "row": 2,
-   "col": 3
-  },
-  {
-   "code": "TN",
-   "name": "Tennessee",
-   "row": 4,
-   "col": 5
-  },
-  {
-   "code": "TX",
-   "name": "Texas",
-   "row": 6,
-   "col": 3
-  },
-  {
-   "code": "UT",
-   "name": "Utah",
-   "row": 4,
-   "col": 1
-  },
-  {
-   "code": "VT",
-   "name": "Vermont",
-   "row": 0,
-   "col": 9
-  },
-  {
-   "code": "VA",
-   "name": "Virginia",
-   "row": 3,
-   "col": 8
-  },
-  {
-   "code": "WA",
-   "name": "Washington",
-   "row": 2,
-   "col": 0
-  },
-  {
-   "code": "WV",
-   "name": "West Virginia",
-   "row": 4,
-   "col": 7
-  },
-  {
-   "code": "WI",
-   "name": "Wisconsin",
-   "row": 2,
-   "col": 5
-  },
-  {
-   "code": "WY",
-   "name": "Wyoming",
-   "row": 3,
-   "col": 2
+   "name": "Connecticut"
   },
   {
    "code": "DC",
-   "name": "District of Columbia",
-   "row": 3,
-   "col": 9
+   "name": "District of Columbia"
+  },
+  {
+   "code": "DE",
+   "name": "Delaware"
+  },
+  {
+   "code": "FL",
+   "name": "Florida"
+  },
+  {
+   "code": "GA",
+   "name": "Georgia"
+  },
+  {
+   "code": "HI",
+   "name": "Hawaii"
+  },
+  {
+   "code": "IA",
+   "name": "Iowa"
+  },
+  {
+   "code": "ID",
+   "name": "Idaho"
+  },
+  {
+   "code": "IL",
+   "name": "Illinois"
+  },
+  {
+   "code": "IN",
+   "name": "Indiana"
+  },
+  {
+   "code": "KS",
+   "name": "Kansas"
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky"
+  },
+  {
+   "code": "LA",
+   "name": "Louisiana"
+  },
+  {
+   "code": "MA",
+   "name": "Massachusetts"
+  },
+  {
+   "code": "MD",
+   "name": "Maryland"
+  },
+  {
+   "code": "ME",
+   "name": "Maine"
+  },
+  {
+   "code": "MI",
+   "name": "Michigan"
+  },
+  {
+   "code": "MN",
+   "name": "Minnesota"
+  },
+  {
+   "code": "MO",
+   "name": "Missouri"
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi"
+  },
+  {
+   "code": "MT",
+   "name": "Montana"
+  },
+  {
+   "code": "NC",
+   "name": "North Carolina"
+  },
+  {
+   "code": "ND",
+   "name": "North Dakota"
+  },
+  {
+   "code": "NE",
+   "name": "Nebraska"
+  },
+  {
+   "code": "NH",
+   "name": "New Hampshire"
+  },
+  {
+   "code": "NJ",
+   "name": "New Jersey"
+  },
+  {
+   "code": "NM",
+   "name": "New Mexico"
+  },
+  {
+   "code": "NV",
+   "name": "Nevada"
+  },
+  {
+   "code": "NY",
+   "name": "New York"
+  },
+  {
+   "code": "OH",
+   "name": "Ohio"
+  },
+  {
+   "code": "OK",
+   "name": "Oklahoma"
+  },
+  {
+   "code": "OR",
+   "name": "Oregon"
+  },
+  {
+   "code": "PA",
+   "name": "Pennsylvania"
+  },
+  {
+   "code": "RI",
+   "name": "Rhode Island"
+  },
+  {
+   "code": "SC",
+   "name": "South Carolina"
+  },
+  {
+   "code": "SD",
+   "name": "South Dakota"
+  },
+  {
+   "code": "TN",
+   "name": "Tennessee"
+  },
+  {
+   "code": "TX",
+   "name": "Texas"
+  },
+  {
+   "code": "UT",
+   "name": "Utah"
+  },
+  {
+   "code": "VA",
+   "name": "Virginia"
+  },
+  {
+   "code": "VT",
+   "name": "Vermont"
+  },
+  {
+   "code": "WA",
+   "name": "Washington"
+  },
+  {
+   "code": "WI",
+   "name": "Wisconsin"
+  },
+  {
+   "code": "WV",
+   "name": "West Virginia"
+  },
+  {
+   "code": "WY",
+   "name": "Wyoming"
   }
  ],
  "letters": {
@@ -362,10 +260,10 @@
    "106": 112,
    "107": 555,
    "108": 627,
-   "109": 2050,
-   "110": 705,
-   "111": 550,
-   "112": 689,
+   "109": 2051,
+   "110": 706,
+   "111": 549,
+   "112": 690,
    "113": 660,
    "114": 666,
    "115": 1129,
@@ -388,8 +286,8 @@
    "115": 228,
    "116": 406,
    "117": 487,
-   "118": 299,
-   "119": 302
+   "118": 300,
+   "119": 358
   },
   "IL": {
    "105": 6,
@@ -414,7 +312,7 @@
    "107": 2,
    "108": 16,
    "109": 57,
-   "110": 105,
+   "110": 107,
    "111": 127,
    "112": 121,
    "113": 118,
@@ -423,7 +321,7 @@
    "116": 1522,
    "117": 1103,
    "118": 1199,
-   "119": 978
+   "119": 980
   },
   "NM": {
    "105": 2,
@@ -521,8 +419,8 @@
   },
   "CT": {
    "105": 1,
-   "107": 8,
-   "108": 20,
+   "107": 10,
+   "108": 21,
    "109": 78,
    "110": 91,
    "111": 53,
@@ -531,9 +429,9 @@
    "114": 354,
    "115": 448,
    "116": 521,
-   "117": 280,
+   "117": 281,
    "118": 372,
-   "119": 353
+   "119": 361
   },
   "FL": {
    "105": 1,
@@ -547,13 +445,13 @@
    "114": 444,
    "115": 960,
    "116": 1304,
-   "117": 1596,
+   "117": 1598,
    "118": 903,
-   "119": 371
+   "119": 374
   },
   "OH": {
    "105": 1,
-   "108": 21,
+   "108": 23,
    "109": 12,
    "110": 48,
    "111": 212,
@@ -562,9 +460,9 @@
    "114": 264,
    "115": 402,
    "116": 733,
-   "117": 488,
-   "118": 459,
-   "119": 159
+   "117": 498,
+   "118": 462,
+   "119": 172
   },
   "TX": {
    "105": 1,
@@ -580,8 +478,8 @@
    "115": 272,
    "116": 836,
    "117": 1120,
-   "118": 885,
-   "119": 559
+   "118": 886,
+   "119": 568
   },
   "VT": {
    "105": 1,
@@ -595,10 +493,10 @@
    "113": 94,
    "114": 169,
    "115": 108,
-   "116": 131,
+   "116": 132,
    "117": 67,
    "118": 182,
-   "119": 140
+   "119": 142
   },
   "WA": {
    "105": 1,
@@ -613,14 +511,14 @@
    "114": 173,
    "115": 303,
    "116": 431,
-   "117": 432,
-   "118": 231,
-   "119": 286
+   "117": 435,
+   "118": 232,
+   "119": 295
   },
   "KS": {
    "106": 9,
    "107": 11,
-   "109": 7,
+   "109": 8,
    "110": 4,
    "111": 17,
    "112": 106,
@@ -721,12 +619,12 @@
    "115": 400,
    "116": 652,
    "117": 332,
-   "118": 205,
+   "118": 208,
    "119": 166
   },
   "IA": {
    "107": 28,
-   "109": 7,
+   "109": 8,
    "110": 33,
    "111": 500,
    "112": 631,
@@ -744,7 +642,7 @@
    "109": 21,
    "110": 207,
    "111": 222,
-   "112": 222,
+   "112": 225,
    "113": 185,
    "114": 113,
    "115": 252,
@@ -778,9 +676,9 @@
    "113": 223,
    "114": 174,
    "115": 129,
-   "116": 100,
-   "117": 286,
-   "118": 250,
+   "116": 101,
+   "117": 318,
+   "118": 322,
    "119": 219
   },
   "IN": {
@@ -801,7 +699,7 @@
   "DE": {
    "107": 4,
    "108": 7,
-   "109": 3,
+   "109": 8,
    "110": 1,
    "111": 6,
    "112": 7,
@@ -818,9 +716,9 @@
    "108": 7,
    "109": 11,
    "110": 5,
-   "111": 47,
-   "112": 31,
-   "113": 41,
+   "111": 46,
+   "112": 30,
+   "113": 43,
    "114": 87,
    "115": 320,
    "116": 652,
@@ -855,12 +753,12 @@
    "115": 173,
    "116": 273,
    "117": 288,
-   "118": 172,
+   "118": 173,
    "119": 27
   },
   "ME": {
    "107": 2,
-   "108": 24,
+   "108": 26,
    "109": 8,
    "110": 13,
    "111": 16,
@@ -930,7 +828,7 @@
    "115": 228,
    "116": 212,
    "117": 179,
-   "118": 157,
+   "118": 158,
    "119": 174
   },
   "SC": {
@@ -944,7 +842,7 @@
    "114": 30,
    "115": 56,
    "116": 140,
-   "117": 190,
+   "117": 191,
    "118": 102,
    "119": 46
   },
@@ -959,8 +857,8 @@
    "114": 151,
    "115": 202,
    "116": 334,
-   "117": 432,
-   "118": 430,
+   "117": 435,
+   "118": 432,
    "119": 209
   },
   "MO": {
@@ -987,7 +885,7 @@
    "114": 118,
    "115": 123,
    "116": 201,
-   "117": 523,
+   "117": 527,
    "118": 337,
    "119": 132
   },
@@ -1057,7 +955,7 @@
    "116": 93,
    "117": 243,
    "118": 114,
-   "119": 101
+   "119": 102
   },
   "NE": {
    "108": 1,
@@ -1087,15 +985,15 @@
    "119": 87
   },
   "OK": {
-   "109": 6,
+   "109": 7,
    "110": 3,
    "111": 2,
    "112": 5,
    "113": 92,
    "114": 85,
    "115": 84,
-   "116": 229,
-   "117": 542,
+   "116": 228,
+   "117": 543,
    "118": 238,
    "119": 28
   },
@@ -1105,11 +1003,11 @@
    "111": 22,
    "112": 31,
    "113": 122,
-   "114": 38,
+   "114": 39,
    "115": 32,
-   "116": 47,
+   "116": 46,
    "117": 172,
-   "118": 146,
+   "118": 147,
    "119": 94
   },
   "DC": {
@@ -1213,15 +1111,15 @@
    },
    "109": {
     "Agriculture": 62,
-    "Public health": 417,
+    "Public health": 418,
     "Trade": 53,
-    "Oversight": 466,
+    "Oversight": 467,
     "Medicare": 120,
-    "Education": 186,
-    "Regulation": 391,
+    "Education": 187,
+    "Regulation": 392,
     "Health care": 318,
     "Veterans": 84,
-    "Jobs": 121,
+    "Jobs": 122,
     "Civil rights": 119,
     "Defense": 87,
     "Immigration": 60,
@@ -1231,7 +1129,7 @@
     "Energy": 130,
     "Housing": 121,
     "Human rights": 151,
-    "Climate": 60,
+    "Climate": 61,
     "Disasters": 65,
     "Transportation": 40,
     "Taxes": 16,
@@ -1249,7 +1147,7 @@
     "Climate": 90,
     "Energy": 71,
     "Regulation": 352,
-    "Oversight": 84,
+    "Oversight": 85,
     "Jobs": 76,
     "Medicare": 74,
     "Medicaid": 64,
@@ -1286,7 +1184,7 @@
     "Public health": 19,
     "Technology": 36,
     "Regulation": 76,
-    "Oversight": 48,
+    "Oversight": 47,
     "Agriculture": 20,
     "Housing": 26,
     "Water": 53,
@@ -1319,17 +1217,17 @@
     "Civil rights": 16,
     "Public health": 23,
     "Appropriations": 50,
-    "Jobs": 68,
+    "Jobs": 69,
     "Housing": 62,
     "Banking": 41,
     "Taxes": 20,
-    "Education": 25,
+    "Education": 26,
     "Disasters": 15,
     "Energy": 26,
     "Trade": 27,
     "Crime": 10,
     "Climate": 9,
-    "Oversight": 38,
+    "Oversight": 39,
     "Immigration": 17,
     "Regulation": 18,
     "Technology": 25,
@@ -1431,7 +1329,7 @@
     "Medicare": 22
    },
    "116": {
-    "Disasters": 89,
+    "Disasters": 88,
     "Appropriations": 119,
     "Oversight": 169,
     "Public health": 220,
@@ -1536,7 +1434,7 @@
     "Jobs": 84,
     "Education": 101,
     "Oversight": 233,
-    "Health care": 76,
+    "Health care": 77,
     "Veterans": 48,
     "Medicare": 30,
     "Public health": 65,
@@ -1644,7 +1542,7 @@
     "Appropriations": 5,
     "Education": 2,
     "Budgets": 6,
-    "Transportation": 33,
+    "Transportation": 35,
     "Trade": 15,
     "Health care": 3,
     "Regulation": 9,
@@ -1681,7 +1579,7 @@
    "111": {
     "Housing": 8,
     "Banking": 35,
-    "Budgets": 39,
+    "Budgets": 40,
     "Oversight": 48,
     "Jobs": 31,
     "Defense": 23,
@@ -1691,16 +1589,16 @@
     "Civil rights": 3,
     "Appropriations": 9,
     "Technology": 11,
-    "Energy": 25,
-    "Health care": 11,
     "Medicare": 6,
+    "Health care": 12,
+    "Energy": 25,
+    "Public health": 8,
     "Trade": 3,
     "Taxes": 6,
     "Climate": 4,
     "Disasters": 2,
     "Agriculture": 1,
     "Transportation": 2,
-    "Public health": 7,
     "Immigration": 2,
     "Medicaid": 2,
     "Crime": 1
@@ -1830,7 +1728,7 @@
     "Public health": 45,
     "Energy": 15,
     "Climate": 17,
-    "Water": 48,
+    "Water": 49,
     "Trade": 21,
     "Jobs": 37,
     "Housing": 9,
@@ -1839,7 +1737,7 @@
     "Civil rights": 6,
     "Banking": 10,
     "Oversight": 16,
-    "COVID-19": 170,
+    "COVID-19": 171,
     "Appropriations": 25,
     "Health care": 21,
     "Agriculture": 23,
@@ -1900,14 +1798,14 @@
     "Public health": 15,
     "COVID-19": 2,
     "Immigration": 15,
-    "Human rights": 7,
-    "China": 26,
+    "Human rights": 8,
+    "China": 27,
     "Health care": 19,
     "Regulation": 17,
     "Medicare": 4,
     "Budgets": 12,
     "Trade": 13,
-    "Jobs": 23,
+    "Jobs": 24,
     "Civil rights": 5,
     "Climate": 7,
     "Oversight": 13,
@@ -1921,35 +1819,35 @@
     "Taxes": 6
    },
    "119": {
-    "Taxes": 5,
+    "Taxes": 6,
     "Small business": 7,
-    "COVID-19": 2,
+    "COVID-19": 3,
     "Veterans": 6,
-    "Health care": 21,
+    "Health care": 24,
     "Energy": 14,
     "Transportation": 22,
     "Water": 54,
-    "China": 13,
-    "Trade": 14,
-    "Medicaid": 7,
+    "China": 24,
+    "Trade": 17,
+    "Medicaid": 8,
     "Budgets": 9,
     "Public health": 38,
-    "Education": 21,
-    "Immigration": 22,
+    "Education": 73,
+    "Immigration": 27,
     "Disasters": 11,
-    "Human rights": 11,
-    "Oversight": 12,
+    "Human rights": 12,
+    "Oversight": 55,
     "Agriculture": 15,
     "Climate": 2,
-    "Jobs": 22,
-    "Technology": 19,
-    "Crime": 5,
+    "Jobs": 67,
+    "Technology": 20,
+    "Crime": 8,
     "Medicare": 1,
     "Appropriations": 120,
-    "Regulation": 6,
-    "Civil rights": 4,
+    "Regulation": 8,
+    "Civil rights": 17,
     "Housing": 5,
-    "Defense": 26,
+    "Defense": 28,
     "Banking": 3
    }
   },
@@ -2038,7 +1936,7 @@
     "Regulation": 18,
     "Banking": 9,
     "Immigration": 12,
-    "Defense": 13,
+    "Defense": 14,
     "Education": 8,
     "Jobs": 45,
     "Oversight": 14,
@@ -2286,7 +2184,7 @@
    },
    "119": {
     "Oversight": 98,
-    "Health care": 46,
+    "Health care": 47,
     "Medicare": 16,
     "Immigration": 92,
     "Crime": 22,
@@ -2377,10 +2275,11 @@
    "110": {
     "Defense": 12,
     "Human rights": 26,
-    "Oversight": 26,
+    "Oversight": 28,
+    "Education": 3,
+    "Jobs": 17,
     "Regulation": 29,
     "Budgets": 27,
-    "Education": 1,
     "Climate": 2,
     "Energy": 12,
     "Banking": 9,
@@ -2390,7 +2289,6 @@
     "Trade": 10,
     "Civil rights": 5,
     "Appropriations": 14,
-    "Jobs": 15,
     "Agriculture": 4,
     "Public health": 3,
     "China": 9,
@@ -2406,7 +2304,7 @@
    "111": {
     "Agriculture": 6,
     "Trade": 9,
-    "Jobs": 15,
+    "Jobs": 16,
     "Oversight": 21,
     "Defense": 19,
     "Health care": 9,
@@ -2423,11 +2321,12 @@
     "Taxes": 2,
     "Energy": 17,
     "Climate": 4,
-    "Disasters": 3,
+    "Disasters": 4,
     "China": 7,
-    "Education": 1,
+    "Education": 2,
     "Veterans": 4,
-    "Appropriations": 2
+    "Appropriations": 2,
+    "Housing": 1
    },
    "112": {
     "Defense": 10,
@@ -2486,7 +2385,7 @@
    },
    "114": {
     "Crime": 19,
-    "Civil rights": 5,
+    "Civil rights": 6,
     "Technology": 31,
     "Public health": 34,
     "Education": 21,
@@ -2499,7 +2398,7 @@
     "Regulation": 62,
     "Immigration": 5,
     "Disasters": 3,
-    "Defense": 11,
+    "Defense": 12,
     "Health care": 18,
     "Veterans": 5,
     "Trade": 13,
@@ -2579,7 +2478,7 @@
    "117": {
     "COVID-19": 293,
     "Public health": 99,
-    "Defense": 57,
+    "Defense": 58,
     "Disasters": 27,
     "Technology": 111,
     "Civil rights": 47,
@@ -2589,7 +2488,7 @@
     "Taxes": 26,
     "Jobs": 44,
     "Banking": 75,
-    "Oversight": 76,
+    "Oversight": 77,
     "Immigration": 83,
     "Energy": 70,
     "Housing": 48,
@@ -2598,7 +2497,7 @@
     "Climate": 81,
     "Budgets": 20,
     "Education": 69,
-    "Trade": 21,
+    "Trade": 22,
     "Medicaid": 34,
     "Appropriations": 87,
     "Small business": 10,
@@ -2650,23 +2549,23 @@
     "Small business": 14,
     "Medicare": 75,
     "Health care": 92,
-    "Banking": 17,
+    "Banking": 19,
     "Regulation": 49,
     "Immigration": 104,
-    "Housing": 12,
+    "Housing": 16,
     "Trade": 45,
     "China": 26,
-    "Technology": 99,
+    "Technology": 101,
     "Medicaid": 80,
     "Public health": 48,
-    "Oversight": 235,
+    "Oversight": 236,
     "Budgets": 39,
     "Agriculture": 13,
-    "Education": 75,
+    "Education": 76,
     "Crime": 32,
     "Climate": 15,
     "Jobs": 61,
-    "Appropriations": 128,
+    "Appropriations": 129,
     "Water": 30,
     "Energy": 42,
     "Transportation": 35,
@@ -2872,6 +2771,7 @@
     "Technology": 5,
     "Housing": 6,
     "Immigration": 5,
+    "Oversight": 2,
     "Health care": 14,
     "Transportation": 11,
     "Water": 20,
@@ -2892,8 +2792,7 @@
     "Veterans": 3,
     "Civil rights": 1,
     "Crime": 3,
-    "Budgets": 5,
-    "Oversight": 1
+    "Budgets": 5
    },
    "119": {
     "Budgets": 16,
@@ -3740,7 +3639,7 @@
     "Energy": 9,
     "Immigration": 45,
     "Banking": 20,
-    "Education": 34,
+    "Education": 33,
     "Civil rights": 44,
     "Transportation": 27,
     "Crime": 9,
@@ -3781,7 +3680,7 @@
     "Immigration": 28,
     "Transportation": 59,
     "Medicare": 12,
-    "Disasters": 33,
+    "Disasters": 34,
     "Small business": 13,
     "Regulation": 14,
     "Medicaid": 15,
@@ -3792,7 +3691,7 @@
     "Taxes": 39,
     "Budgets": 9,
     "Agriculture": 17,
-    "Climate": 25,
+    "Climate": 26,
     "Housing": 15,
     "Energy": 13,
     "Water": 13,
@@ -4341,16 +4240,20 @@
     "Taxes": 1,
     "Banking": 2,
     "Housing": 2,
-    "Regulation": 2,
-    "Oversight": 1,
+    "Regulation": 3,
+    "Oversight": 3,
     "Climate": 1,
-    "Energy": 1
+    "Energy": 2,
+    "Transportation": 1,
+    "Public health": 1
    },
    "108": {
     "Appropriations": 1,
     "Oversight": 1,
     "Defense": 4,
     "Public health": 1,
+    "Water": 1,
+    "Regulation": 1,
     "Budgets": 1,
     "Small business": 1,
     "China": 1,
@@ -4573,34 +4476,34 @@
     "Banking": 2
    },
    "117": {
-    "Climate": 9,
-    "Regulation": 13,
-    "Education": 35,
-    "COVID-19": 42,
-    "Appropriations": 100,
-    "Health care": 24,
-    "Public health": 14,
-    "Jobs": 15,
     "Housing": 21,
+    "Appropriations": 101,
     "Agriculture": 13,
-    "Defense": 18,
-    "Budgets": 5,
-    "Transportation": 21,
+    "Jobs": 15,
     "Water": 16,
+    "Climate": 9,
+    "Defense": 18,
+    "Immigration": 6,
+    "Disasters": 6,
+    "Banking": 7,
+    "Education": 35,
+    "Health care": 24,
+    "Small business": 4,
+    "Medicaid": 5,
+    "Veterans": 9,
+    "Transportation": 21,
+    "Human rights": 10,
+    "Regulation": 13,
+    "COVID-19": 42,
+    "Public health": 14,
+    "Budgets": 5,
     "Oversight": 18,
     "Trade": 10,
     "China": 3,
     "Technology": 16,
-    "Disasters": 6,
     "Medicare": 3,
     "Crime": 4,
     "Energy": 5,
-    "Immigration": 6,
-    "Banking": 7,
-    "Small business": 4,
-    "Medicaid": 5,
-    "Veterans": 9,
-    "Human rights": 10,
     "Civil rights": 5,
     "Taxes": 1
    },
@@ -4638,31 +4541,31 @@
    "119": {
     "Defense": 33,
     "Crime": 20,
-    "Public health": 27,
+    "Public health": 28,
     "Medicaid": 14,
-    "Appropriations": 90,
+    "Appropriations": 98,
     "Immigration": 30,
-    "Oversight": 72,
+    "Oversight": 76,
     "Regulation": 21,
     "Health care": 24,
-    "Energy": 23,
+    "Energy": 24,
     "Trade": 17,
     "Housing": 14,
     "Agriculture": 20,
     "Disasters": 17,
-    "Education": 23,
-    "Civil rights": 13,
+    "Education": 26,
+    "Civil rights": 14,
     "Medicare": 7,
     "Budgets": 9,
     "Human rights": 16,
     "Veterans": 10,
     "Technology": 17,
-    "Jobs": 23,
+    "Jobs": 24,
     "Climate": 8,
     "COVID-19": 3,
     "Transportation": 17,
     "Banking": 3,
-    "Taxes": 14,
+    "Taxes": 16,
     "China": 3,
     "Water": 7,
     "Small business": 2
@@ -4918,10 +4821,10 @@
     "Immigration": 82,
     "Human rights": 136,
     "Technology": 130,
-    "Oversight": 107,
+    "Oversight": 109,
     "Trade": 68,
     "Civil rights": 84,
-    "Defense": 132,
+    "Defense": 134,
     "Appropriations": 200,
     "Regulation": 73,
     "Education": 184,
@@ -4976,7 +4879,7 @@
    "119": {
     "Appropriations": 201,
     "Water": 63,
-    "Health care": 36,
+    "Health care": 37,
     "Crime": 20,
     "Housing": 19,
     "Transportation": 26,
@@ -4985,19 +4888,19 @@
     "Defense": 17,
     "Human rights": 18,
     "Education": 30,
-    "Public health": 15,
+    "Public health": 18,
     "Jobs": 27,
     "Veterans": 11,
     "Energy": 8,
     "Small business": 6,
-    "China": 6,
+    "China": 9,
     "Taxes": 5,
     "Medicaid": 11,
     "Immigration": 32,
     "Medicare": 13,
     "Oversight": 19,
     "Climate": 7,
-    "Trade": 15,
+    "Trade": 18,
     "Agriculture": 15,
     "Regulation": 8,
     "Budgets": 10,
@@ -5010,17 +4913,20 @@
     "Veterans": 1
    },
    "108": {
-    "Jobs": 6,
+    "Jobs": 8,
     "Taxes": 6,
     "Trade": 8,
     "Regulation": 3,
     "Veterans": 6,
     "Public health": 1,
     "Transportation": 2,
-    "Civil rights": 2,
+    "Civil rights": 3,
     "Energy": 2,
-    "Oversight": 2,
-    "Defense": 2
+    "Oversight": 3,
+    "Defense": 2,
+    "Education": 2,
+    "Medicare": 1,
+    "Health care": 1
    },
    "109": {
     "Appropriations": 3,
@@ -5237,7 +5143,7 @@
     "Housing": 43,
     "Climate": 5,
     "Energy": 17,
-    "Jobs": 86,
+    "Jobs": 85,
     "Regulation": 31,
     "Medicare": 48,
     "Trade": 30,
@@ -5251,7 +5157,7 @@
    },
    "117": {
     "Taxes": 20,
-    "COVID-19": 112,
+    "COVID-19": 122,
     "Jobs": 78,
     "Technology": 21,
     "Regulation": 23,
@@ -5265,12 +5171,13 @@
     "Trade": 33,
     "Oversight": 33,
     "Veterans": 13,
+    "Housing": 25,
+    "Banking": 13,
     "China": 26,
     "Small business": 7,
     "Civil rights": 12,
     "Crime": 17,
     "Defense": 22,
-    "Housing": 5,
     "Health care": 32,
     "Medicare": 19,
     "Immigration": 16,
@@ -5278,7 +5185,6 @@
     "Energy": 33,
     "Water": 30,
     "Agriculture": 13,
-    "Banking": 3,
     "Disasters": 3
    },
    "118": {
@@ -5301,12 +5207,12 @@
     "China": 22,
     "Taxes": 17,
     "Small business": 9,
-    "Banking": 12,
+    "Banking": 15,
     "Oversight": 16,
     "Agriculture": 15,
     "Defense": 25,
     "Education": 13,
-    "Housing": 16,
+    "Housing": 22,
     "Climate": 11,
     "Immigration": 14,
     "Human rights": 4,
@@ -5315,7 +5221,7 @@
    },
    "119": {
     "Taxes": 5,
-    "Energy": 9,
+    "Energy": 22,
     "Education": 14,
     "Immigration": 11,
     "Health care": 13,
@@ -5324,23 +5230,23 @@
     "Trade": 7,
     "Crime": 9,
     "Banking": 4,
-    "Transportation": 18,
-    "Appropriations": 49,
+    "Transportation": 20,
+    "Appropriations": 62,
     "Civil rights": 6,
     "Technology": 12,
-    "Oversight": 11,
+    "Oversight": 16,
     "Agriculture": 7,
-    "Defense": 7,
+    "Defense": 9,
+    "Water": 32,
+    "Regulation": 5,
+    "Disasters": 3,
+    "Budgets": 6,
+    "Housing": 5,
+    "Public health": 7,
+    "Small business": 3,
     "Medicaid": 6,
     "China": 3,
-    "Veterans": 4,
-    "Small business": 3,
-    "Water": 19,
-    "Regulation": 2,
-    "Budgets": 5,
-    "Public health": 6,
-    "Housing": 5,
-    "Disasters": 2
+    "Veterans": 4
    }
   },
   "TX": {
@@ -5648,7 +5554,7 @@
    "118": {
     "Veterans": 26,
     "Health care": 54,
-    "Transportation": 96,
+    "Transportation": 97,
     "Appropriations": 341,
     "Defense": 43,
     "Medicare": 31,
@@ -5657,13 +5563,13 @@
     "Human rights": 40,
     "Water": 81,
     "Housing": 22,
-    "Regulation": 49,
+    "Regulation": 50,
     "Civil rights": 24,
     "COVID-19": 20,
-    "Jobs": 22,
+    "Jobs": 23,
     "Climate": 27,
     "Oversight": 66,
-    "Trade": 46,
+    "Trade": 47,
     "Budgets": 25,
     "Agriculture": 38,
     "Crime": 62,
@@ -5672,21 +5578,21 @@
     "Small business": 15,
     "Public health": 26,
     "Disasters": 37,
-    "Energy": 40,
+    "Energy": 41,
     "China": 23,
     "Taxes": 11,
     "Banking": 3
    },
    "119": {
     "Appropriations": 245,
-    "Transportation": 51,
-    "Education": 43,
+    "Transportation": 52,
+    "Education": 44,
     "Health care": 45,
     "Veterans": 21,
     "Housing": 12,
-    "Small business": 7,
+    "Small business": 15,
     "Immigration": 66,
-    "Crime": 42,
+    "Crime": 43,
     "Water": 53,
     "Medicaid": 11,
     "Public health": 26,
@@ -5698,13 +5604,13 @@
     "Defense": 27,
     "Civil rights": 23,
     "Medicare": 7,
-    "Oversight": 65,
+    "Oversight": 74,
     "Taxes": 4,
     "Human rights": 17,
     "Energy": 22,
     "Technology": 20,
     "Regulation": 19,
-    "China": 10,
+    "China": 18,
     "Budgets": 14,
     "Climate": 11
    }
@@ -5926,20 +5832,20 @@
     "Public health": 12,
     "Medicare": 6,
     "Medicaid": 12,
-    "Health care": 20,
+    "Health care": 21,
     "Jobs": 18,
     "Transportation": 2,
     "Technology": 2,
     "Regulation": 8,
     "Disasters": 10,
-    "Appropriations": 4,
+    "Appropriations": 5,
     "Oversight": 17,
     "Education": 4,
     "Defense": 11,
     "Budgets": 7,
     "Taxes": 3,
     "Housing": 3,
-    "COVID-19": 39,
+    "COVID-19": 40,
     "Banking": 2,
     "Human rights": 11,
     "Agriculture": 7,
@@ -6010,7 +5916,7 @@
     "Jobs": 17,
     "Health care": 15,
     "Housing": 6,
-    "Education": 15,
+    "Education": 16,
     "Civil rights": 23,
     "Immigration": 15,
     "Disasters": 9,
@@ -6027,11 +5933,11 @@
     "Technology": 7,
     "Agriculture": 3,
     "Small business": 1,
-    "Appropriations": 24,
+    "Appropriations": 26,
     "Crime": 3,
     "Water": 6,
     "Climate": 2,
-    "Public health": 9,
+    "Public health": 10,
     "COVID-19": 1,
     "Transportation": 1
    }
@@ -6301,13 +6207,13 @@
     "Jobs": 36,
     "Immigration": 30,
     "Housing": 24,
-    "Transportation": 53,
+    "Transportation": 54,
     "Small business": 21,
     "Trade": 9,
-    "Energy": 36,
-    "Regulation": 13,
+    "Energy": 37,
+    "Regulation": 14,
     "Health care": 47,
-    "Appropriations": 69,
+    "Appropriations": 71,
     "Disasters": 16,
     "Water": 29,
     "Veterans": 17,
@@ -6329,12 +6235,12 @@
     "Trade": 9,
     "Agriculture": 13,
     "Climate": 24,
-    "Energy": 23,
+    "Energy": 24,
     "Technology": 13,
     "Jobs": 23,
-    "Education": 4,
+    "Education": 5,
     "Appropriations": 28,
-    "Transportation": 40,
+    "Transportation": 41,
     "Crime": 2,
     "Taxes": 11,
     "Health care": 34,
@@ -6360,30 +6266,30 @@
    "119": {
     "Human rights": 28,
     "Agriculture": 11,
-    "Appropriations": 53,
+    "Appropriations": 61,
     "Budgets": 17,
     "Jobs": 21,
-    "Housing": 7,
+    "Housing": 8,
     "Energy": 18,
     "Medicare": 8,
     "Medicaid": 15,
     "Health care": 43,
     "Public health": 29,
     "Veterans": 14,
-    "Immigration": 47,
-    "Education": 19,
-    "Defense": 19,
-    "Oversight": 41,
-    "Civil rights": 20,
+    "Immigration": 48,
+    "Education": 23,
+    "Civil rights": 21,
+    "Defense": 20,
+    "Oversight": 44,
+    "COVID-19": 5,
     "Trade": 9,
     "Crime": 12,
     "Taxes": 9,
     "Disasters": 23,
     "Climate": 4,
-    "COVID-19": 4,
     "Banking": 6,
     "Water": 15,
-    "Transportation": 11,
+    "Transportation": 12,
     "Small business": 8,
     "Technology": 4,
     "Regulation": 11,
@@ -6403,11 +6309,12 @@
     "Agriculture": 4
    },
    "109": {
+    "Public health": 1,
+    "Education": 2,
     "Veterans": 2,
     "Medicare": 2,
     "Crime": 1,
     "Disasters": 2,
-    "Education": 1,
     "Budgets": 1,
     "Appropriations": 1,
     "Defense": 1
@@ -7127,11 +7034,11 @@
     "Technology": 30,
     "Medicaid": 5,
     "Regulation": 57,
-    "Oversight": 21,
+    "Oversight": 22,
     "Public health": 20,
     "Crime": 22,
     "Defense": 6,
-    "Human rights": 11,
+    "Human rights": 12,
     "China": 5,
     "Civil rights": 11,
     "Immigration": 25,
@@ -7999,7 +7906,7 @@
    "116": {
     "Immigration": 41,
     "Crime": 8,
-    "Oversight": 54,
+    "Oversight": 51,
     "Regulation": 21,
     "Veterans": 16,
     "Banking": 10,
@@ -8370,11 +8277,11 @@
     "Medicare": 10,
     "Medicaid": 11,
     "Health care": 40,
-    "COVID-19": 111,
+    "COVID-19": 112,
     "Energy": 22,
     "Climate": 10,
     "Agriculture": 20,
-    "Small business": 12,
+    "Small business": 13,
     "Taxes": 8,
     "Housing": 7,
     "Budgets": 25,
@@ -8394,13 +8301,13 @@
     "Water": 4,
     "China": 18,
     "Veterans": 7,
-    "Disasters": 3,
+    "Disasters": 4,
     "Defense": 22,
     "Banking": 3
    },
    "118": {
     "Transportation": 43,
-    "Trade": 7,
+    "Trade": 8,
     "Agriculture": 18,
     "Public health": 8,
     "Regulation": 16,
@@ -8413,15 +8320,15 @@
     "COVID-19": 5,
     "Small business": 6,
     "Budgets": 3,
-    "Defense": 6,
-    "Jobs": 20,
+    "Defense": 7,
+    "Jobs": 22,
     "Housing": 10,
     "Disasters": 5,
-    "Human rights": 10,
+    "Human rights": 11,
     "Medicare": 2,
     "Crime": 10,
-    "Taxes": 1,
-    "China": 10,
+    "Taxes": 2,
+    "China": 13,
     "Water": 8,
     "Climate": 6,
     "Education": 9,
@@ -8480,7 +8387,8 @@
     "Regulation": 1,
     "Energy": 1,
     "Agriculture": 1,
-    "Climate": 1
+    "Climate": 1,
+    "Transportation": 1
    },
    "110": {
     "Defense": 3,
@@ -8837,7 +8745,7 @@
    "111": {
     "Transportation": 24,
     "Human rights": 22,
-    "Civil rights": 15,
+    "Civil rights": 16,
     "China": 7,
     "Energy": 5,
     "Jobs": 26,
@@ -8868,7 +8776,7 @@
    "112": {
     "China": 34,
     "Housing": 20,
-    "Oversight": 19,
+    "Oversight": 22,
     "Crime": 19,
     "Defense": 29,
     "Trade": 5,
@@ -8883,8 +8791,8 @@
     "Immigration": 3,
     "Health care": 4,
     "Energy": 13,
-    "Water": 5,
-    "Regulation": 14,
+    "Water": 8,
+    "Regulation": 17,
     "Small business": 7,
     "Agriculture": 11,
     "Banking": 7,
@@ -9475,7 +9383,7 @@
     "Education": 60,
     "Technology": 17,
     "Regulation": 18,
-    "China": 7,
+    "China": 8,
     "Defense": 29,
     "Banking": 10,
     "Oversight": 52,
@@ -9684,9 +9592,9 @@
     "Housing": 1
    },
    "116": {
-    "Jobs": 8,
-    "Education": 12,
-    "Appropriations": 8,
+    "Jobs": 9,
+    "Education": 13,
+    "Appropriations": 9,
     "COVID-19": 49,
     "Medicaid": 4,
     "Public health": 13,
@@ -9694,13 +9602,13 @@
     "Disasters": 6,
     "Agriculture": 8,
     "Defense": 8,
-    "Oversight": 8,
-    "Civil rights": 7,
+    "Oversight": 9,
+    "Civil rights": 8,
     "Health care": 5,
     "Banking": 3,
     "Climate": 1,
     "Energy": 1,
-    "Regulation": 5,
+    "Regulation": 6,
     "Budgets": 2,
     "Immigration": 3,
     "Taxes": 2,
@@ -9715,65 +9623,66 @@
     "Crime": 1
    },
    "117": {
-    "COVID-19": 47,
-    "Small business": 10,
-    "Jobs": 21,
-    "Taxes": 8,
-    "Energy": 20,
+    "COVID-19": 58,
+    "Small business": 13,
+    "Jobs": 53,
+    "Taxes": 9,
+    "Energy": 21,
     "Climate": 6,
     "Veterans": 8,
-    "Health care": 20,
+    "Health care": 29,
     "Water": 37,
-    "Public health": 18,
+    "Public health": 20,
     "Immigration": 35,
     "Medicaid": 7,
     "Budgets": 10,
     "Technology": 10,
-    "Civil rights": 10,
-    "Appropriations": 73,
+    "Civil rights": 21,
+    "Appropriations": 75,
     "Crime": 15,
-    "Education": 18,
-    "Oversight": 9,
+    "Education": 50,
+    "Oversight": 26,
     "Agriculture": 9,
-    "Transportation": 13,
+    "Transportation": 14,
     "Trade": 1,
-    "Regulation": 6,
-    "Defense": 10,
+    "Regulation": 20,
+    "Defense": 11,
     "China": 6,
     "Disasters": 14,
-    "Housing": 7,
+    "Housing": 9,
     "Human rights": 4,
     "Banking": 1,
     "Medicare": 1
    },
    "118": {
+    "Oversight": 58,
+    "Education": 85,
+    "Jobs": 88,
+    "COVID-19": 6,
+    "Crime": 19,
+    "Banking": 3,
+    "China": 5,
+    "Health care": 10,
+    "Regulation": 24,
+    "Civil rights": 5,
+    "Immigration": 8,
+    "Agriculture": 11,
+    "Appropriations": 162,
+    "Trade": 5,
+    "Housing": 11,
+    "Medicare": 2,
+    "Taxes": 3,
+    "Climate": 7,
+    "Water": 66,
+    "Small business": 3,
     "Energy": 7,
     "Defense": 16,
     "Transportation": 25,
-    "Appropriations": 159,
     "Budgets": 12,
-    "Climate": 6,
-    "Jobs": 16,
-    "Civil rights": 1,
-    "Regulation": 10,
-    "Water": 65,
-    "Health care": 8,
-    "Crime": 18,
-    "Education": 13,
     "Technology": 12,
-    "Oversight": 5,
     "Public health": 6,
-    "Agriculture": 8,
     "Disasters": 21,
-    "Housing": 9,
-    "Medicare": 2,
     "Veterans": 4,
-    "Immigration": 4,
-    "Small business": 2,
-    "China": 4,
-    "Trade": 4,
-    "Taxes": 1,
-    "Banking": 2,
     "Human rights": 1
    },
    "119": {
@@ -10129,6 +10038,9 @@
     "Water": 2
    },
    "109": {
+    "Appropriations": 1,
+    "Budgets": 1,
+    "Oversight": 2,
     "Health care": 3,
     "Public health": 3,
     "Technology": 2
@@ -10414,9 +10326,9 @@
     "Technology": 1,
     "Budgets": 2,
     "Immigration": 1,
-    "Civil rights": 1,
+    "Civil rights": 9,
     "Crime": 1,
-    "Jobs": 4,
+    "Jobs": 12,
     "Public health": 2,
     "Education": 5,
     "Medicare": 3,
@@ -10493,7 +10405,7 @@
     "Transportation": 37,
     "Energy": 8,
     "Education": 37,
-    "Jobs": 48,
+    "Jobs": 49,
     "Immigration": 47,
     "Oversight": 53,
     "Regulation": 32,
@@ -11035,6 +10947,8 @@
     "Human rights": 4
    },
    "118": {
+    "Appropriations": 11,
+    "Taxes": 6,
     "Energy": 21,
     "Transportation": 11,
     "Medicare": 20,
@@ -11043,11 +10957,9 @@
     "Jobs": 20,
     "China": 8,
     "Medicaid": 12,
-    "Taxes": 5,
     "Small business": 10,
     "Technology": 3,
     "Regulation": 44,
-    "Appropriations": 10,
     "Housing": 2,
     "Banking": 4,
     "Immigration": 14,
@@ -11103,7 +11015,7 @@
     "Appropriations": 1,
     "Jobs": 1,
     "China": 1,
-    "Oversight": 2
+    "Oversight": 4
    },
    "109": {
     "Budgets": 2,
@@ -11153,6 +11065,7 @@
     "Disasters": 2,
     "Regulation": 1,
     "Veterans": 8,
+    "Budgets": 1,
     "Transportation": 1,
     "Education": 1,
     "Agriculture": 1,
@@ -11588,7 +11501,7 @@
     "Human rights": 4,
     "Trade": 25,
     "Oversight": 21,
-    "Technology": 6,
+    "Technology": 7,
     "Crime": 7,
     "Water": 7,
     "Climate": 6
@@ -11849,12 +11762,12 @@
     "Agriculture": 3,
     "Defense": 12,
     "Veterans": 4,
-    "Transportation": 8,
+    "Transportation": 9,
     "Housing": 6,
     "Jobs": 14,
     "Education": 26,
     "Health care": 18,
-    "Water": 19,
+    "Water": 20,
     "Regulation": 4,
     "China": 2,
     "Climate": 10,
@@ -12380,7 +12293,7 @@
     "Crime": 11,
     "Taxes": 7,
     "Regulation": 22,
-    "Oversight": 47,
+    "Oversight": 48,
     "Appropriations": 22,
     "Climate": 19,
     "Transportation": 11,
@@ -12390,9 +12303,9 @@
     "Budgets": 5,
     "Medicare": 2,
     "COVID-19": 3,
-    "Health care": 5,
+    "Health care": 6,
     "Agriculture": 2,
-    "Defense": 1,
+    "Defense": 2,
     "Disasters": 11,
     "Small business": 5,
     "Jobs": 5,
@@ -12606,13 +12519,14 @@
     "Jobs": 15,
     "Small business": 17,
     "COVID-19": 34,
-    "Oversight": 25,
+    "Oversight": 26,
     "Trade": 5,
     "Agriculture": 11,
     "Taxes": 14,
     "Health care": 11,
-    "Medicare": 10,
+    "Medicare": 11,
     "Public health": 11,
+    "Medicaid": 5,
     "Defense": 8,
     "China": 10,
     "Civil rights": 13,
@@ -12622,7 +12536,6 @@
     "Energy": 6,
     "Appropriations": 15,
     "Budgets": 6,
-    "Medicaid": 4,
     "Human rights": 2,
     "Housing": 2,
     "Crime": 10,
@@ -12923,25 +12836,25 @@
     "Appropriations": 189,
     "Health care": 38,
     "Water": 36,
-    "Education": 36,
+    "Education": 37,
     "Veterans": 22,
     "Small business": 22,
     "Disasters": 19,
     "Technology": 21,
-    "Jobs": 37,
+    "Jobs": 38,
     "Defense": 16,
-    "Energy": 18,
-    "Banking": 6,
+    "Energy": 19,
+    "Banking": 7,
     "Public health": 28,
     "Crime": 10,
-    "Housing": 12,
-    "Oversight": 13,
+    "Housing": 14,
+    "Oversight": 14,
     "Human rights": 18,
-    "Climate": 7,
+    "Climate": 8,
     "Medicare": 16,
     "Budgets": 17,
-    "Trade": 11,
-    "Immigration": 13,
+    "Trade": 12,
+    "Immigration": 14,
     "Taxes": 6,
     "Agriculture": 10,
     "Medicaid": 5,
@@ -12951,8 +12864,8 @@
    "118": {
     "Public health": 27,
     "Disasters": 25,
-    "Oversight": 22,
-    "Transportation": 56,
+    "Oversight": 23,
+    "Transportation": 57,
     "Water": 34,
     "China": 11,
     "Energy": 31,
@@ -13443,7 +13356,7 @@
     "Energy": 11,
     "Veterans": 9,
     "Water": 6,
-    "Regulation": 4,
+    "Regulation": 5,
     "Transportation": 1,
     "Civil rights": 3,
     "Oversight": 5,
@@ -13455,7 +13368,7 @@
     "Budgets": 3,
     "Medicaid": 2,
     "Climate": 4,
-    "Taxes": 10,
+    "Taxes": 11,
     "Immigration": 6,
     "Technology": 1
    },
@@ -13531,7 +13444,7 @@
     "Technology": 4,
     "Veterans": 2,
     "Water": 10,
-    "Energy": 29,
+    "Energy": 28,
     "COVID-19": 80,
     "Public health": 13,
     "Jobs": 14,
@@ -13558,7 +13471,7 @@
     "Human rights": 7,
     "Civil rights": 18,
     "Water": 18,
-    "Appropriations": 110,
+    "Appropriations": 114,
     "Defense": 21,
     "Veterans": 16,
     "Medicare": 10,
@@ -13608,28 +13521,28 @@
     "Agriculture": 7
    },
    "119": {
-    "Trade": 21,
-    "Energy": 2,
-    "Agriculture": 14,
-    "Appropriations": 50,
-    "Disasters": 19,
-    "Immigration": 6,
-    "Public health": 4,
-    "Defense": 8,
-    "Banking": 2,
-    "Regulation": 8,
-    "Small business": 3,
-    "Taxes": 2,
+    "Education": 9,
     "Oversight": 7,
-    "China": 2,
-    "Transportation": 15,
-    "Jobs": 8,
-    "Health care": 8,
-    "Education": 8,
     "Civil rights": 2,
+    "Trade": 21,
+    "Agriculture": 14,
+    "Public health": 4,
+    "Disasters": 19,
     "Water": 8,
+    "Appropriations": 50,
     "Crime": 6,
     "Housing": 5,
+    "Jobs": 8,
+    "Health care": 8,
+    "Transportation": 15,
+    "Regulation": 8,
+    "Energy": 2,
+    "Immigration": 6,
+    "Defense": 8,
+    "Banking": 2,
+    "Small business": 3,
+    "Taxes": 2,
+    "China": 2,
     "Budgets": 1,
     "Technology": 4,
     "Medicare": 1,
@@ -14786,7 +14699,7 @@
    },
    "118": {
     "Medicaid": 3,
-    "Regulation": 26,
+    "Regulation": 27,
     "Defense": 6,
     "Medicare": 5,
     "Health care": 11,
@@ -14823,6 +14736,7 @@
     "Jobs": 13,
     "Immigration": 3,
     "Veterans": 1,
+    "Education": 3,
     "China": 2,
     "Trade": 5,
     "Energy": 1,
@@ -14832,9 +14746,8 @@
     "Water": 15,
     "Crime": 3,
     "Technology": 5,
-    "Education": 2,
     "Public health": 2,
-    "Defense": 4,
+    "Defense": 5,
     "Transportation": 6
    }
   },
@@ -15316,7 +15229,8 @@
     "Transportation": 1,
     "Appropriations": 1,
     "Budgets": 1,
-    "Oversight": 1
+    "Oversight": 1,
+    "Public health": 1
    },
    "110": {
     "Disasters": 2,
@@ -15445,9 +15359,9 @@
     "Small business": 13,
     "COVID-19": 90,
     "Regulation": 62,
-    "Oversight": 119,
+    "Oversight": 120,
     "Appropriations": 33,
-    "Defense": 58,
+    "Defense": 59,
     "Medicare": 35,
     "Medicaid": 19,
     "Health care": 41,
@@ -15686,7 +15600,7 @@
     "Regulation": 14,
     "Appropriations": 94,
     "Water": 45,
-    "Transportation": 14,
+    "Transportation": 15,
     "Agriculture": 2,
     "Education": 6,
     "China": 5,
@@ -15696,7 +15610,7 @@
     "Budgets": 2,
     "COVID-19": 9,
     "Disasters": 7,
-    "Oversight": 13,
+    "Oversight": 14,
     "Small business": 2,
     "Defense": 9,
     "Public health": 4,
@@ -15706,9 +15620,10 @@
     "Veterans": 3,
     "Medicaid": 2,
     "Medicare": 2,
-    "Energy": 4,
+    "Energy": 5,
     "Housing": 4,
-    "Jobs": 4
+    "Jobs": 4,
+    "Climate": 1
    },
    "119": {
     "Disasters": 7,

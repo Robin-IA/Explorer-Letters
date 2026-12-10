@@ -63,12 +63,17 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 
 .map-wrap { background: var(--chart-surface); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem; }
 .status { color: var(--faint); }
-.map-grid { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 1fr; gap: 3px; max-width: 72rem; margin: 0 auto; aspect-ratio: 12 / 8; }
-.state-tile { border: 0; border-radius: 3px; padding: 0; display: flex; align-items: center; justify-content: center;
-  font-size: 1.15rem; font-weight: 700; color: var(--ink); background: var(--hair); position: relative; }
-.state-tile:hover, .state-tile:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: -2px; z-index: 1; }
-.state-tile.dark-fill { color: #fff; }
-.state-tile.no-data { color: var(--faint); }
+/* A true US map (Albers-USA-style projection, AK/HI inset near the mainland
+   rather than at true geographic scale/position -- the standard convention
+   for a small map like this one, and the reason the viewBox below isn't a
+   plain lat/long box). Replaces the equal-area tile grid; every
+   state stays a real focusable element even though small states are now
+   small on screen -- the "View as table" toggle is the accessible fallback
+   for those (patterns.html, this page's own lede). */
+.map-grid { display: block; max-width: 72rem; margin: 0 auto; width: 100%; height: auto; }
+.state-shape { fill: var(--hair); stroke: var(--page); stroke-width: 1; cursor: pointer; }
+.state-shape:hover, .state-shape:focus-visible { stroke: var(--focus-stroke, var(--blue-deep)); stroke-width: 2; outline: none; }
+.state-shape.no-data { fill: var(--chart-surface); }
 
 .legend-scale { display: flex; align-items: center; gap: .8rem; justify-content: center; margin-top: 2rem; font-size: 1.25rem; color: var(--muted); }
 .legend-scale .ramp { display: flex; height: 1.2rem; width: 20rem; border-radius: 2px; overflow: hidden; border: 1px solid var(--hair); }
@@ -103,9 +108,10 @@ footer p + p { margin-top: 1em; }
 </header>
 <main class="wrap">
   <h1 class="title">Topics by state</h1>
-  <p class="lede">Which states' members of Congress have written about a topic the most, measured as a share of that
-    state's own letters &mdash; so a small state writing often about one subject stands out the same way a large
-    one does. A letter signed by members from more than one state counts under every signer's own state.</p>
+  <p class="lede">A view of which members of Congress have written about a topic sorted by the state they
+    represent. For example, concerns raised by members in a small state that write often about one subject is
+    on even footing with larger states. A letter signed by multiple members are counted under each signer's own
+    state. Choose the topics below to adjust the view.</p>
 
   <div class="controls">
     <span><label for="topic-select">Topic</label>
@@ -119,7 +125,8 @@ footer p + p { margin-top: 1em; }
 
   <div class="map-wrap">
     <p class="status" id="map-status" role="status"></p>
-    <div class="map-grid" id="map-grid" role="img"></div>
+    <svg class="map-grid" id="map-grid" viewBox="0 0 959 593" xmlns="http://www.w3.org/2000/svg"
+      role="group" aria-label="Map of the United States, each state colored by its share of that state's own letters about the selected topic"></svg>
     <div class="legend-scale" id="legend-scale" hidden>
       <span>Less of the state's letters</span>
       <span class="ramp" id="ramp"></span>
@@ -136,11 +143,13 @@ footer p + p { margin-top: 1em; }
   Want more information? <a href="./?view=about">About Letters from Congress</a>.</p>
   <p>Built from the same controlled topic list as <a href="topics.html">Topics over time</a>, capped to the
   30 most common topics (a state's own letters are too small a sample for a long tail to mean much). States
-  are shown as an equal-area tile grid, not a geographic map, so every state is equally visible regardless of size.</p>
+  are shown in their own shape, on a map, so a small state is small on screen even though its value is on even
+  footing with every other state's; the "View as table" toggle above lists every state at the same size.</p>
   <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
 </div></footer>
 </div>
 
+<script src="us-states-paths.js"></script>
 <script>
 (function () {
   "use strict";
@@ -241,7 +250,31 @@ footer p + p { margin-top: 1em; }
     var rgb = LIGHT.map(function (c, i) { return Math.round(c + (DARK[i] - c) * t); });
     return "rgb(" + rgb.join(",") + ")";
   }
-  function isDark(t) { return t > 0.55; }
+
+  // The hover/focus stroke needs >= 3:1 against whatever fill a state
+  // happens to have (WCAG 1.4.11) -- a single static color fails at the
+  // dark end of the ramp (var(--blue-deep) is literally the ramp's own
+  // darkest fill, so it vanishes there). Pick white or --blue-deep per
+  // state, whichever actually contrasts against that state's own fill.
+  function luminance(rgb) {
+    var a = rgb.map(function (c) {
+      var s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+  }
+  function contrast(rgb1, rgb2) {
+    var l1 = luminance(rgb1), l2 = luminance(rgb2);
+    var lighter = Math.max(l1, l2), darker = Math.min(l1, l2);
+    return (lighter + 0.05) / (darker + 0.05);
+  }
+  var BLUE_DEEP_RGB = [31, 70, 130]; // var(--blue-deep), matches DARK above
+  function strokeFor(t) {
+    var fillRgb = LIGHT.map(function (c, i) { return Math.round(c + (DARK[i] - c) * t); });
+    var white = contrast(fillRgb, [255, 255, 255]);
+    var blue = contrast(fillRgb, BLUE_DEEP_RGB);
+    return white >= blue ? "#fff" : "var(--blue-deep)";
+  }
 
   function render() {
     if (!DATA) return;
@@ -250,35 +283,44 @@ footer p + p { margin-top: 1em; }
     var values = stateValues(topic, when);
     var maxShare = Math.max(0.001, Math.max.apply(null, values.map(function (v) { return v.share; })));
 
-    grid.innerHTML = "";
+    var SVG_NS = "http://www.w3.org/2000/svg";
+    var geo = (window.US_STATE_PATHS && US_STATE_PATHS.paths) || {};
+    while (grid.firstChild) grid.removeChild(grid.firstChild);
     values.forEach(function (v) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "state-tile" + (v.total ? "" : " no-data");
-      btn.style.gridRow = (v.state.row + 1) + " / span 1";
-      btn.style.gridColumn = (v.state.col + 1) + " / span 1";
-      btn.textContent = v.state.code;
+      var d = geo[v.state.code];
+      if (!d) return;   // no shape for this code -- skip rather than draw nothing useful
+      var path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", "state-shape" + (v.total ? "" : " no-data"));
+      // Real keyboard/screen-reader element: a <path> isn't natively
+      // focusable, so it gets the same role and tab stop a <button> would
+      // have had, and the same focus/blur pair the old tile grid used to
+      // show and hide the tooltip.
+      path.setAttribute("tabindex", "0");
+      path.setAttribute("role", "button");
+      path.setAttribute("data-state", v.state.code);
       var pct = v.total ? (100 * v.share).toFixed(1) + "%" : "no letters recorded";
-      btn.setAttribute("aria-label", v.state.name + ": " + pct
+      path.setAttribute("aria-label", v.state.name + ": " + pct
         + (v.total ? " of " + num(v.total) + " letters are about " + topic + " (" + num(v.count) + ")" : ""));
       if (v.total) {
         var t = v.share / maxShare;
-        btn.style.background = fillFor(t);
-        if (isDark(t)) btn.classList.add("dark-fill");
+        path.style.fill = fillFor(t);
+        path.style.setProperty("--focus-stroke", strokeFor(t));
       }
       var show = function (evt) {
         var x = evt.clientX, y = evt.clientY;
-        if (evt.type === "focus") { var r = btn.getBoundingClientRect(); x = r.left; y = r.top; }
+        if (evt.type === "focus") { var r = path.getBoundingClientRect(); x = r.left; y = r.top; }
         showTooltip(x, y, v.total
           ? [row(v.state.name, pct), row("", num(v.count) + " of " + num(v.total) + " letters")]
           : [row(v.state.name, "No letters recorded for this period")]);
       };
-      btn.addEventListener("pointermove", show);
-      btn.addEventListener("pointerenter", show);
-      btn.addEventListener("focus", show);
-      btn.addEventListener("pointerleave", hideTooltip);
-      btn.addEventListener("blur", hideTooltip);
-      grid.appendChild(btn);
+      path.addEventListener("pointermove", show);
+      path.addEventListener("pointerenter", show);
+      path.addEventListener("focus", show);
+      path.addEventListener("pointerleave", hideTooltip);
+      path.addEventListener("blur", hideTooltip);
+      path.addEventListener("click", show);   // touch: no hover/focus event precedes a tap
+      grid.appendChild(path);
     });
 
     var withData = values.filter(function (v) { return v.total; }).length;

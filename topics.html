@@ -19,14 +19,24 @@
      per Robin (2026-12-03) while keeping slot 7 (the red/maroon) exactly
      as first chosen. Re-validated with the dataviz skill's
      validate_palette.js against this chart's own surface -- passes
-     lightness band, chroma floor, CVD separation (worst adjacent Delta E
-     12.1) and the normal-vision floor (worst adjacent 20.3); gold, teal
-     and olive warn under 3:1 contrast, mitigated by the table view
-     (relief channel). Slot 8, gray, is "Other", not a ramp color -- it
-     never competes with a real topic. */
-  --series-1: #1f6feb; --series-2: #d4a017; --series-3: #0fae92;
-  --series-4: #d9541f; --series-5: #a8459e; --series-6: #7fa31f;
-  --series-7: #8f2a35; --series-other: #9a9490;
+     lightness band, chroma floor, CVD separation and the normal-vision
+     floor. Slot 8, gray, is "Other", not a ramp color -- it never competes
+     with a real topic.
+     2026-12-07: a WCAG 1.4.11 pass found gold, teal, olive AND gray (all
+     four, not just the three noted above) under 3:1 against
+     --chart-surface -- these are graphical objects (stacked-bar segments),
+     which 1.4.11 requires to clear 3:1 on their own, so "mitigated by the
+     table view" wasn't a sufficient answer. Darkened all four (hue/chroma
+     held, lightness reduced) to clear 3:1 with a small margin: gold 2.31
+     -> 3.33 (#d4a017 -> #af8413), teal 2.73 -> 3.38 (#0fae92 -> #0d9b82),
+     olive 2.86 -> 3.33 (#7fa31f -> #75961d), gray 2.92 -> 3.33
+     (#9a9490 -> #908a85). Checked pairwise Lab Delta E across the whole
+     8-color set after the change: worst pair 40.55 -> 35.59, still far
+     above the separation the original validation required -- the darkened
+     set stays just as distinguishable as a set. */
+  --series-1: #1f6feb; --series-2: #af8413; --series-3: #0d9b82;
+  --series-4: #d9541f; --series-5: #a8459e; --series-6: #75961d;
+  --series-7: #8f2a35; --series-other: #908a85;
   --chart-surface: #fcfcfb; --gridline: #e6dfd8; --axis: #c3c2b7;
 }
 html { font-size: 10px; -webkit-text-size-adjust: 100%; }
