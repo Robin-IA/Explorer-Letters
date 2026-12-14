@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patterns · Letters from Congress</title>
-<meta name="description" content="Two ways to see everything at once: what members' letters have been about over time, and how members and topics connect.">
+<meta name="description" content="Ways to see everything at once: what members' letters have been about over time, and how members and topics connect.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root {
@@ -27,7 +27,6 @@ p { margin: 0; }
 
 .wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
 .page { min-height: 100vh; display: flex; flex-direction: column; }
-main { flex: 1; }
 
 /* Masthead: the same bar as the home page and every Congress's explorer,
    so moving between them reads as one site (#1636). */
@@ -49,11 +48,12 @@ header.bar nav a:hover { opacity: 1; }
   header.bar a.dl img { height: 2.6rem; }
 }
 
-main { padding: 3.2rem 0 6.4rem; }
+/* main.wrap, not main: .wrap's own padding would win over a plain main (#2138). */
+main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
 h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
 .lede { max-width: 72ch; color: var(--muted); margin-bottom: 3.2rem; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 2.4rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr)); gap: 2.4rem; }
 .card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.8rem; display: flex; flex-direction: column; gap: 1.4rem; }
 .card .icon { width: 4.4rem; height: 4.4rem; }
 .card h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); display: flex; align-items: center; gap: 1.2rem; }
@@ -75,7 +75,7 @@ footer p + p { margin-top: 1em; }
       <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
       <span>Internet Archive</span>
     </a>
-    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html" aria-current="page">Patterns</a><a href="./?view=about">About</a></nav>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html" aria-current="page">Patterns</a><a href="resources.html">Resources</a><a href="./?view=about">About</a></nav>
     <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
       <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
     </a>
@@ -83,8 +83,8 @@ footer p + p { margin-top: 1em; }
 </header>
 <main class="wrap">
   <h1 class="title">Patterns</h1>
-  <p class="lede">Two ways to look at everything at once, instead of one letter or one member at a time.
-    Both start from the same topic list we use to file every letter.</p>
+  <p class="lede">Ways to look at everything at once, instead of one letter or one member at a time.
+    They all start from the same topic list we use to file every letter.</p>
 
   <div class="cards">
     <div class="card">
