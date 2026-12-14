@@ -1,5 +1,5 @@
 {
- "built": "20261214185037",
+ "built": "20261214185651",
  "congresses": [
   {
    "number": 105,
@@ -200,6 +200,15 @@
      "url": "https://web.archive.org/web/20091007125241id_/henrywaxman.house.gov/uploadedfiles/letter_to_governor_johanns.pdf"
     },
     {
+     "thumb": "thumbs/YF4SDUHDIVIN3OMDIL2SUYAVOKCNHIIY.webp",
+     "member": "John F. Kerry",
+     "member_id": "K000148",
+     "to": "Chuck Grassley And Max Baucus",
+     "subject": "On Supporting the Kerry-Schumer Amendment to Strengthen CAFTA Workers' Rights \u2014 to Chairman Grassley and Ranking Member Baucus, 13 June 2005",
+     "date": "2005-06-13",
+     "url": "https://web.archive.org/web/20050624222526id_/kerry.senate.gov/v3/headlines/cafta-house-letter.pdf"
+    },
+    {
      "thumb": "thumbs/Y43DX55KFYA4LNGF44HQXHB3CE23EM75.webp",
      "member": "Fortney Pete Stark",
      "member_id": "S000810",
@@ -209,22 +218,13 @@
      "url": "https://web.archive.org/web/20050214023947id_/house.gov/stark/news/109th/letters/01-12_presbush.pdf"
     },
     {
-     "thumb": "thumbs/SWRRU7HL3J3WZ7U5J6S232JI4WAX4FVF.webp",
-     "member": "John D. Dingell",
-     "member_id": "D000355",
-     "to": "Government Accountability Office",
-     "subject": "On a GAO Survey of Covert Propaganda Contracts by Federal Agencies \u2014 to Comptroller General Walker, 11 January 2005",
-     "date": "2005-01-11",
-     "url": "https://web.archive.org/web/20050205100017id_/house.gov/dingell/documents/letters/gao_covert_propaganda.pdf"
-    },
-    {
-     "thumb": "thumbs/DEFC454OKMIMJ55YF657R6QYDQUPBXLD.webp",
-     "member": "Charles E. Schumer",
-     "member_id": "S000148",
-     "to": "Governor of New York",
-     "subject": "On Reconsidering the Closure of the Camp Pharsalia Corrections Facility \u2014 to Governor Pataki",
-     "date": "2005-01-19",
-     "url": "https://web.archive.org/web/20050124093441id_/schumer.senate.gov/schumerwebsite/pressroom/letters/011905.pataki.pdf"
+     "thumb": "thumbs/KYDEMV4LAAGGOI5RLMK5SVBBTYFZTFTS.webp",
+     "member": "George Miller",
+     "member_id": "M000725",
+     "to": "Richard Pombo",
+     "subject": "On a Resources Committee Investigation of Jack Abramoff and the Northern Marianas \u2014 to Chairman Pombo, 14 April 2005",
+     "date": "2005-04-14",
+     "url": "https://web.archive.org/web/20080203160423id_/georgemiller.house.gov/cnmiletter.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-109/data/letters-from-congress-109th.csv",
@@ -246,6 +246,15 @@
      "url": "https://web.archive.org/web/20070201012104id_/henrywaxman.house.gov/pdfs/letter_thailand_aids_drug_1.10.07.pdf"
     },
     {
+     "thumb": "thumbs/JA3VTBZ75TIWY4EYNYKFKLZOBHY4TQI2.webp",
+     "member": "John F. Kerry",
+     "member_id": "K000148",
+     "to": "Federal Communications Commission",
+     "subject": "On Spectrum Auction Rules for 700 MHz That Promote Broadband Competition and Public Safety \u2014 to Chairman Martin, 12 June 2007",
+     "date": "2007-06-12",
+     "url": "https://web.archive.org/web/20070628061832id_/kerry.senate.gov/newsroom/pdf/6.12.07_martin_fcc_letter.pdf"
+    },
+    {
      "thumb": "thumbs/3WSS46YIHORMG6SPCTT4M57KW74PMB3H.webp",
      "member": "Frank R. Wolf",
      "member_id": "W000672",
@@ -262,15 +271,6 @@
      "subject": "On the Defense Department's Use of Contractors as Interrogators at Guantanamo and Elsewhere \u2014 to Secretary Gates, 23 January 2007",
      "date": "2007-01-23",
      "url": "https://web.archive.org/web/20070205063010id_/house.gov/frank/letter%20to%20gates%20-%20contract%20interrogator%20final.pdf"
-    },
-    {
-     "thumb": "thumbs/QFJDBKZWD2UUMIU5HRQVMPSXJ7QPOZGP.webp",
-     "member": "Fortney Pete Stark",
-     "member_id": "S000810",
-     "to": "Executive Office of the President",
-     "subject": "On Appointing a Special Envoy for Sri Lanka \u2014 to President Bush, 31 January 2007",
-     "date": "2007-01-31",
-     "url": "https://web.archive.org/web/20070404051530id_/house.gov/stark/news/110th/letters/20070116_srilanka.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-110/data/letters-from-congress-110th.csv",
@@ -310,13 +310,13 @@
      "url": "https://web.archive.org/web/20090625002442id_/pierluisi.house.gov/pdf/letters/01-12-09-schip-medicaid.pdf"
     },
     {
-     "thumb": "thumbs/BY2BUOBY7X5PW57B3BRSDNSJZ53PDDIZ.webp",
-     "member": "Fortney Pete Stark",
-     "member_id": "S000810",
-     "to": "The President",
-     "subject": "On the Humanitarian Crisis in the Gaza Strip \u2014 to President Bush, 9 January 2009",
-     "date": "2009-01-09",
-     "url": "https://web.archive.org/web/20090115180141id_/house.gov/stark/news/111th/letters/gazaletter.pdf"
+     "thumb": "thumbs/XZHUKFFICPJ5YMUKBFQAWWMJGRAHIDTW.webp",
+     "member": "John Kline",
+     "member_id": "K000363",
+     "to": "Barack Obama",
+     "subject": "On Reconsidering the Closure of More Than 3,000 Chrysler and General Motors Dealerships \u2014 to President Obama, 13 May 2009",
+     "date": "2009-05-13",
+     "url": "https://web.archive.org/web/20090528013142id_/kline.house.gov/uploads/letter%20to%20the%20president%20auto%20dealers.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-111/data/letters-from-congress-111th.csv",
@@ -421,13 +421,13 @@
    "path": "../Explorer-Congressional-Letters-114/",
    "samples": [
     {
-     "thumb": "thumbs/TD3LU33MYY3UMLX5GL6252TU7I2X5EDQ.webp",
-     "member": "Marco Rubio",
-     "member_id": "R000595",
-     "to": "The President",
-     "subject": "On Normalizing Relations with Cuba \u2014 to President Obama, 6 January 2015",
-     "date": "2015-01-06",
-     "url": "https://web.archive.org/web/20170226054959id_/rubio.senate.gov/public/_cache/files/12037935-e81c-40a2-9a54-1852ba697df9/E8DF3A50DEAC842479A4C6B6109A924A.1.6.15-letter-to-obama-re-cuba-hr.pdf"
+     "thumb": "thumbs/6EQGBJTS32K5REW6O3UXZ5QZED542ZPQ.webp",
+     "member": "Bob Goodlatte",
+     "member_id": "G000289",
+     "to": "Bob Goodlatte, Peter Welch, Jim Costa and Steve Womack",
+     "subject": "On Support for the RFS Reform Act \u2014 Coalition to Representatives Goodlatte, Welch, Costa and Womack, 4 February 2015",
+     "date": "2015-02-04",
+     "url": "https://web.archive.org/web/20150313023052id_/goodlatte.house.gov/system/uploads/411/original/rfsreformactsupportletter.pdf"
     },
     {
      "thumb": "thumbs/FFJFID6UFEVQ5KL2RSARLODSTE2WQOYS.webp",
@@ -439,6 +439,15 @@
      "url": "https://web.archive.org/web/20161109062254id_/grassley.senate.gov/sites/default/files/judiciary/upload/public%20safety%20officers%20benefits,%2001-12-15,%20letter%20to%20doj,%20fallen%20iowans%20benefits.pdf"
     },
     {
+     "thumb": "thumbs/TD3LU33MYY3UMLX5GL6252TU7I2X5EDQ.webp",
+     "member": "Marco Rubio",
+     "member_id": "R000595",
+     "to": "The President",
+     "subject": "On Normalizing Relations with Cuba \u2014 to President Obama, 6 January 2015",
+     "date": "2015-01-06",
+     "url": "https://web.archive.org/web/20170226054959id_/rubio.senate.gov/public/_cache/files/12037935-e81c-40a2-9a54-1852ba697df9/E8DF3A50DEAC842479A4C6B6109A924A.1.6.15-letter-to-obama-re-cuba-hr.pdf"
+    },
+    {
      "thumb": "thumbs/LSVCUD3P2IMJH6DAPBOKRTO4FTNAPN6D.webp",
      "member": "Claire McCaskill",
      "member_id": "M001170",
@@ -446,15 +455,6 @@
      "subject": "On Rejecting a House Rule Change Affecting Social Security Disability Benefits \u2014 to Leader McConnell, 9 January 2015",
      "date": "2015-01-09",
      "url": "https://web.archive.org/web/20161109020019id_/mccaskill.senate.gov/imo/media/doc/lettertomcconnellonhouserulechange.pdf"
-    },
-    {
-     "thumb": "thumbs/T4B4JVI4MQWA3TZYJZVNS7IYCJYLSSSA.webp",
-     "member": "Ted Cruz",
-     "member_id": "C001098",
-     "to": "Department of State",
-     "subject": "On OneVoice and the V15 Campaign in Israel's Elections \u2014 to Secretary Kerry, 29 January 2015",
-     "date": "2015-01-29",
-     "url": "https://web.archive.org/web/20150206124252id_/cruz.senate.gov/files/documents/letters/20150129_letter_to_secretary_kerry.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-114/data/letters-from-congress-114th.csv",
@@ -678,13 +678,13 @@
      "url": "https://web.archive.org/web/20250124173311id_/schiff.senate.gov/wp-content/uploads/2025/01/1-13-25-ca-member-letter-invite-donald-trump-to-visit-la-fires-1.pdf"
     },
     {
-     "thumb": "thumbs/CEJNR6TD2WZRZB74J2B3GWJHZL6YIQGT.webp",
-     "member": "Mark R. Warner",
-     "member_id": "W000805",
-     "to": "John Thune and Mike Crapo",
-     "subject": "On Bipartisan Tax and Debt Ceiling Negotiations \u2014 to Majority Leader Thune and Chairman Crapo, 9 January 2025",
-     "date": "2025-01-09",
-     "url": "https://web.archive.org/web/20250111070836id_/warner.senate.gov/public/_cache/files/7/6/7604b5a9-2b08-4da6-b771-abafc2867cb2/d566f4ae7cd32915b9442ed4f21dc33070ab31d8adf473b36d46232052e07464.tcja-final-letter.pdf"
+     "thumb": "thumbs/NBTZAL3BNF56TA62DJSOLP3OQJFQJGYX.webp",
+     "member": "Edward J. Markey",
+     "member_id": "M000133",
+     "to": "The President",
+     "subject": "On Extending the TikTok Divestiture Deadline \u2014 to President Biden, 16 January 2025",
+     "date": "2025-01-16",
+     "url": "https://web.archive.org/web/20250116230018id_/markey.senate.gov/imo/media/doc/letter_to_biden_on_tiktok_sale_deadline.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-119/data/letters-from-congress-119th.csv",
