@@ -1,5 +1,5 @@
 {
- "built": "20261214185651",
+ "built": "20261215000545",
  "congresses": [
   {
    "number": 105,
@@ -126,13 +126,13 @@
      "url": "https://web.archive.org/web/20030901184343id_/harkin.senate.gov/disabilities/idea-letters/nebraska-leg-1.pdf"
     },
     {
-     "thumb": "thumbs/GUFWFB4V3DQPO6WQ4S7KLIWBKCRDXPYY.webp",
-     "member": "George Radanovich",
-     "member_id": "R000004",
-     "to": "Environmental Protection Agency",
-     "subject": "On Washington Aqueduct Sediment Discharge Permit \u2014 to Administrator Whitman, 11 February 2002",
-     "date": "2002-02-11",
-     "url": "https://web.archive.org/web/20040227165807id_/house.gov/radanovich/press/2002/feb02/021102washingtonaqueductletter.pdf"
+     "thumb": "thumbs/NB3OEOZNJJWEFE3NHREYSR6MQULM2UHW.webp",
+     "member": "John F. Kerry",
+     "member_id": "K000148",
+     "to": "The President",
+     "subject": "On Presidential Recognition for the 28 Lost on Texas Tower 4 \u2014 to President Bush, 12 June 2001",
+     "date": "2001-06-12",
+     "url": "https://web.archive.org/web/20110303173052id_/kerry.senate.gov/imo/media/doc/first%20senator%20kerry%20letter%20to%20president%20bush.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-107/data/letters-from-congress-107th.csv",
@@ -632,13 +632,13 @@
      "url": "https://web.archive.org/web/20230206165146id_/bennet.senate.gov/public/_cache/files/e/8/e86ff048-1d4e-4eab-b7fd-3e1c9d4dc445/9798E1BA0A9D404D6BB13DD086E1A507.tps-venezuela-letter-1.23.23.pdf"
     },
     {
-     "thumb": "thumbs/DCEOV375RNGU3XBFOKHE7A52SQLOX3GY.webp",
-     "member": "Josh Hawley",
-     "member_id": "H001089",
-     "to": "Department of Justice",
-     "subject": "On Classified Documents Found at the Penn Biden Center \u2014 to Attorney General Garland, 11 January 2023",
-     "date": "2023-01-11",
-     "url": "https://web.archive.org/web/20230112103445id_/hawley.senate.gov/sites/default/files/2023-01/2023-01-11-senator-hawley-letter-to-garland.pdf"
+     "thumb": "thumbs/ROCKSK4NW3GW3H5WVPTS6ZPZWY4OL5UH.webp",
+     "member": "Bill Cassidy",
+     "member_id": "C001075",
+     "to": "Centers for Medicare and Medicaid Services",
+     "subject": "On Support for Medicare Advantage \u2014 to Administrator Brooks-LaSure, 30 January 2023",
+     "date": "2023-01-30",
+     "url": "https://web.archive.org/web/20230201224507id_/cassidy.senate.gov/imo/media/doc/23.01.30_senate%20bipartisan%20medicare%20advantage%20letter%20(1).pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-118/data/letters-from-congress-118th.csv",

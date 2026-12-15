@@ -631,7 +631,7 @@ async function runSearch(query, term, { focus = false } = {}) {
           : ' · the letters they wrote')
         : term.tag && !term.filed ? ' · the letters written on its stationery, and those addressed to it'
         : (term.names || []).length > 1 ? ` · also written as ${term.names.filter(n => n !== term.label).map(n => n.replace(/@(\d{4})-(\d{4})$/, ' ($1–$2)')).join(', ')}` : '',
-      ...seeAlso(term, ' · See also: ')) : null,
+      ...seeAlso(term, ' · ')) : null,
     status,
     ...groups.values(),
     term ? null : fullTextSection(query, run));
@@ -776,12 +776,16 @@ async function ensureTermIds() {
 }
 
 // A term's related terms (vocabulary/related.csv), as links: "See also:
-// Citigroup" on Citibank, and the reverse.
-function seeAlso(node, lead) {
+// Citigroup" on Citibank, and the reverse. A body that changed its name or
+// was replaced says "Formerly:" or "Later:" instead. `before` goes ahead of
+// the first group only when there is one.
+const SEE_LEADS = [['formerly', 'Formerly: '], ['later', 'Later: '], ['', 'See also: ']];
+function seeAlso(node, before = '') {
   const see = node.see || [];
-  if (!see.length) return [];
-  return [lead, ...see.flatMap((s, i) => [i ? ', ' : '',
-    el('a', { href: `?term=${encodeURIComponent(s.id)}` }, s.label)])];
+  return SEE_LEADS.map(([how, lead]) => [lead, see.filter(s => (s.as || '') === how)])
+    .filter(([, group]) => group.length)
+    .flatMap(([lead, group], g) => [(g ? ' · ' : before) + lead, ...group.flatMap((s, i) => [i ? ', ' : '',
+      el('a', { href: `?term=${encodeURIComponent(s.id)}` }, s.label)])]);
 }
 const MEMBERS_SECTION = 'C-congress-members';
 
@@ -811,7 +815,7 @@ function treeNode(n, needle, depth) {
   const line = [link,
     n.letters ? el('span', { class: 'n' }, `${num(n.letters)} letters`
       + (n.kind === 'member' && n.to ? ` · ${num(n.to)} to them` : '')) : null,
-    (n.see || []).length ? el('span', { class: 'n' }, ...seeAlso(n, 'See also: ')) : null];
+    (n.see || []).length ? el('span', { class: 'n' }, ...seeAlso(n)) : null];
   if (kids.length) {
     return el('li', {}, el('details', { open: Boolean(needle) },
       el('summary', {}, ...line), el('ul', {}, ...kids)));

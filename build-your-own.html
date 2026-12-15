@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your own · Letters from Congress</title>
+<meta name="description" content="Choose letters from members of Congress and make your own page of them, for WordPress, GitHub or your own computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+p { margin: 0; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Masthead: the same bar as the home page and every Congress's explorer,
+   so moving between them reads as one site (#1636). */
+header.bar { background: #2c2c2c; color: #fff; position: relative; }
+header.bar::after { content: ""; display: block; height: 12px;
+  background: linear-gradient(180deg, var(--blue) 0 4px, var(--red) 4px 8px, var(--gold) 8px 12px); }
+header.bar .wrap { min-height: 5.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; flex-wrap: wrap; }
+header.bar a { color: #fff; }
+header.bar a.brand { display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; font-weight: 500; }
+header.bar a.brand:hover { text-decoration: none; }
+header.bar nav { display: flex; gap: 2rem; font-size: 1.35rem; margin-left: auto; }
+header.bar a.dl { display: block; line-height: 0; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.25); }
+header.bar a.dl img { display: block; height: 3.2rem; width: auto; }
+header.bar nav a { opacity: .9; }
+header.bar nav a:hover { opacity: 1; }
+@media (max-width: 700px) {
+  header.bar nav { display: none; }
+  header.bar a.dl { padding-left: 0; border-left: 0; }
+  header.bar a.dl img { height: 2.6rem; }
+}
+
+/* main.wrap, not main: .wrap's own padding would win over a plain main (#2138). */
+main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 3.2rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr)); gap: 2.4rem; }
+.card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.8rem; display: flex; flex-direction: column; gap: 1.4rem; }
+.card .icon { width: 4.4rem; height: 4.4rem; }
+.card h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); display: flex; align-items: center; gap: 1.2rem; }
+.card p { color: var(--ink); }
+.card .links { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.card .links a { text-decoration: underline; }
+.card .links a.go { font-weight: 700; text-decoration: none; border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; }
+.card p.who { color: var(--muted); margin-top: -.8rem; }
+.card .links a.go:hover { background: var(--blue-tint); text-decoration: none; }
+
+.crumb { margin-bottom: .8rem; font-size: 1.4rem; }
+.step { margin-bottom: 4.8rem; }
+.step > h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: 1rem; }
+.step > p { max-width: 72ch; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 1.6rem 2rem; margin: 2rem 0; }
+.f { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.f.wide { grid-column: 1 / -1; align-items: flex-start; }
+label { font-weight: 700; }
+input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--muted); border-radius: 4px; padding: .8rem 1rem; width: 100%; max-width: 100%; }
+.f.wide input, .f.wide textarea { max-width: 72ch; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: 1.4rem; }
+.btn { font: inherit; font-weight: 700; color: #fff; background: var(--blue); border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; cursor: pointer; }
+.btn:hover { background: var(--blue-deep); }
+.btn.second { color: var(--blue-deep); background: #fff; }
+.btn.second:hover { background: var(--blue-tint); }
+.btn:disabled { opacity: .6; cursor: default; }
+.buttons { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.status { font-weight: 700; min-height: 1.55em; margin: 1.2rem 0; }
+.found { margin: 0; padding: 0; list-style: none; max-width: 90ch; }
+.found li { padding: 1rem 0; border-top: 1px solid var(--hair); overflow-wrap: anywhere; }
+.found a { text-decoration: underline; }
+.found .by { display: block; color: var(--muted); font-size: 1.4rem; }
+#wpcode { font-family: ui-monospace, Consolas, monospace; font-size: 1.3rem; margin-bottom: 1.6rem; }
+#frame { width: 100%; height: 60rem; border: 1px solid var(--muted); border-radius: 4px; background: #fff; }
+.step .cards { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(38rem, 100%), 1fr)); }
+.card h3 { font: 1.9rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); }
+.card a, .step > p a { text-decoration: underline; }
+.card ol, .check { margin: 0; padding-left: 2.2rem; }
+.card li, .check li { margin-bottom: .8rem; }
+.check { max-width: 80ch; }
+[hidden] { display: none !important; }
+
+footer { background: var(--red-deep); color: #f3e6e8; font-size: 1.3rem; padding: 2.4rem 0 3rem; }
+footer a { color: #fff; text-decoration: underline; }
+footer p + p { margin-top: 1em; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://archive.org/" title="Internet Archive">
+      <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
+      <span>Internet Archive</span>
+    </a>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="resources.html">Resources</a><a href="./?view=about">About</a></nav>
+    <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
+      <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="resources.html">Resources</a></p>
+  <h1 class="title">Build your own</h1>
+  <p class="lede">Make your own page of letters: one member, one topic, one state, or one question you care about.
+    Choose the letters, give your page a name, and take it with you. You don&rsquo;t need an account or any code.</p>
+
+  <section class="step" aria-labelledby="s1">
+    <h2 id="s1">1. Start with a question</h2>
+    <p>The best pages answer one question. For example: <em>What did Iowa&rsquo;s members write about renewable fuels?</em>
+      or <em>Who wrote to the Postal Service about mail delivery?</em> Then fill in only the boxes you need.</p>
+    <form id="choose" class="form">
+      <div class="f"><label for="from">From this Congress</label><select id="from"></select></div>
+      <div class="f"><label for="to">To this Congress</label><select id="to"></select></div>
+      <div class="f"><label for="member">Member</label><input id="member" list="members" autocomplete="off"><datalist id="members"></datalist></div>
+      <div class="f"><label for="state">Member&rsquo;s state</label><select id="state"><option value="">Any state</option><option value="AL">Alabama</option><option value="AK">Alaska</option><option value="AS">American Samoa</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="DC">District of Columbia</option><option value="FL">Florida</option><option value="GA">Georgia</option><option value="GU">Guam</option><option value="HI">Hawaii</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MD">Maryland</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="MP">Northern Mariana Islands</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="PR">Puerto Rico</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="VI">U.S. Virgin Islands</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select></div>
+      <div class="f"><label for="topic">Topic</label><input id="topic" list="topics" autocomplete="off"><datalist id="topics"></datalist></div>
+      <div class="f"><label for="sentto">Sent to</label><input id="sentto" autocomplete="off" aria-describedby="sentto-h"><span class="hint" id="sentto-h">Such as Postal Service</span></div>
+      <div class="f"><label for="words">Words in the title</label><input id="words" autocomplete="off" aria-describedby="words-h"><span class="hint" id="words-h">Such as delivery</span></div>
+      <div class="f"><label for="order">Order</label><select id="order"><option value="old">Oldest first</option><option value="new">Newest first</option></select></div>
+      <div class="f wide"><button id="find" class="btn" type="submit">Find letters</button></div>
+    </form>
+    <p id="status" class="status" role="status"></p>
+    <ul id="found" class="found"></ul>
+    <p id="foundmore" class="hint"></p>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <h2 id="s2">2. Make your page</h2>
+    <p id="needletters" class="hint">Find some letters first. Then you can name your page and take it away here.</p>
+    <div id="take" hidden>
+      <div class="form">
+        <div class="f wide"><label for="title">Name of your page</label><input id="title" maxlength="150" autocomplete="off"></div>
+        <div class="f wide"><label for="intro">What it is about, in a sentence or two</label><textarea id="intro" rows="4" maxlength="3000"></textarea></div>
+        <div class="f wide"><label for="author">Your name, if you want it on the page</label><input id="author" maxlength="120" autocomplete="off"></div>
+      </div>
+      <div class="buttons">
+        <button type="button" class="btn" id="preview">See my page</button>
+        <button type="button" class="btn" id="getpage">Download my page</button>
+        <button type="button" class="btn" id="getwp">Copy for WordPress</button>
+        <button type="button" class="btn second" id="getcsv">Download as a spreadsheet</button>
+      </div>
+      <p id="done" class="status" role="status"></p>
+      <div id="wpbox" hidden><label for="wpcode">Code for WordPress</label><textarea id="wpcode" rows="6" readonly></textarea></div>
+      <div id="previewbox" hidden><iframe id="frame" title="Your page" sandbox="allow-scripts allow-popups"></iframe></div>
+    </div>
+    <p class="hint">What you type stays in your browser. We don&rsquo;t receive or keep it.</p>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <h2 id="s3">3. Put it online</h2>
+    <p>You can keep your page to yourself: the downloaded file opens in any browser, and you can email it.
+      To publish it, choose one of these.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>On a WordPress page</h3>
+        <p class="who">If you already have a WordPress site</p>
+        <ol>
+          <li>Choose <strong>Copy for WordPress</strong> above.</li>
+          <li>In WordPress, add a new page and type your page&rsquo;s name as its title.</li>
+          <li>Choose the <strong>+</strong> button, search for <strong>Custom HTML</strong>, and add that block.</li>
+          <li>Choose <strong>Edit HTML</strong>, paste, then choose <strong>Update</strong>. Older versions let you paste straight into the block.</li>
+          <li>Preview the page, then publish it.</li>
+        </ol>
+        <p>This works on every WordPress plan, the free one included. It gives you the list of letters without the search box,
+          because free plans remove the code a search box needs. For the search box, put your page on GitHub and link to it from WordPress.</p>
+        <p><a href="https://wordpress.com/support/wordpress-editor/blocks/custom-html-block/">WordPress&rsquo;s own guide to the Custom HTML block</a></p>
+      </div>
+      <div class="card">
+        <h3>On GitHub, free</h3>
+        <p class="who">Recommended if you don&rsquo;t have a website. It isn&rsquo;t required.</p>
+        <ol>
+          <li>Choose <strong>Download my page</strong> above. Keep the file name <strong>index.html</strong>.</li>
+          <li>Make a free account at <a href="https://github.com/">github.com</a> and sign in.</li>
+          <li>Create a new repository, which is a folder for your files. Make it public, and turn on <strong>Add README</strong>.</li>
+          <li>Choose <strong>Add file</strong>, then <strong>Upload files</strong>. Add index.html and choose <strong>Commit changes</strong>.</li>
+          <li>Open <strong>Settings</strong>, then <strong>Pages</strong>. Under Source, choose <strong>Deploy from a branch</strong>. Under Branch, choose <strong>main</strong> and save.</li>
+          <li>Wait up to 10 minutes, then go back to <strong>Pages</strong> for your page&rsquo;s address.</li>
+        </ol>
+        <p>Everything in a public repository can be seen by anyone.</p>
+        <p><a href="https://docs.github.com/en/pages/quickstart">GitHub&rsquo;s own guide to GitHub Pages</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <h2 id="s4">4. Check it before you share it</h2>
+    <ul class="check">
+      <li><strong>Open some of the letters.</strong> Make sure they are about what you think they are. Titles are short, and a few are only file names.</li>
+      <li><strong>Say what is not there.</strong> This collection has only letters that were published on a website and saved. A member with no letters here may still have written some.</li>
+      <li><strong>Keep the section called About this page.</strong> It tells readers where the letters come from, when you made the list, and that yours is not an official government page.</li>
+      <li><strong>Make it easy for everyone to read.</strong> Use dark text on a light background, real headings, and links that say where they go. If you add pictures, describe them.</li>
+      <li><strong>Make a new list now and then.</strong> We add letters often, and your page won&rsquo;t change by itself.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <h2 id="s5">Go further</h2>
+    <p>Want a timeline, a map or your own filters? Download the spreadsheet above and take it to someone who makes websites, or to an AI assistant.
+      Tell them your question, what each row is, and what a visitor should be able to do. Build a small version first and check it against the letters.
+      The <a href="resources.html">guide for researchers</a> explains where the dates and topics come from, and how to cite a letter.</p>
+  </section>
+  </main>
+<footer><div class="wrap">
+  <!-- last-updated -->
+  <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
+  and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
+  Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.</p>
+  <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+</div></footer>
+</div>
+<script src="build-your-own.js?v=20261215000545"></script>
+</body>
+</html>
