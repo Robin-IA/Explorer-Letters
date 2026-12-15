@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide for research · Letters from Congress</title>
+<meta name="description" content="What the Letters from Congress collection can and cannot show, the data for each Congress to download, what each column means, and how to cite a letter.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+p { margin: 0; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+header.bar { background: #2c2c2c; color: #fff; position: relative; }
+header.bar::after { content: ""; display: block; height: 12px;
+  background: linear-gradient(180deg, var(--blue) 0 4px, var(--red) 4px 8px, var(--gold) 8px 12px); }
+header.bar .wrap { min-height: 5.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; flex-wrap: wrap; }
+header.bar a { color: #fff; }
+header.bar a.brand { display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; font-weight: 500; }
+header.bar a.brand:hover { text-decoration: none; }
+header.bar nav { display: flex; gap: 2rem; font-size: 1.35rem; margin-left: auto; }
+header.bar a.dl { display: block; line-height: 0; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.25); }
+header.bar a.dl img { display: block; height: 3.2rem; width: auto; }
+header.bar nav a { opacity: .9; }
+header.bar nav a:hover { opacity: 1; }
+@media (max-width: 700px) {
+  header.bar nav { display: none; }
+  header.bar a.dl { padding-left: 0; border-left: 0; }
+  header.bar a.dl img { height: 2.6rem; }
+}
+
+main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
+.crumb { margin-bottom: 1.2rem; font-size: 1.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 1.6rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 3.2rem; }
+.actions a.go { font-weight: 700; text-decoration: none; border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; color: var(--blue); }
+.actions a.go:hover { background: var(--blue-tint); text-decoration: none; }
+
+.article { max-width: 90rem; }
+.article h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin: 3.6rem 0 1.2rem; }
+.article h2:first-of-type { margin-top: 0; }
+.article h3 { font: 1.7rem/1.3 var(--serif); font-weight: 700; color: var(--ink); margin: 2.4rem 0 .8rem; }
+.article p { margin-bottom: 1.2rem; }
+.article ul, .article ol { margin: 0 0 1.2rem; padding-left: 2.2rem; }
+.article li { margin-bottom: .6rem; }
+.article table { border-collapse: collapse; width: 100%; margin-bottom: 1.6rem; font-size: 1.35rem; }
+.article th, .article td { border: 1px solid var(--hair); padding: .7rem .9rem; text-align: left; vertical-align: top; }
+.article th { background: var(--blue-tint); }
+.article td.num { text-align: right; }
+.caution { background: var(--red-tint); border: 1px solid var(--hair); border-left: 4px solid var(--red); border-radius: 4px; padding: 1.6rem 2rem; margin: 2rem 0; }
+pre { background: var(--ink); color: #f3e6e8; padding: 1.8rem 2.2rem; border-radius: 6px; overflow-x: auto; font-size: 1.3rem; line-height: 1.5; }
+.cite { font-size: 1.4rem; color: var(--muted); border-left: 3px solid var(--hair); padding-left: 1.6rem; margin-bottom: 1.2rem; }
+
+footer { background: var(--red-deep); color: #f3e6e8; font-size: 1.3rem; padding: 2.4rem 0 3rem; }
+footer a { color: #fff; text-decoration: underline; }
+footer p + p { margin-top: 1em; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://archive.org/" title="Internet Archive">
+      <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
+      <span>Internet Archive</span>
+    </a>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="resources.html">Resources</a></nav>
+    <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
+      <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="resources.html">Resources</a></p>
+  <h1 class="title">Guide for research</h1>
+  <p class="lede">What this collection can and cannot show, the data for each Congress to download, what each column means, sample code, and how to cite a letter.</p>
+  <div class="actions">
+    <a class="go" href="downloads/research-guide.pdf">Download as a PDF</a>
+  </div>
+
+  <div class="article">
+    <p>Letters from Congress covers letters members of Congress posted on their own websites, as preserved by the Wayback Machine, from the 105th Congress (1997&ndash;98) through the 119th (2025&ndash;26). The figures below are from data published 13 December 2026 &mdash; record your own download date when you cite them.</p>
+
+    <h2>Count files, not rows</h2>
+    <p>The data has 116,525 rows but only 78,986 distinct files. Count letters by their unique digest, not by row: two offices scanning the same letter can produce different digests, so matching on date, recipient and subject catches most of these near-duplicates. Still, use every row when studying who <em>posted</em> a letter &mdash; that's a question about offices, not about unique documents.</p>
+
+    <h3>Postings and distinct files, by Congress</h3>
+    <table>
+      <thead><tr><th>Congress</th><th class="num">Postings</th><th class="num">Distinct files</th></tr></thead>
+      <tbody>
+        <tr><td>105th</td><td class="num">156</td><td class="num">116</td></tr>
+        <tr><td>106th</td><td class="num">218</td><td class="num">121</td></tr>
+        <tr><td>107th</td><td class="num">790</td><td class="num">298</td></tr>
+        <tr><td>108th</td><td class="num">1,544</td><td class="num">771</td></tr>
+        <tr><td>109th</td><td class="num">3,144</td><td class="num">1,302</td></tr>
+        <tr><td>110th</td><td class="num">2,601</td><td class="num">1,694</td></tr>
+        <tr><td>111th</td><td class="num">4,844</td><td class="num">3,567</td></tr>
+        <tr><td>112th</td><td class="num">5,972</td><td class="num">4,272</td></tr>
+        <tr><td>113th</td><td class="num">7,362</td><td class="num">5,411</td></tr>
+        <tr><td>114th</td><td class="num">7,958</td><td class="num">6,015</td></tr>
+        <tr><td>115th</td><td class="num">12,149</td><td class="num">8,270</td></tr>
+        <tr><td>116th</td><td class="num">21,150</td><td class="num">12,286</td></tr>
+        <tr><td>117th</td><td class="num">21,300</td><td class="num">12,818</td></tr>
+        <tr><td>118th</td><td class="num">15,435</td><td class="num">11,924</td></tr>
+        <tr><td>119th</td><td class="num">11,902</td><td class="num">10,137</td></tr>
+        <tr><th>Total</th><th class="num">116,525</th><th class="num">78,986</th></tr>
+      </tbody>
+    </table>
+    <p>Each Congress's figure links to a CSV download from its own explorer page. About 93% of postings are letters a member's office wrote; about 7% are letters <em>sent to</em> a member (an agency or company reply, for example) that the office chose to post.</p>
+
+    <h2>What to keep in mind</h2>
+    <ul>
+      <li>Members chose what to post, so this is not a record of all letters sent.</li>
+      <li>Earlier years are thin; a rise in postings over time is not evidence that more letters were written.</li>
+      <li>Coverage varies by member and by how often their site was archived.</li>
+      <li>About 62% of postings are from Democrats and 37% from Republicans &mdash; a reflection of what was posted and archived, not necessarily of who wrote more.</li>
+      <li>Some letters are missing entirely; the collection is built mostly from PDFs.</li>
+      <li>Some letters predate the Congress they're filed under and keep their true dates.</li>
+    </ul>
+
+    <h2>Columns</h2>
+    <table>
+      <thead><tr><th>Column</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td><code>letter_date</code>, <code>date_basis</code></td><td>About 70% of dates come from the letter itself, about 28% from the file name; a few hundred carry only a latest-possible date.</td></tr>
+        <tr><td><code>member_name</code>, <code>bioguide_id</code></td><td>The member whose office posted the letter.</td></tr>
+        <tr><td><code>chamber</code>, <code>state</code>, <code>district</code>, <code>party</code></td><td>As of the letter's Congress.</td></tr>
+        <tr><td><code>party_history</code>, <code>seat_history</code>, <code>congresses_served</code></td><td>Across that member's whole career.</td></tr>
+        <tr><td><code>recipient</code></td><td>Blank in about 8% of rows.</td></tr>
+        <tr><td><code>topic_1</code>&ndash;<code>topic_3</code></td><td>Up to three controlled-vocabulary topics.</td></tr>
+        <tr><td><code>cosigners</code></td><td>Named only when the file name itself lists them; mostly blank. Not a reliable field for studying co-signing.</td></tr>
+        <tr><td><code>subject</code></td><td>A short, human-written description.</td></tr>
+        <tr><td><code>direction</code></td><td><code>from_congress</code>, <code>to_congress</code>, or <code>neither</code>.</td></tr>
+        <tr><td><code>pdf_url</code>, <code>original_url</code>, <code>wayback_timestamp</code></td><td>Where the letter can be read, and when it was captured.</td></tr>
+        <tr><td><code>digest</code></td><td>The unique identifier for one document, used to remove duplicate postings.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="caution">
+      <p><strong>A caution on titles, recipients and topics:</strong> these were added by the project, largely by an AI model reading each letter under written rules. Check the letter itself before quoting or relying on them.</p>
+    </div>
+
+    <h2>Loading all fifteen Congresses</h2>
+    <pre>import pandas as pd
+
+base = "https://robin-ia.github.io/Explorer-Congressional-Letters-{n}/data/letters-from-congress-{n}th.csv"
+congresses = range(105, 120)
+frames = [pd.read_csv(base.format(n=n)) for n in congresses]
+letters = pd.concat(frames, ignore_index=True)
+
+print(f"{len(letters):,} postings, {letters['digest'].nunique():,} distinct files")</pre>
+
+    <h2>Questions this collection suits</h2>
+    <ul>
+      <li>How letters on one subject change across Congresses &mdash; use shares of the total, not raw counts.</li>
+      <li>Which agencies and companies members write to most often.</li>
+      <li>Replies received by members &mdash; filter <code>direction</code> to <code>to_congress</code>.</li>
+      <li>Letters on a bill, compared with what happened to that bill.</li>
+      <li>What offices keep on their own sites, versus what the live web still shows.</li>
+    </ul>
+    <p>It suits questions about how often any one member writes, or who writes the most, much less well &mdash; that depends heavily on what each office chose to post.</p>
+
+    <h2>How to cite a letter</h2>
+    <p class="cite">Dorgan, Byron, Maria Cantwell, and others. Letter to FCC Chairman Julius Genachowski, 17 June 2010. Archived 2 December 2010 by the Wayback Machine at the Internet Archive.</p>
+    <p class="cite">Letters from Congress (data download, 119th Congress). Democracy's Library, Internet Archive. Accessed [your date].</p>
+
+    <h2>Feedback</h2>
+    <p>Use the feedback link at the foot of any page on this site.</p>
+  </div>
+</main>
+<footer><div class="wrap">
+  <!-- last-updated -->
+  <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
+  and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
+  Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.
+  Teaching with the letters, or studying them? <a href="resources.html">See the resources</a>.</p>
+  <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+  <!-- explorer-checks:note -->
+  <p class="explorer-checks-note" style="font-size:clamp(0.8333rem, 0.875em, 1rem);margin:1em 0 0">
+    Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked
+    <time datetime="2026-12-01">December 1, 2026</time> by automated tests and manual review.
+  </p>
+  <!-- /explorer-checks:note -->
+</div></footer>
+</div>
+</body>
+</html>

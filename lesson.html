@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High school lesson · Letters from Congress</title>
+<meta name="description" content="A high school lesson built around a real letter 13 members of Congress wrote to the Secretary of Agriculture about milk in school lunches.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+p { margin: 0; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+header.bar { background: #2c2c2c; color: #fff; position: relative; }
+header.bar::after { content: ""; display: block; height: 12px;
+  background: linear-gradient(180deg, var(--blue) 0 4px, var(--red) 4px 8px, var(--gold) 8px 12px); }
+header.bar .wrap { min-height: 5.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; flex-wrap: wrap; }
+header.bar a { color: #fff; }
+header.bar a.brand { display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; font-weight: 500; }
+header.bar a.brand:hover { text-decoration: none; }
+header.bar nav { display: flex; gap: 2rem; font-size: 1.35rem; margin-left: auto; }
+header.bar a.dl { display: block; line-height: 0; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.25); }
+header.bar a.dl img { display: block; height: 3.2rem; width: auto; }
+header.bar nav a { opacity: .9; }
+header.bar nav a:hover { opacity: 1; }
+@media (max-width: 700px) {
+  header.bar nav { display: none; }
+  header.bar a.dl { padding-left: 0; border-left: 0; }
+  header.bar a.dl img { height: 2.6rem; }
+}
+
+main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
+.crumb { margin-bottom: 1.2rem; font-size: 1.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 1.6rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 3.2rem; }
+.actions a.go { font-weight: 700; text-decoration: none; border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; color: var(--blue); }
+.actions a.go:hover { background: var(--blue-tint); text-decoration: none; }
+
+.article { max-width: 86rem; }
+.meta-box { background: var(--panel); border: 1px solid var(--hair); border-left: 4px solid var(--blue); border-radius: 4px; padding: 1.8rem 2.2rem; margin-bottom: 3.2rem; }
+.meta-box dl { display: grid; grid-template-columns: auto 1fr; gap: .6rem 1.6rem; margin: 0; }
+.meta-box dt { font-weight: 700; color: var(--muted); }
+.meta-box dd { margin: 0; }
+
+.article h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin: 3.6rem 0 1.2rem; }
+.article h2:first-of-type { margin-top: 0; }
+.article h3 { font: 1.7rem/1.3 var(--serif); font-weight: 700; color: var(--ink); margin: 2.4rem 0 .8rem; }
+.article p { margin-bottom: 1.2rem; }
+.article ul, .article ol { margin: 0 0 1.2rem; padding-left: 2.2rem; }
+.article li { margin-bottom: .6rem; }
+.article table { border-collapse: collapse; width: 100%; margin-bottom: 1.6rem; font-size: 1.4rem; }
+.article th, .article td { border: 1px solid var(--hair); padding: .8rem 1rem; text-align: left; vertical-align: top; }
+.article th { background: var(--blue-tint); }
+.article .steps { list-style: none; padding-left: 0; }
+.article .steps li { display: flex; gap: 1.2rem; margin-bottom: 1rem; }
+.article .steps .t { flex: 0 0 9rem; font-weight: 700; color: var(--muted); }
+.worksheet, .teacher-notes { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem 2.8rem; margin: 2rem 0; }
+.cite { font-size: 1.4rem; color: var(--muted); border-left: 3px solid var(--hair); padding-left: 1.6rem; }
+
+footer { background: var(--red-deep); color: #f3e6e8; font-size: 1.3rem; padding: 2.4rem 0 3rem; }
+footer a { color: #fff; text-decoration: underline; }
+footer p + p { margin-top: 1em; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://archive.org/" title="Internet Archive">
+      <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
+      <span>Internet Archive</span>
+    </a>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="resources.html">Resources</a></nav>
+    <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
+      <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="resources.html">Resources</a></p>
+  <h1 class="title">A letter about milk</h1>
+  <p class="lede">A high school lesson built around a real letter 13 members of Congress sent the Secretary of Agriculture about flavored milk in school lunches &mdash; what they asked for, what evidence they gave, and what happened next.</p>
+  <div class="actions">
+    <a class="go" href="downloads/lesson.pdf">Download as a PDF</a>
+  </div>
+
+  <div class="article">
+    <div class="meta-box">
+      <dl>
+        <dt>For</dt><dd>Grades 9&ndash;12 &mdash; U.S. government, civics, U.S. history, or English</dd>
+        <dt>Time</dt><dd>One 50-minute class, with an optional second day</dd>
+        <dt>Framing question</dt><dd>How do members of Congress try to get things done without passing a law?</dd>
+        <dt>Source</dt><dd>A 2-page letter from 13 House members to Secretary of Agriculture Sonny Perdue, 28 April 2017</dd>
+        <dt>Materials</dt><dd>One printed copy of the letter and the worksheet below per student</dd>
+      </dl>
+    </div>
+
+    <h2>What students should be able to do by the end</h2>
+    <ul>
+      <li>Explain who wrote a letter, to whom, and what they asked for.</li>
+      <li>Separate a claim from the evidence given for it.</li>
+      <li>Explain why a letter from Congress is different from a law.</li>
+      <li>Name one thing the letter cannot tell them.</li>
+    </ul>
+
+    <h2>Background</h2>
+    <p>In 2012, new federal nutrition rules required flavored milk served in schools to be fat-free. Sonny Perdue took office as Secretary of Agriculture in April 2017, and within days a group of 13 House members &mdash; mostly Republicans, with two Democrats, Collin Peterson of Minnesota and David Scott of Georgia &mdash; wrote asking him to restore flavored milk with some fat and remove the fat-free requirement. The letter has no legal force of its own: it is a request, not a rule.</p>
+
+    <h2>Class plan</h2>
+    <ul class="steps">
+      <li><span class="t">0&ndash;5 min</span><span>Open with the framing question: how do members of Congress try to get things done without passing a law?</span></li>
+      <li><span class="t">5&ndash;15 min</span><span>First reading of the letter; students complete Part 1 of the worksheet (who wrote it, to whom, what it asks).</span></li>
+      <li><span class="t">15&ndash;30 min</span><span>In pairs, students test the letter's evidence against Part 2 of the worksheet.</span></li>
+      <li><span class="t">30&ndash;40 min</span><span>Students look up two signers on bioguide.congress.gov for Part 3: state and 2017 party.</span></li>
+      <li><span class="t">40&ndash;47 min</span><span>"What happened next?" &mdash; using the teacher notes below.</span></li>
+      <li><span class="t">47&ndash;50 min</span><span>Exit question: Part 4 of the worksheet.</span></li>
+    </ul>
+    <p><strong>Optional second day:</strong> students write a one-page letter of their own to a member of Congress or a federal agency. A second model is available: an open letter from the Congressional Internet Caucus, posted 28 March 1996 with 20 signers.</p>
+
+    <h2>Discussion questions</h2>
+    <ol>
+      <li>Who else is affected by this decision, and whose view is missing from the letter?</li>
+      <li>Why write a letter instead of introducing a bill?</li>
+      <li>Who did the signers likely hope would read a letter posted publicly on their own website?</li>
+      <li>If you disagreed with this letter, what would you write back?</li>
+    </ol>
+
+    <h2>Student worksheet</h2>
+    <div class="worksheet">
+      <h3>Part 1 &mdash; The letter itself</h3>
+      <p>What is this letter? What is its date? Who is it addressed to? What does it ask the Secretary to do?</p>
+      <h3>Part 2 &mdash; Testing the evidence</h3>
+      <p>The letter makes several claims. For each one below, write what evidence (if any) is given, and how you could check it. Use "none given" where that's the honest answer.</p>
+      <ul>
+        <li>The fat-free rule was "arbitrary."</li>
+        <li>Milk fat has not been shown to harm children.</li>
+        <li>A fatty acid in milk lowers cancer risk.</li>
+        <li>Dairy farming supports more than 150,000 jobs.</li>
+      </ul>
+      <h3>Part 3 &mdash; Who signed</h3>
+      <p>Choose two signers of the letter. Look each one up at <a href="https://bioguide.congress.gov/">bioguide.congress.gov</a> and record their state and political party as of 2017.</p>
+      <h3>Part 4 &mdash; Exit question</h3>
+      <p>Name one thing this letter cannot tell you about school milk policy today.</p>
+    </div>
+
+    <h2>Teacher notes</h2>
+    <div class="teacher-notes">
+      <p><strong>The request:</strong> update school lunch nutrition standards to allow all flavored milk, removing the 2012 requirement that flavored milk served in schools be fat-free.</p>
+      <p><strong>The signers:</strong> 13 House members signed; most were Republicans. Collin Peterson (Minnesota) and David Scott (Georgia) were the two Democratic signers.</p>
+      <p><strong>What happened next:</strong> on 30 November 2017, USDA published a rule allowing flavored milk with up to 1 percent fat &mdash; part of what the letter asked for, not all of it. The letter and the rule change are close in time, but that alone doesn't prove the letter caused the change; many things were happening in parallel, including industry lobbying and the change in administration.</p>
+      <p><strong>Why this letter is online at all:</strong> Representative John Faso, the letter's lead signer, left Congress in January 2019. The copy in this collection was saved from his official House website by the Wayback Machine on 18 September 2018, before the site came down.</p>
+    </div>
+
+    <h2>Finding more letters for this lesson</h2>
+    <p>The <a href="./?view=topics">By topic</a> and <a href="./?view=by-member">By member</a> views let you search the whole collection for a different example. Preview any letter before using it in class: some deal with violence or other difficult subjects.</p>
+
+    <p class="cite">Faso, John J., Bob Gibbs, and others. Letter to Secretary of Agriculture Sonny Perdue, 28 April 2017. Archived 18 September 2018 by the Wayback Machine at the Internet Archive.</p>
+  </div>
+</main>
+<footer><div class="wrap">
+  <!-- last-updated -->
+  <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
+  and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
+  Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.
+  Teaching with the letters, or studying them? <a href="resources.html">See the resources</a>.</p>
+  <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+  <!-- explorer-checks:note -->
+  <p class="explorer-checks-note" style="font-size:clamp(0.8333rem, 0.875em, 1rem);margin:1em 0 0">
+    Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked
+    <time datetime="2026-12-01">December 1, 2026</time> by automated tests and manual review.
+  </p>
+  <!-- /explorer-checks:note -->
+</div></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>College assignments · Letters from Congress</title>
+<meta name="description" content="Four standalone college assignments built from letters members of Congress published on their own websites, with a grading guide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2030%2030'%3E%3Crect%20width='30'%20height='30'%20rx='5'%20fill='%232c2c2c'/%3E%3Cg%20fill='%23fff'%3E%3Crect%20x='4'%20y='24.5'%20width='22'%20height='2.2'/%3E%3Crect%20x='4'%20y='7.2'%20width='22'%20height='2.2'/%3E%3Cpath%20d='M15%203.2%205%207.2h20z'/%3E%3Crect%20x='6.6'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='11.5'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='16.1'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3Crect%20x='21'%20y='10.6'%20width='2.4'%20height='12.8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root {
+  --red: #7f1d2b; --red-deep: #5e1520; --red-tint: #f6e9ea;
+  --blue: #2c5aa0; --blue-deep: #1f4682; --blue-tint: #e7eef8;
+  --gold: #c9a227;
+  --page: #faf7f2; --panel: #fff; --ink: #2a2526; --muted: #6b6264; --faint: #6f676a;
+  --hair: #e6dfd8;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+html { font-size: 10px; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.5rem/1.55 var(--font); }
+a { color: var(--blue); text-decoration: none; }
+a:hover { color: var(--blue-deep); text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
+p { margin: 0; }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
+.page { min-height: 100vh; display: flex; flex-direction: column; }
+
+header.bar { background: #2c2c2c; color: #fff; position: relative; }
+header.bar::after { content: ""; display: block; height: 12px;
+  background: linear-gradient(180deg, var(--blue) 0 4px, var(--red) 4px 8px, var(--gold) 8px 12px); }
+header.bar .wrap { min-height: 5.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; flex-wrap: wrap; }
+header.bar a { color: #fff; }
+header.bar a.brand { display: flex; align-items: center; gap: 1rem; font-size: 1.6rem; font-weight: 500; }
+header.bar a.brand:hover { text-decoration: none; }
+header.bar nav { display: flex; gap: 2rem; font-size: 1.35rem; margin-left: auto; }
+header.bar a.dl { display: block; line-height: 0; padding-left: 2rem; border-left: 1px solid rgba(255,255,255,.25); }
+header.bar a.dl img { display: block; height: 3.2rem; width: auto; }
+header.bar nav a { opacity: .9; }
+header.bar nav a:hover { opacity: 1; }
+@media (max-width: 700px) {
+  header.bar nav { display: none; }
+  header.bar a.dl { padding-left: 0; border-left: 0; }
+  header.bar a.dl img { height: 2.6rem; }
+}
+
+main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
+.crumb { margin-bottom: 1.2rem; font-size: 1.4rem; }
+h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
+.lede { max-width: 72ch; color: var(--muted); margin-bottom: 1.6rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 3.2rem; }
+.actions a.go { font-weight: 700; text-decoration: none; border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; color: var(--blue); }
+.actions a.go:hover { background: var(--blue-tint); text-decoration: none; }
+
+.article { max-width: 86rem; }
+.article h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin: 3.6rem 0 1.2rem; }
+.article h2:first-of-type { margin-top: 0; }
+.article h3 { font: 1.7rem/1.3 var(--serif); font-weight: 700; color: var(--ink); margin: 2.4rem 0 .8rem; }
+.article p { margin-bottom: 1.2rem; }
+.article ul, .article ol { margin: 0 0 1.2rem; padding-left: 2.2rem; }
+.article li { margin-bottom: .6rem; }
+.article table { border-collapse: collapse; width: 100%; margin-bottom: 1.6rem; font-size: 1.4rem; }
+.article th, .article td { border: 1px solid var(--hair); padding: .8rem 1rem; text-align: left; vertical-align: top; }
+.article th { background: var(--blue-tint); }
+.assignment { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem 2.8rem; margin: 2rem 0; }
+.assignment .who { color: var(--muted); font-size: 1.35rem; margin-bottom: 1rem; }
+.cite { font-size: 1.4rem; color: var(--muted); border-left: 3px solid var(--hair); padding-left: 1.6rem; }
+
+footer { background: var(--red-deep); color: #f3e6e8; font-size: 1.3rem; padding: 2.4rem 0 3rem; }
+footer a { color: #fff; text-decoration: underline; }
+footer p + p { margin-top: 1em; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="https://archive.org/" title="Internet Archive">
+      <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
+      <span>Internet Archive</span>
+    </a>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="resources.html">Resources</a></nav>
+    <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
+      <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumb"><a href="resources.html">Resources</a></p>
+  <h1 class="title">College assignments</h1>
+  <p class="lede">Four standalone assignments for courses in political science, history, communication, journalism and library science, each built from real letters members of Congress published on their own websites.</p>
+  <div class="actions">
+    <a class="go" href="downloads/assignments.pdf">Download as a PDF</a>
+  </div>
+
+  <div class="article">
+    <h2>At a glance</h2>
+    <table>
+      <thead><tr><th>Assignment</th><th>Students practice</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>1. Two letters, one decision</td><td>Comparing arguments and evidence</td><td>One class meeting</td></tr>
+        <tr><td>2. What happened next?</td><td>Placing a source in the public record</td><td>One week</td></tr>
+        <tr><td>3. The website behind the letter</td><td>Evaluating a source from a web archive</td><td>One week</td></tr>
+        <tr><td>4. A question for the data</td><td>Working with an incomplete data set</td><td>Two to three weeks</td></tr>
+      </tbody>
+    </table>
+
+    <h2>1. Two letters, one decision</h2>
+    <div class="assignment">
+      <p class="who">One class meeting</p>
+      <p><strong>Background:</strong> in spring 2010, FCC Chairman Julius Genachowski proposed a new legal basis for overseeing broadband, after a federal appeals court ruled against the agency in <em>Comcast Corp. v. FCC</em>. Two letters followed: Letter A, from House members on 28 May 2010, and Letter B, from senators on 17 June 2010.</p>
+      <p><strong>Questions:</strong></p>
+      <ol>
+        <li>What does each letter ask the chairman to do?</li>
+        <li>Who does each letter say should decide the question, and why?</li>
+        <li>What evidence does each side use?</li>
+        <li>How does each letter answer the other side's position?</li>
+        <li>Who signed each letter?</li>
+        <li>Besides the chairman, who else might each letter have been written for?</li>
+      </ol>
+      <p><strong>Writing task:</strong> 500&ndash;700 words on which letter makes the stronger case.</p>
+      <p><strong>Instructor notes:</strong> Letter A argues that Congress, not the agency, should decide, and predicts less investment and fewer jobs under new FCC authority. Letter B supports the FCC's existing process and specifically rejects the phrase "regulating the Internet." Letter A's signers are House Republicans; Letter B's are Democratic senators and one independent, Bernard Sanders. Most signatures on both letters have no printed name under them.</p>
+    </div>
+
+    <h2>2. What happened next?</h2>
+    <div class="assignment">
+      <p class="who">One week</p>
+      <ol>
+        <li>Find a letter asking an agency or company for something specific.</li>
+        <li>Identify what prompted it.</li>
+        <li>Look for a reply.</li>
+        <li>Look for the outcome, in Congress.gov and the Federal Register.</li>
+      </ol>
+      <p><strong>Writing task:</strong> 800&ndash;1,000 words tracing the issue from the letter forward, saying plainly where the record runs out. Don't claim the letter caused an outcome unless a source says so.</p>
+    </div>
+
+    <h2>3. The website behind the letter</h2>
+    <div class="assignment">
+      <p class="who">One week</p>
+      <ol>
+        <li>Choose a letter from a member no longer in Congress.</li>
+        <li>Try the original address on the live web.</li>
+        <li>Find the archived copy of the site near the letter's date on <a href="https://web.archive.org/">web.archive.org</a>.</li>
+        <li>Find the page that linked to the letter, and how the office presented it.</li>
+        <li>Note what did not survive.</li>
+      </ol>
+      <p><strong>Writing task:</strong> 500&ndash;700 words on what the archived site shows that the letter alone does not, and what can no longer be found at all.</p>
+    </div>
+
+    <h2>4. A question for the data</h2>
+    <div class="assignment">
+      <p class="who">Two to three weeks</p>
+      <ol>
+        <li>Write one question the data for a single Congress can answer.</li>
+        <li>Read "What to keep in mind" in the <a href="research-guide.html">guide for research</a> and list two limits that apply to your question.</li>
+        <li>Remove repeated copies of the same letter using the digest column.</li>
+        <li>Answer your question with one table or chart.</li>
+        <li>Open ten of the letters behind your answer and check their titles, dates and recipients against the source PDFs.</li>
+      </ol>
+      <p>Turn in: your question, your table or chart, a one-page explanation, and the list of the ten letters you checked.</p>
+      <p><strong>Instructor note:</strong> the collection holds what congressional offices chose to post, and what the Wayback Machine happened to archive &mdash; not every letter a member's office ever sent.</p>
+    </div>
+
+    <h2>Grading guide</h2>
+    <table>
+      <thead><tr><th>Criterion</th><th>Strong work</th><th>Needs revision</th></tr></thead>
+      <tbody>
+        <tr><td>Use of the source</td><td>Reads the letter closely; quotes or paraphrases accurately</td><td>Summarizes vaguely or misreads a key point</td></tr>
+        <tr><td>Context</td><td>Explains what prompted the letter and its setting</td><td>Treats the letter as if it appeared with no context</td></tr>
+        <tr><td>Limits</td><td>Names what the source can't show and doesn't overclaim</td><td>Asserts causation or completeness the source doesn't support</td></tr>
+        <tr><td>Citation</td><td>Full citation with the Wayback Machine address</td><td>Missing date, address, or archive link</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How to cite a letter</h2>
+    <p class="cite">Genachowski, Julius. Letter from House members, 28 May 2010. Archived 8 June 2010 by the Wayback Machine at the Internet Archive.</p>
+  </div>
+</main>
+<footer><div class="wrap">
+  <!-- last-updated -->
+  <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
+  and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
+  Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.
+  Teaching with the letters, or studying them? <a href="resources.html">See the resources</a>.</p>
+  <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+  <!-- explorer-checks:note -->
+  <p class="explorer-checks-note" style="font-size:clamp(0.8333rem, 0.875em, 1rem);margin:1em 0 0">
+    Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked
+    <time datetime="2026-12-01">December 1, 2026</time> by automated tests and manual review.
+  </p>
+  <!-- /explorer-checks:note -->
+</div></footer>
+</div>
+</body>
+</html>
