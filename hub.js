@@ -962,19 +962,28 @@ async function memberTopicTimeline(p) {
     }
     const rows = (await MEMBER_FILES.get(key)) || [];
     const counts = new Map();
+    const byTopic = new Map();   // recognized topic label -> this Congress's letters about it (#2398)
+    const all = [];              // every counted letter, with its recognized topics
     const seenKeys = new Set();
     let total = 0;
-    for (const row of rows) {
-      if (row[ci.direction] === 'received') continue;   // a copy on a recipient's page, #352
+    rows.forEach((row, rowIdx) => {
+      if (row[ci.direction] === 'received') return;   // a copy on a recipient's page, #352
       const k = row[ci.key];
-      if (seenKeys.has(k)) continue;
+      if (seenKeys.has(k)) return;
       seenKeys.add(k);
       total += 1;
-      for (const t of String(row[ci.topics] || '').split(/[;,]/).map(s => s.trim()).filter(Boolean)) {
-        if (labels.has(t)) counts.set(t, (counts.get(t) || 0) + 1);
+      const topics = String(row[ci.topics] || '').split(/[;,]/).map(s => s.trim()).filter(Boolean)
+        .filter(t => labels.has(t));
+      const entry = { rowIdx, topics, subject: row[ci.subject] || '', recipient: row[ci.recipient] || '',
+                       date: row[ci.date] || '' };
+      for (const t of topics) {
+        counts.set(t, (counts.get(t) || 0) + 1);
+        if (!byTopic.has(t)) byTopic.set(t, []);
+        byTopic.get(t).push(entry);
       }
-    }
-    perCongress.set(c.number, { total, counts });
+      all.push(entry);
+    });
+    perCongress.set(c.number, { total, counts, byTopic, all, c });
   }));
   const overall = new Map();
   for (const { counts } of perCongress.values()) {
@@ -982,6 +991,15 @@ async function memberTopicTimeline(p) {
   }
   const top = [...overall.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .slice(0, TIMELINE_TOP_N).map(([t]) => t);
+  // "Other topics" (#2398): every letter with no topic that made the cut --
+  // not the chart's own residual total-minus-top-N arithmetic (buildTimelineChart
+  // keeps that for the segment height), but the actual letters behind it, for
+  // the click-to-list feature. The two agree except when a letter carries both
+  // a top-N and a non-top-N topic, where the residual slightly undercounts.
+  const topSet = new Set(top);
+  for (const row of perCongress.values()) {
+    row.other = row.all.filter(entry => !entry.topics.some(t => topSet.has(t)));
+  }
   return { congresses: congresses.map(c => c.number), perCongress, top };
 }
 
@@ -990,7 +1008,11 @@ function ordinalOf(n) {
   return (idx && idx.congress && idx.congress.ordinal) || `${n}th`;
 }
 
-function buildTimelineChart(congresses, perCongress, top) {
+// #2398: a segment is a button, not just a hover target -- select() is
+// called with the rect, the Congress number, the topic label (null for
+// "Other"), and that segment's own letters, and decides what "selected"
+// means (toggle, single-selection, rendering the list below).
+function buildTimelineChart(congresses, perCongress, top, select) {
   const svg = svgEl('svg', { role: 'img' });
   const maxTotal = Math.max(1, ...congresses.map(n => (perCongress.get(n) || {}).total || 0));
   const W = Math.max(420, congresses.length * 64 + 100);
@@ -1014,8 +1036,19 @@ function buildTimelineChart(congresses, perCongress, top) {
     svg.append(t);
   }
 
+  // A segment is reachable by click or by keyboard (Enter/Space, same as a
+  // real button) -- role="img" doesn't get native activation, so both are
+  // wired by hand. tabindex="0" was already there for the hover tooltip.
+  const makeActivatable = (rect, n, topic, letters) => {
+    const activate = () => select(rect, n, topic, letters);
+    rect.addEventListener('click', activate);
+    rect.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+    });
+  };
+
   congresses.forEach((n, i) => {
-    const row = perCongress.get(n) || { total: 0, counts: new Map() };
+    const row = perCongress.get(n) || { total: 0, counts: new Map(), byTopic: new Map(), other: [] };
     const x = padL + i * (bw + gap) + gap / 2;
     let stacked = 0;
     top.forEach((topic, si) => {
@@ -1025,12 +1058,13 @@ function buildTimelineChart(congresses, perCongress, top) {
       const rect = svgEl('rect', {
         class: 'bar-seg', x, y: padT + plotH - (stacked + c / maxTotal) * plotH,
         width: bw, height: Math.max(segH - 2, 0), fill: SERIES_COLORS[si],
-        tabindex: '0', role: 'img',
-        'aria-label': `${topic}, ${ordinalOf(n)} Congress: ${num(c)} letters`,
+        tabindex: '0', role: 'button', 'aria-pressed': 'false',
+        'aria-label': `${topic}, ${ordinalOf(n)} Congress: ${num(c)} letters. Select to list them below.`,
       });
       attachSegTooltip(rect, topic, SERIES_COLORS[si],
         [tooltipRow(SERIES_COLORS[si], topic, num(c)),
           el('div', { class: 'lbl' }, `${ordinalOf(n)} Congress`)]);
+      makeActivatable(rect, n, topic, row.byTopic.get(topic) || []);
       svg.append(rect);
       stacked += c / maxTotal;
     });
@@ -1041,12 +1075,13 @@ function buildTimelineChart(congresses, perCongress, top) {
       const orect = svgEl('rect', {
         class: 'bar-seg', x, y: padT + plotH - (stacked + other / maxTotal) * plotH,
         width: bw, height: Math.max(segH - 2, 0), fill: OTHER_COLOR,
-        tabindex: '0', role: 'img',
-        'aria-label': `Other topics, ${ordinalOf(n)} Congress: ${num(other)} letters`,
+        tabindex: '0', role: 'button', 'aria-pressed': 'false',
+        'aria-label': `Other topics, ${ordinalOf(n)} Congress: ${num(other)} letters. Select to list them below.`,
       });
       attachSegTooltip(orect, 'Other topics', OTHER_COLOR,
         [tooltipRow(OTHER_COLOR, 'Other topics', num(other)),
           el('div', { class: 'lbl' }, `${ordinalOf(n)} Congress`)]);
+      makeActivatable(orect, n, null, row.other || []);
       svg.append(orect);
     }
     const lbl = svgEl('text', { x: x + bw / 2, y: H - padB + 18, 'text-anchor': 'middle', class: 'axis-label' });
@@ -1071,19 +1106,66 @@ function buildTimelineTable(congresses, perCongress, top) {
     })));
 }
 
+// #2398: the letters behind one selected segment, below the chart. The
+// subject opens the letter itself once letterUrl() resolves (same pattern
+// as the search results' row()); until then it opens the member's page.
+function renderSegmentLetters(listBox, p, n, topic, letters, c) {
+  const ord = ordinalOf(n);
+  const noun = letters.length === 1 ? 'letter' : 'letters';
+  const heading = topic
+    ? `${num(letters.length)} ${noun} about ${topic}, ${ord} Congress`
+    : `${num(letters.length)} ${noun} on other topics, ${ord} Congress`;
+  if (!letters.length) {
+    fill(listBox, el('h4', {}, heading), el('p', { class: 'small' }, 'Nothing to list.'));
+    return;
+  }
+  const items = letters.map(entry => {
+    const open = el('a', { href: congressLink(c, `member=${encodeURIComponent(p.id)}`),
+                           target: '_blank', rel: 'noopener' }, entry.subject || 'Open the letter');
+    letterUrl(c, p.id, entry.rowIdx).then(url => {
+      if (url) { open.href = url; open.title = 'Opens the letter on the Wayback Machine'; }
+    });
+    return el('li', {}, open,
+      el('span', { class: 'seg-meta' }, [entry.recipient, entry.date].filter(Boolean).join(' · ')));
+  });
+  fill(listBox, el('h4', {}, heading), el('ul', { class: 'seg-list' }, ...items));
+}
+
 function renderMemberTimeline(p, node) {
   memberTopicTimeline(p).then(({ congresses, perCongress, top }) => {
     if (!congresses.length || !top.length) {
       fill(node, el('p', { class: 'small' }, 'Not enough letters with a recognized topic to chart.'));
       return;
     }
+    const listBox = el('div', { class: 'seg-letters', hidden: true, 'aria-live': 'polite' });
+    let selected = null;
+    const selectSegment = (rect, n, topic, letters) => {
+      if (selected === rect) {
+        rect.classList.remove('is-selected');
+        rect.setAttribute('aria-pressed', 'false');
+        selected = null;
+        listBox.hidden = true;
+        fill(listBox);
+        return;
+      }
+      if (selected) {
+        selected.classList.remove('is-selected');
+        selected.setAttribute('aria-pressed', 'false');
+      }
+      rect.classList.add('is-selected');
+      rect.setAttribute('aria-pressed', 'true');
+      selected = rect;
+      renderSegmentLetters(listBox, p, n, topic, letters, (perCongress.get(n) || {}).c);
+      listBox.hidden = false;
+    };
     const chartWrap = el('div', { class: 'mt-chart-wrap' },
       el('div', { class: 'legend', role: 'list' },
         ...top.map((t, i) => el('span', { class: 'key', role: 'listitem' },
           el('span', { class: 'swatch', style: `background:${SERIES_COLORS[i]}` }), t)),
         el('span', { class: 'key', role: 'listitem' },
           el('span', { class: 'swatch', style: `background:${OTHER_COLOR}` }), 'Other topics')),
-      buildTimelineChart(congresses, perCongress, top));
+      buildTimelineChart(congresses, perCongress, top, selectSegment),
+      listBox);
     const tableWrap = el('div', { class: 'table-wrap', hidden: true },
       buildTimelineTable(congresses, perCongress, top));
     const toggle = el('button', { type: 'button', class: 'view-toggle', 'aria-pressed': 'false' }, 'View as table');

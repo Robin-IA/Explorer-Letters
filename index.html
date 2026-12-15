@@ -211,7 +211,15 @@ body.topics-view .herogrid { grid-template-columns: minmax(0, 1fr); }
 .legend .swatch { width: 1.2rem; height: 1.2rem; border-radius: 2px; flex: none; }
 .bar-seg { cursor: pointer; }
 .bar-seg:hover, .bar-seg:focus-visible { filter: brightness(1.08); outline: none; }
+.bar-seg.is-selected { stroke: var(--ink); stroke-width: 2; }
 .axis-label { font-size: 1.2rem; fill: var(--muted); }
+/* #2398: the letters behind a selected segment, below the chart. */
+.seg-letters { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--hair); }
+.seg-letters h4 { font-size: 1.4rem; color: var(--red-deep); margin: 0 0 .6rem; }
+.seg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; }
+.seg-list li { font-size: 1.3rem; }
+.seg-list a { font-weight: 500; }
+.seg-meta { display: block; color: var(--muted); font-size: 1.2rem; }
 .mt-foot { display: flex; justify-content: flex-end; margin-top: 1rem; }
 .view-toggle { font-size: 1.3rem; color: var(--blue); background: none; border: 1px solid var(--hair); border-radius: 4px; padding: .5rem 1rem; }
 .view-toggle[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue); }
@@ -379,7 +387,7 @@ footer p.updated { margin: 0 0 1em; }
     </section>
   </main>
   <footer><div class="wrap">
-    <p class="updated">Last updated: <time datetime="2026-12-15T12:07-05:00">December 15, 2026, 12:07 PM EST</time>.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-15T17:38-05:00">December 15, 2026, 5:38 PM EST</time>.</p>
     <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
     and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
     Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
@@ -395,6 +403,6 @@ footer p.updated { margin: 0 0 1em; }
   </div>
 </footer>
 </div>
-<script type="module" src="hub.js?v=20261215120756"></script>
+<script type="module" src="hub.js?v=20261215173857"></script>
 </body>
 </html>
