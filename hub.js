@@ -517,6 +517,14 @@ function searching(on) {
   document.body.classList.toggle('searching', Boolean(on));
 }
 
+// The topics page (#2337): the hero's introduction, search box and letter-
+// pages graphic are hidden so the vocabulary tree starts right under the
+// banner photo, instead of far down the page. Keeps the photo and the
+// letters/members/Congresses stats, unlike searching(), which hides those too.
+function topicsView(on) {
+  document.body.classList.toggle('topics-view', Boolean(on));
+}
+
 async function runSearch(query, term, { focus = false } = {}) {
   const run = ++searchRun;
   const needle = term ? '' : (query || '').trim().toLowerCase();
@@ -1270,6 +1278,7 @@ function setNavCurrent(view) {
 function fromUrl() {
   const p = new URLSearchParams(location.search);
   searching(false);
+  topicsView(p.get('view') === 'topics' && !p.get('q') && !p.get('term'));
   setNavCurrent(p.get('view'));
   const q = p.get('q') || '';
   $('#q').value = q;
