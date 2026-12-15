@@ -61,7 +61,8 @@ header.bar nav a:hover { opacity: 1; }
   header.bar a.dl img { height: 2.6rem; }
 }
 
-main { flex: 1; padding: 3.2rem 0 6.4rem; }
+/* main.wrap, not main: .wrap's own padding would win over a plain main (#2138). */
+main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
 h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
 .lede { max-width: 72ch; color: var(--muted); margin-bottom: 1.2rem; }
 .caveat { max-width: 72ch; background: var(--red-tint); border: 1px solid var(--hair); border-left: 4px solid var(--red); border-radius: 4px; padding: 1.2rem 1.6rem; font-size: 1.35rem; color: var(--ink); margin-bottom: 3.2rem; }
@@ -151,7 +152,7 @@ footer p + p { margin-top: 1em; }
       <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
       <span>Internet Archive</span>
     </a>
-    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="./?view=about">About</a></nav>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="resources.html">Resources</a><a href="./?view=about">About</a></nav>
     <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
       <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
     </a>
@@ -199,11 +200,15 @@ footer p + p { margin-top: 1em; }
   <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
   and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
   Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
-  Want more information? <a href="./?view=about">About Letters from Congress</a>.</p>
-  <p>Built from the same letters and topic list as <a href="topics.html">Topics over time</a>. A letter
-  is only counted once, even if it's posted on more than one page. Members and topics with very few
-  letters are left out to keep the graph readable.</p>
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.
+  Teaching with the letters, or studying them? <a href="resources.html">See the resources</a>.</p>
   <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+  <!-- explorer-checks:note -->
+  <p class="explorer-checks-note" style="font-size:clamp(0.8333rem, 0.875em, 1rem);margin:1em 0 0">
+    Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked
+    <time datetime="2026-12-01">December 1, 2026</time> by automated tests and manual review.
+  </p>
+  <!-- /explorer-checks:note -->
 </div></footer>
 </div>
 

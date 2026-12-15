@@ -1090,7 +1090,7 @@ function renderMemberTimeline(p, node) {
   });
 }
 
-function showPerson(id) {
+function showPerson(id, topic) {
   $('#list').hidden = true;   // same as showMembers -- no duplicate Congress grid under a member's page
   const p = everyMember().find(x => x.id === id);
   const out = $('#results');
@@ -1107,8 +1107,10 @@ function showPerson(id) {
       el('p', { class: 'small' }, p.letters
         ? 'Each Congress they served in. Select one to see their letters there.'
         : 'No letters found in any Congress they served in. Select one to see their website as the Wayback Machine archived it then.'),
+      topic ? el('p', { class: 'small' }, `Narrowed to letters about ${topic}; choose a Congress to see them.`) : null,
       el('div', { class: 'chips' }, ...[...p.terms].reverse().map(([c, n]) =>
-        el('a', { href: congressLink(c, `member=${encodeURIComponent(p.id)}`),
+        el('a', { href: congressLink(c, `member=${encodeURIComponent(p.id)}`
+                  + (topic ? `&topic=${encodeURIComponent(topic)}` : '')),
                   title: `${p.name} in the ${(INDEXES.get(c.number).congress || {}).ordinal} Congress` },
           `${(INDEXES.get(c.number).congress || {}).ordinal || c.number} · ${num(n)}`)))),
     p.letters ? el('div', { class: 'member-timeline' },
@@ -1284,7 +1286,7 @@ function fromUrl() {
   }
   if (p.get('view') === 'by-member' && !q) {
     searchRun++;
-    if (p.get('person')) showPerson(p.get('person'));
+    if (p.get('person')) showPerson(p.get('person'), p.get('topic'));
     else showMembers(p.get('find') || '', p.get('sort') || 'name');
     $('#results').scrollIntoView({ block: 'start' });
     return;

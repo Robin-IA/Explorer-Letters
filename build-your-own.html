@@ -53,17 +53,6 @@ main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
 h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
 .lede { max-width: 72ch; color: var(--muted); margin-bottom: 3.2rem; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr)); gap: 2.4rem; }
-.card { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.8rem; display: flex; flex-direction: column; gap: 1.4rem; }
-.card .icon { width: 4.4rem; height: 4.4rem; }
-.card h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); display: flex; align-items: center; gap: 1.2rem; }
-.card p { color: var(--ink); }
-.card .links { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
-.card .links a { text-decoration: underline; }
-.card .links a.go { font-weight: 700; text-decoration: none; border: 1px solid var(--blue); border-radius: 4px; padding: .9rem 1.6rem; }
-.card p.who { color: var(--muted); margin-top: -.8rem; }
-.card .links a.go:hover { background: var(--blue-tint); text-decoration: none; }
-
 .crumb { margin-bottom: .8rem; font-size: 1.4rem; }
 .step { margin-bottom: 4.8rem; }
 .step > h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: 1rem; }
@@ -89,11 +78,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .found .by { display: block; color: var(--muted); font-size: 1.4rem; }
 #wpcode { font-family: ui-monospace, Consolas, monospace; font-size: 1.3rem; margin-bottom: 1.6rem; }
 #frame { width: 100%; height: 60rem; border: 1px solid var(--muted); border-radius: 4px; background: #fff; }
-.step .cards { margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(38rem, 100%), 1fr)); }
-.card h3 { font: 1.9rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); }
-.card a, .step > p a { text-decoration: underline; }
-.card ol, .check { margin: 0; padding-left: 2.2rem; }
-.card li, .check li { margin-bottom: .8rem; }
+.who { color: var(--muted); margin-top: -.8rem; }
+.step ol, .check { margin: 0; padding-left: 2.2rem; }
+.step ol li, .check li { margin-bottom: .8rem; }
+.step ol a, .step > p a { text-decoration: underline; }
 .check { max-width: 80ch; }
 [hidden] { display: none !important; }
 
@@ -165,43 +153,40 @@ footer p + p { margin-top: 1em; }
   </section>
 
   <section class="step" aria-labelledby="s3">
-    <h2 id="s3">3. Put it online</h2>
+    <h2 id="s3">3. Publish on GitHub, free</h2>
+    <p class="who">Recommended if you don&rsquo;t have a website. It isn&rsquo;t required.</p>
     <p>You can keep your page to yourself: the downloaded file opens in any browser, and you can email it.
-      To publish it, choose one of these.</p>
-    <div class="cards">
-      <div class="card">
-        <h3>On a WordPress page</h3>
-        <p class="who">If you already have a WordPress site</p>
-        <ol>
-          <li>Choose <strong>Copy for WordPress</strong> above.</li>
-          <li>In WordPress, add a new page and type your page&rsquo;s name as its title.</li>
-          <li>Choose the <strong>+</strong> button, search for <strong>Custom HTML</strong>, and add that block.</li>
-          <li>Choose <strong>Edit HTML</strong>, paste, then choose <strong>Update</strong>. Older versions let you paste straight into the block.</li>
-          <li>Preview the page, then publish it.</li>
-        </ol>
-        <p>This works on every WordPress plan, the free one included. It gives you the list of letters without the search box,
-          because free plans remove the code a search box needs. For the search box, put your page on GitHub and link to it from WordPress.</p>
-        <p><a href="https://wordpress.com/support/wordpress-editor/blocks/custom-html-block/">WordPress&rsquo;s own guide to the Custom HTML block</a></p>
-      </div>
-      <div class="card">
-        <h3>On GitHub, free</h3>
-        <p class="who">Recommended if you don&rsquo;t have a website. It isn&rsquo;t required.</p>
-        <ol>
-          <li>Choose <strong>Download my page</strong> above. Keep the file name <strong>index.html</strong>.</li>
-          <li>Make a free account at <a href="https://github.com/">github.com</a> and sign in.</li>
-          <li>Create a new repository, which is a folder for your files. Make it public, and turn on <strong>Add README</strong>.</li>
-          <li>Choose <strong>Add file</strong>, then <strong>Upload files</strong>. Add index.html and choose <strong>Commit changes</strong>.</li>
-          <li>Open <strong>Settings</strong>, then <strong>Pages</strong>. Under Source, choose <strong>Deploy from a branch</strong>. Under Branch, choose <strong>main</strong> and save.</li>
-          <li>Wait up to 10 minutes, then go back to <strong>Pages</strong> for your page&rsquo;s address.</li>
-        </ol>
-        <p>Everything in a public repository can be seen by anyone.</p>
-        <p><a href="https://docs.github.com/en/pages/quickstart">GitHub&rsquo;s own guide to GitHub Pages</a></p>
-      </div>
-    </div>
+      This is the one way to get the search box, which WordPress&rsquo;s free plans cannot run.</p>
+    <ol>
+      <li>Choose <strong>Download my page</strong> above. Keep the file name <strong>index.html</strong>.</li>
+      <li>Make a free account at <a href="https://github.com/">github.com</a> and sign in.</li>
+      <li>Create a new repository, which is a folder for your files. Make it public, and turn on <strong>Add README</strong>.</li>
+      <li>Choose <strong>Add file</strong>, then <strong>Upload files</strong>. Add index.html and choose <strong>Commit changes</strong>.</li>
+      <li>Open <strong>Settings</strong>, then <strong>Pages</strong>. Under Source, choose <strong>Deploy from a branch</strong>. Under Branch, choose <strong>main</strong> and save.</li>
+      <li>Wait up to 10 minutes, then go back to <strong>Pages</strong> for your page&rsquo;s address.</li>
+    </ol>
+    <p>Everything in a public repository can be seen by anyone.</p>
+    <p><a href="https://docs.github.com/en/pages/quickstart">GitHub&rsquo;s own guide to GitHub Pages</a></p>
   </section>
 
   <section class="step" aria-labelledby="s4">
-    <h2 id="s4">4. Check it before you share it</h2>
+    <h2 id="s4">4. Publish on WordPress</h2>
+    <p class="who">If you already have a WordPress site</p>
+    <ol>
+      <li>Choose <strong>Copy for WordPress</strong> above.</li>
+      <li>In WordPress, add a new page and type your page&rsquo;s name as its title.</li>
+      <li>Choose the <strong>+</strong> button, search for <strong>Custom HTML</strong>, and add that block. Some editors also list a block called
+        <strong>Code</strong> &mdash; that one only shows your text as a code sample and will not display your page, so add <strong>Custom HTML</strong>, not Code.</li>
+      <li>Choose <strong>Edit HTML</strong> if you see it, paste, then choose <strong>Update</strong>. Older versions let you paste straight into the block.</li>
+      <li>Preview the page, then publish it.</li>
+    </ol>
+    <p>This works on every WordPress plan, the free one included. It gives you the list of letters without the search box,
+      because free plans remove the code a search box needs. For the search box, put your page on GitHub instead and link to it from WordPress.</p>
+    <p><a href="https://wordpress.com/support/wordpress-editor/blocks/custom-html-block/">WordPress&rsquo;s own guide to the Custom HTML block</a></p>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <h2 id="s5">5. Check it before you share it</h2>
     <ul class="check">
       <li><strong>Open some of the letters.</strong> Make sure they are about what you think they are. Titles are short, and a few are only file names.</li>
       <li><strong>Say what is not there.</strong> This collection has only letters that were published on a website and saved. A member with no letters here may still have written some.</li>
@@ -211,11 +196,11 @@ footer p + p { margin-top: 1em; }
     </ul>
   </section>
 
-  <section class="step" aria-labelledby="s5">
-    <h2 id="s5">Go further</h2>
+  <section class="step" aria-labelledby="s6">
+    <h2 id="s6">Go further</h2>
     <p>Want a timeline, a map or your own filters? Download the spreadsheet above and take it to someone who makes websites, or to an AI assistant.
       Tell them your question, what each row is, and what a visitor should be able to do. Build a small version first and check it against the letters.
-      The <a href="resources.html">guide for researchers</a> explains where the dates and topics come from, and how to cite a letter.</p>
+      The <a href="resources.html">guide for research</a> explains where the dates and topics come from, and how to cite a letter.</p>
   </section>
   </main>
 <footer><div class="wrap">
@@ -223,10 +208,17 @@ footer p + p { margin-top: 1em; }
   <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
   and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
   Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
-  Want more information? <a href="./?view=about">About Letters from Congress</a>.</p>
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.
+  Teaching with the letters, or studying them? <a href="resources.html">See the resources</a>.</p>
   <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+  <!-- explorer-checks:note -->
+  <p class="explorer-checks-note" style="font-size:clamp(0.8333rem, 0.875em, 1rem);margin:1em 0 0">
+    Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked
+    <time datetime="2026-12-01">December 1, 2026</time> by automated tests and manual review.
+  </p>
+  <!-- /explorer-checks:note -->
 </div></footer>
 </div>
-<script src="build-your-own.js?v=20261215002730"></script>
+<script src="build-your-own.js?v=20261215015126"></script>
 </body>
 </html>

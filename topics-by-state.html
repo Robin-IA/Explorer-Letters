@@ -29,6 +29,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; font-size: inherit; }
 p { margin: 0; }
 table { border-collapse: collapse; width: 100%; }
 [hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .wrap { max-width: 120rem; margin: 0 auto; padding: 0 2.4rem; }
 .page { min-height: 100vh; display: flex; flex-direction: column; }
@@ -51,7 +52,8 @@ header.bar nav a:hover { opacity: 1; }
   header.bar a.dl img { height: 2.6rem; }
 }
 
-main { flex: 1; padding: 3.2rem 0 6.4rem; }
+/* main.wrap, not main: .wrap's own padding would win over a plain main (#2138). */
+main.wrap { flex: 1; width: 100%; padding: 3.2rem 2.4rem 6.4rem; }
 h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .6rem; }
 .lede { max-width: 72ch; color: var(--muted); margin-bottom: 2.4rem; }
 
@@ -74,6 +76,18 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 .state-shape { fill: var(--hair); stroke: var(--page); stroke-width: 1; cursor: pointer; }
 .state-shape:hover, .state-shape:focus-visible { stroke: var(--focus-stroke, var(--blue-deep)); stroke-width: 2; outline: none; }
 .state-shape.no-data { fill: var(--chart-surface); }
+.state-shape[aria-pressed="true"] { stroke: var(--gold); stroke-width: 3.5; }
+.state-shape[aria-pressed="true"]:focus-visible { stroke: var(--focus-stroke, var(--blue-deep)); }
+
+/* The members behind a state's number, under the map (#1897). */
+.state-detail { background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 2.4rem; margin-top: 2rem; }
+.state-detail h2 { font: 2.1rem/1.3 var(--serif); font-weight: 700; color: var(--red-deep); margin-bottom: .4rem; }
+.state-detail h2:focus { outline: none; }
+.state-detail h2:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.state-detail .sub { color: var(--muted); margin-bottom: 1.6rem; }
+.state-detail .scroll { overflow-x: auto; }
+.more { font-size: 1.3rem; color: var(--blue); background: none; border: 1px solid var(--hair); border-radius: 4px; padding: .7rem 1.2rem; margin-top: 1.6rem; }
+.state-link { color: var(--blue); background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; font-weight: inherit; }
 
 .legend-scale { display: flex; align-items: center; gap: .8rem; justify-content: center; margin-top: 2rem; font-size: 1.25rem; color: var(--muted); }
 .legend-scale .ramp { display: flex; height: 1.2rem; width: 20rem; border-radius: 2px; overflow: hidden; border: 1px solid var(--hair); }
@@ -83,9 +97,9 @@ h1.title { font: 2.8rem/1.2 var(--serif); font-weight: 700; color: var(--red-dee
 #tooltip .val { font-weight: 700; font-size: 1.5rem; }
 #tooltip .lbl { color: #d9d4d2; }
 
-.table-wrap table { font-size: 1.3rem; }
-.table-wrap th, .table-wrap td { padding: .6rem .8rem; border-bottom: 1px solid var(--hair); text-align: right; }
-.table-wrap th:first-child, .table-wrap td:first-child { text-align: left; }
+.table-wrap table, .state-detail table { font-size: 1.3rem; }
+.table-wrap th, .table-wrap td, .state-detail th, .state-detail td { padding: .6rem .8rem; border-bottom: 1px solid var(--hair); text-align: right; }
+.table-wrap th:first-child, .state-detail th:first-child { text-align: left; }
 
 footer { background: var(--red-deep); color: #f3e6e8; font-size: 1.3rem; padding: 2.4rem 0 3rem; }
 footer a { color: #fff; text-decoration: underline; }
@@ -100,7 +114,7 @@ footer p + p { margin-top: 1em; }
       <svg width="28" height="28" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="26" width="26" height="2.5" fill="#fff"/><rect x="2" y="4.5" width="26" height="2.5" fill="#fff"/><path d="M15 1 3 4.5h24z" fill="#fff"/><rect x="5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="10.75" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="16.5" y="8.5" width="2.75" height="16" fill="#fff"/><rect x="22.25" y="8.5" width="2.75" height="16" fill="#fff"/></svg>
       <span>Internet Archive</span>
     </a>
-    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="./?view=about">About</a></nav>
+    <nav aria-label="Letters from Congress"><a href="./">Home</a><a href="./?view=topics">By topic</a><a href="./?view=by-member">By member</a><a href="./#by-congress">By Congress</a><a href="patterns.html">Patterns</a><a href="resources.html">Resources</a><a href="./?view=about">About</a></nav>
     <a class="dl" href="https://archive.org/details/democracys-library" title="Democracy's Library">
       <img src="img/democracys-library-horizontal-white.png" width="170" height="40" alt="Democracy's Library">
     </a>
@@ -109,9 +123,9 @@ footer p + p { margin-top: 1em; }
 <main class="wrap">
   <h1 class="title">Topics by state</h1>
   <p class="lede">A view of which members of Congress have written about a topic sorted by the state they
-    represent. For example, concerns raised by members in a small state that write often about one subject is
-    on even footing with larger states. A letter signed by multiple members are counted under each signer's own
-    state. Choose the topics below to adjust the view.</p>
+    represent. For example, concerns raised by members in a small state that write often about one subject are
+    on even footing with larger states. A letter signed by multiple members is counted under each signer's own
+    state. Choose the topics below to adjust the view, then choose a state to see its members and their letters.</p>
 
   <div class="controls">
     <span><label for="topic-select">Topic</label>
@@ -134,18 +148,22 @@ footer p + p { margin-top: 1em; }
     </div>
   </div>
   <div class="table-wrap" id="table-view" hidden></div>
+  <section class="state-detail" id="state-detail" aria-labelledby="state-detail-h" hidden></section>
 </main>
 <footer><div class="wrap">
   <!-- last-updated -->
   <p><a href="./">Letters from Congress</a> are the letters published on Congress members' websites
   and preserved by the <a href="https://web.archive.org/">Wayback Machine</a>. An experiment from
   Democracy's Library at the Internet Archive; this is not an official U.S. government publication.
-  Want more information? <a href="./?view=about">About Letters from Congress</a>.</p>
-  <p>Built from the same controlled topic list as <a href="topics.html">Topics over time</a>, capped to the
-  30 most common topics (a state's own letters are too small a sample for a long tail to mean much). States
-  are shown in their own shape, on a map, so a small state is small on screen even though its value is on even
-  footing with every other state's; the "View as table" toggle above lists every state at the same size.</p>
+  Want more information? <a href="./?view=about">About Letters from Congress</a>.
+  Teaching with the letters, or studying them? <a href="resources.html">See the resources</a>.</p>
   <p>Feedback? <a href="mailto:info@archive.org?subject=Democracy%27s%20Library%20Explorer">Email us</a>, or <a href="https://github.com/Robin-IA/Congressional-Letters-Dev/blob/harvest-member-letters/CONTRIBUTING.md">suggest a correction</a>.</p>
+  <!-- explorer-checks:note -->
+  <p class="explorer-checks-note" style="font-size:clamp(0.8333rem, 0.875em, 1rem);margin:1em 0 0">
+    Meets WCAG 2.2 Level AA accessibility (and WCAG 2.1 AA and 2.0 AA), checked
+    <time datetime="2026-12-01">December 1, 2026</time> by automated tests and manual review.
+  </p>
+  <!-- /explorer-checks:note -->
 </div></footer>
 </div>
 
@@ -190,6 +208,11 @@ footer p + p { margin-top: 1em; }
   var tableWrap = document.getElementById("table-view");
   var toggle = document.getElementById("view-toggle");
   var DATA = null;
+  var detail = document.getElementById("state-detail");
+  var MEMBERS = null;      // topics-by-state-members.json, fetched when a state is first chosen
+  var picked = null;       // the chosen state's code
+  var showAll = false;
+  var FEW = 20;
 
   fetch("topics-by-state.json").then(function (r) {
     if (!r.ok) throw new Error("http " + r.status);
@@ -211,8 +234,9 @@ footer p + p { margin-top: 1em; }
     mapStatus.textContent = "Could not load this page's data (" + err.message + ").";
   });
 
-  topicSelect.addEventListener("change", render);
-  congressSelect.addEventListener("change", render);
+  function changed() { showAll = false; render(); if (picked) drawState(false); }
+  topicSelect.addEventListener("change", changed);
+  congressSelect.addEventListener("change", changed);
   toggle.addEventListener("click", function () {
     var asTable = toggle.getAttribute("aria-pressed") !== "true";
     toggle.setAttribute("aria-pressed", String(asTable));
@@ -240,6 +264,113 @@ footer p + p { margin-top: 1em; }
         count = (counts[when] && counts[when][topic]) || 0;
       }
       return { state: s, total: total, count: count, share: total ? count / total : 0 };
+    });
+  }
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    [].concat(kids || []).forEach(function (c) { n.append(c); });
+    return n;
+  }
+
+  function loadMembers() {
+    if (!MEMBERS) {
+      MEMBERS = fetch("topics-by-state-members.json", { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      }).then(function (m) {
+        if (JSON.stringify(m.topics) !== JSON.stringify(DATA.topics)) {
+          throw new Error("the page has been updated; please reload it");
+        }
+        return m.members;
+      });
+      MEMBERS.catch(function () { MEMBERS = null; });   // let the next choice try again
+    }
+    return MEMBERS;
+  }
+
+  // One row per person for the chosen state, topic and period, most letters first.
+  function peopleFor(members, code, topic, when) {
+    var at = DATA.topics.indexOf(topic), byId = {};
+    var congs = members[code] || {};
+    Object.keys(congs).sort(function (a, b) { return a - b; }).forEach(function (n) {
+      if (when !== "all" && n !== when) return;
+      congs[n].forEach(function (m) {
+        if (!m[3][at]) return;
+        var p = byId[m[0]] || (byId[m[0]] = { id: m[0], count: 0 });
+        p.name = m[1];            // the newest Congress's spelling
+        p.count += m[3][at];
+      });
+    });
+    return Object.keys(byId).map(function (id) { return byId[id]; })
+      .sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+  }
+
+  // A member's page: in the chosen Congress's explorer, or across all of
+  // them on the home page. The explorers sit beside the home page. Carries
+  // the topic along (#2271), so the member's page opens already narrowed to
+  // the letters that put them in this state's count.
+  function memberHref(id, when, topic) {
+    var t = "&topic=" + encodeURIComponent(topic);
+    return when === "all"
+      ? "./?view=by-member&person=" + encodeURIComponent(id) + t
+      : "../Explorer-Congressional-Letters-" + when + "/?member=" + encodeURIComponent(id) + t;
+  }
+
+  function pick(code) {
+    picked = code;
+    showAll = false;
+    hideTooltip();
+    grid.querySelectorAll(".state-shape").forEach(function (p) {
+      p.setAttribute("aria-pressed", String(p.getAttribute("data-state") === code));
+    });
+    drawState(true);
+  }
+
+  function drawState(moveFocus) {
+    var code = picked, topic = topicSelect.value, when = congressSelect.value;
+    var v = stateValues(topic, when).filter(function (s) { return s.state.code === code; })[0];
+    var period = when === "all" ? "all Congresses" : ordinal(Number(when)) + " Congress";
+    var head = el("h2", { id: "state-detail-h", tabindex: "-1" }, v.state.name + ": " + topic);
+    var sub = el("p", { "class": "sub" }, v.count
+      ? num(v.count) + " of " + num(v.total) + " letters from " + v.state.name + "’s members ("
+        + (100 * v.share).toFixed(1) + "%), " + period + "."
+      : "No letters about this topic from " + v.state.name + "’s members, " + period + ".");
+    detail.replaceChildren(head, sub);
+    detail.hidden = false;
+    if (moveFocus) { head.focus({ preventScroll: true }); detail.scrollIntoView({ block: "nearest" }); }
+    if (!v.count) return;
+
+    loadMembers().then(function (members) {
+      // Another choice was made while this one was loading.
+      if (code !== picked || topic !== topicSelect.value || when !== congressSelect.value) return;
+      var people = peopleFor(members, code, topic, when);
+      var list = showAll ? people : people.slice(0, FEW);
+      var body = el("tbody", {}, list.map(function (p) {
+        return el("tr", {}, [
+          el("th", { scope: "row" }, el("a", { href: memberHref(p.id, when, topic) }, p.name)),
+          el("td", {}, num(p.count))]);
+      }));
+      // The heading stays in place: moving it would drop the focus it holds.
+      while (sub.nextSibling) sub.nextSibling.remove();
+      detail.append(el("div", { "class": "scroll" }, el("table", {}, [
+        el("caption", { "class": "sr" }, "Members from " + v.state.name + " with letters about " + topic + ", " + period),
+        el("thead", {}, el("tr", {}, [
+          el("th", { scope: "col" }, "Member"), el("th", { scope: "col" }, "Letters about " + topic)])),
+        body])));
+      if (people.length > list.length) {
+        var more = el("button", { type: "button", "class": "more" }, "Show all " + num(people.length) + " members");
+        more.addEventListener("click", function () {
+          showAll = true;
+          drawState(false);
+          document.getElementById("state-detail-h").focus({ preventScroll: true });
+        });
+        detail.append(more);
+      }
+      if (moveFocus) detail.scrollIntoView({ block: "nearest" });
+    }).catch(function (err) {
+      if (code === picked) detail.append(el("p", { role: "alert" }, "Could not load the members (" + err.message + ")."));
     });
   }
 
@@ -299,6 +430,7 @@ footer p + p { margin-top: 1em; }
       path.setAttribute("tabindex", "0");
       path.setAttribute("role", "button");
       path.setAttribute("data-state", v.state.code);
+      path.setAttribute("aria-pressed", String(v.state.code === picked));
       var pct = v.total ? (100 * v.share).toFixed(1) + "%" : "no letters recorded";
       path.setAttribute("aria-label", v.state.name + ": " + pct
         + (v.total ? " of " + num(v.total) + " letters are about " + topic + " (" + num(v.count) + ")" : ""));
@@ -319,13 +451,18 @@ footer p + p { margin-top: 1em; }
       path.addEventListener("focus", show);
       path.addEventListener("pointerleave", hideTooltip);
       path.addEventListener("blur", hideTooltip);
-      path.addEventListener("click", show);   // touch: no hover/focus event precedes a tap
+      path.addEventListener("click", function () { pick(v.state.code); });
+      path.addEventListener("keydown", function (evt) {   // a <path> has no click of its own
+        if (evt.key !== "Enter" && evt.key !== " ") return;
+        evt.preventDefault();
+        pick(v.state.code);
+      });
       grid.appendChild(path);
     });
 
     var withData = values.filter(function (v) { return v.total; }).length;
     mapStatus.textContent = topic + ", " + (when === "all" ? "all Congresses" : ordinal(Number(when)) + " Congress")
-      + " — " + withData + " of " + values.length + " states have letters recorded for this period.";
+      + " — " + withData + " of " + values.length + " places (50 states and DC) have letters recorded for this period.";
 
     ramp.innerHTML = "";
     for (var i = 0; i < 8; i++) {
@@ -356,7 +493,10 @@ footer p + p { margin-top: 1em; }
     var tbody = document.createElement("tbody");
     sorted.forEach(function (v) {
       var tr = document.createElement("tr");
-      var th = document.createElement("th"); th.scope = "row"; th.textContent = v.state.name; tr.appendChild(th);
+      var th = document.createElement("th"); th.scope = "row";
+      var open = el("button", { type: "button", "class": "state-link" }, v.state.name);
+      open.addEventListener("click", function () { pick(v.state.code); });
+      th.appendChild(open); tr.appendChild(th);
       [v.total ? (100 * v.share).toFixed(1) + "%" : "—", num(v.count), num(v.total)].forEach(function (c) {
         var td = document.createElement("td"); td.textContent = c; tr.appendChild(td);
       });
