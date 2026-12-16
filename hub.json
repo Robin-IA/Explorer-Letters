@@ -1,5 +1,5 @@
 {
- "built": "20261215173857",
+ "built": "20261215222632",
  "congresses": [
   {
    "number": 105,
@@ -513,40 +513,40 @@
    "path": "../Explorer-Congressional-Letters-116/",
    "samples": [
     {
-     "thumb": "thumbs/Q57GUV5DDGCZIA7W3EK4SZDFPSP4YOG7.webp",
+     "thumb": "thumbs/ZF73HWDUXVQXMW5VZHZRMV6HQWGFRV4K.webp",
      "member": "Elizabeth Warren",
      "member_id": "W000817",
-     "to": "The President",
-     "subject": "On Repealing the Affordable Care Act and the Opioid Epidemic \u2014 to President Trump, 3 February 2017",
-     "date": "2017-02-03",
-     "url": "https://web.archive.org/web/20200119094217id_/warren.senate.gov/files/documents/2017-2-3_trump_opioid_letter.pdf"
+     "to": "Department of Labor",
+     "subject": "On the Rulemaking to Relax Child Labor Standards in Health Care \u2014 to the Department of Labor, 7 January 2019",
+     "date": "2019-01-07",
+     "url": "https://web.archive.org/web/20190501133105id_/warren.senate.gov/imo/media/doc/2019.01.07%20letter%20to%20oig%20re%20dol%20child%20labor%20nprm.pdf"
     },
     {
-     "thumb": "thumbs/VE3NC4X44MTKH2YZEWW3HSDJMRW67MTL.webp",
-     "member": "Sherrod Brown",
-     "member_id": "B000944",
-     "to": "Harry Reid And Daniel K. Inouye And Max Baucus And Chuck Grassley And Charles B. Rangel",
-     "subject": "On Funding the State Fiscal Stabilization Fund at the House Level in the Recovery Act Conference \u2014 to the conferees on H.R. 1, 10 February 2009",
-     "date": "2009-02-10",
-     "url": "https://web.archive.org/web/20200114122330id_/brown.senate.gov/download/brown-state-fiscal-stabilization-support-letter"
-    },
-    {
-     "thumb": "thumbs/J6RSBWYLXYQM4YZG5XN6Y5SPFHM7LELD.webp",
+     "thumb": "thumbs/O6RBVA3MRYFCPZZQ23IWMLI2TDULYAZU.webp",
      "member": "Marco Rubio",
      "member_id": "R000595",
-     "to": "Office of the US Trade Representative",
-     "subject": "On NAFTA Renegotiation Priorities \u2014 to Ambassador Lighthizer, 1 September 2017",
-     "date": "2017-09-01",
-     "url": "https://web.archive.org/web/20201009084958id_/rubio.senate.gov/public/_cache/files/251ac2cd-ceba-4c2a-9b4f-cd8cc14a88f7/7DA0B95D4E17852066A5243E7BE8E602.17.09.01-rubio-nafta-priorities-letter-to-ustr-lighthizer.pdf"
+     "to": "Governor of Florida",
+     "subject": "On Florida State Agencies During the Federal Government Shutdown \u2014 to Governor DeSantis, 8 January 2019",
+     "date": "2019-01-08",
+     "url": "https://web.archive.org/web/20190319150428id_/rubio.senate.gov/public/_cache/files/fa3f30b2-9c5b-4acc-bfeb-6e6c44b8ae9f/6F3240E1246FCE9A4625FF355032E43B.19.01.08-mr-letter-to-gov-desantis-re-citrus-block-grant.pdf"
     },
     {
-     "thumb": "thumbs/CT5SG7XLTKNMHBWZRMGQWXYJZX7MM4AX.webp",
+     "thumb": "thumbs/SLWVR4K27ILQ5W5NDMBNQACQOPBVBLOE.webp",
      "member": "Michael F. Bennet",
      "member_id": "B001267",
-     "to": "White House Counsel",
-     "subject": "On Filing a Presidential Financial Disclosure \u2014 to White House Counsel McGahn, 3 April 2017",
-     "date": "2017-04-03",
-     "url": "https://web.archive.org/web/20200114050523id_/bennet.senate.gov/public/_cache/files/c/a/ca263882-5762-4381-8376-b7ae0c616287/EE599701454E6E8B7A03C295B6591B2B.343929476-letter-to-president-urging-financial-disclosure.pdf"
+     "to": "The White House",
+     "subject": "On the Government Shutdown's Effect on Wildfire Preparedness \u2014 to President Trump, 14 January 2019",
+     "date": "2019-01-14",
+     "url": "https://web.archive.org/web/20200114050000id_/bennet.senate.gov/public/_cache/files/8/7/876f4002-c757-40b5-8c6b-06385514d0c9/25E7E3378E90A53697F61C0AEB4BFA48.2019-1-11-bennet-merkley-shutdown-fire-letter.pdf"
+    },
+    {
+     "thumb": "thumbs/KOVLAS3KQTINEZDQYSZGFDZ6GNEQRFHG.webp",
+     "member": "Tammy Baldwin",
+     "member_id": "B001230",
+     "to": "Department of the Treasury",
+     "subject": "On the Impact of the Government Shutdown on Taxpayer Services \u2014 to Secretary Mnuchin, 10 January 2019",
+     "date": "2019-01-10",
+     "url": "https://web.archive.org/web/20250204072923id_/baldwin.senate.gov/imo/media/doc/irs%20shutdown%20letter%202019.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-116/data/letters-from-congress-116th.csv",
@@ -651,40 +651,40 @@
    "path": "../Explorer-Congressional-Letters-119/",
    "samples": [
     {
-     "thumb": "thumbs/XCZUBWECJS6BP4ARPC5KNWQIC463SIKK.webp",
+     "thumb": "thumbs/J67XYQAZM5JBGXUMA3RUTHNGDXXXU5AQ.webp",
      "member": "Elizabeth Warren",
      "member_id": "W000817",
-     "to": "Centers for Medicare and Medicaid Services",
-     "subject": "On Medical Device Unique Device Identifiers in Medicare Claims \u2014 to Administrator Tavenner, 22 December 2014",
-     "date": "2014-12-22",
-     "url": "https://web.archive.org/web/20260719120500id_/warren.senate.gov/wp-content/uploads/media/doc/lettertotavennerreudi.pdf"
+     "to": "Department of Defense",
+     "subject": "On Concerns About the Nomination of Pete Hegseth to Be Secretary of Defense \u2014 to Mr. Hegseth, 6 January 2025",
+     "date": "2025-01-06",
+     "url": "https://web.archive.org/web/20250108025030id_/warren.senate.gov/imo/media/doc/letter_to_mrpetehegseth.pdf"
     },
     {
-     "thumb": "thumbs/U3JDZEVVOTWX7CK6BQVRDEGWTFCAETWK.webp",
-     "member": "Michael F. Bennet",
-     "member_id": "B001267",
-     "to": "Fish and Wildlife Service, Bureau of Land Management, Forest Service, National Park Service and Bureau of Reclamation",
-     "subject": "On a Proposed San Luis Valley Water Transfer \u2014 Bennet, Udall, Tipton, and Gardner to Federal Land Agencies and Rio Grande Water Conservation District to Bennet, 10 September 2014",
-     "date": "2014-09-10",
-     "url": "https://web.archive.org/web/20250219142548id_/bennet.senate.gov/wp-content/uploads/2024/08/cache-files-e-5-e5a01c7b-8406-4812-ad2f-b8f99393dde7-4dba82b331a332daeacb17709a6b08d7-san-luis-valley-water-delegation-letter.pdf"
+     "thumb": "thumbs/XKKDHRNQECGOUASNGDPBUS5NFKYCRKFA.webp",
+     "member": "Julia Brownley",
+     "member_id": "B001285",
+     "to": "Office of Management and Budget and National Economic Council",
+     "subject": "On Funding Paused by the January 20 Executive Order \u2014 to Acting Director Vaeth and Director Hassett, 27 January 2025",
+     "date": "2025-01-27",
+     "url": "https://web.archive.org/web/20250729010306id_/juliabrownley.house.gov/wp-content/uploads/2025/05/hoyer-eo-projects-letter-to-omb-nec-signed-ii-1.27.2558491-1-1.pdf"
     },
     {
-     "thumb": "thumbs/IFPOSEIK7HER3F2K6KLJPFUOBGJXDMTN.webp",
-     "member": "Russ Fulcher",
-     "member_id": "F000469",
+     "thumb": "thumbs/POG3MEKFFHS4RX7XPEC2QIM74FLCBKTD.webp",
+     "member": "Adam B. Schiff",
+     "member_id": "S001150",
      "to": "The President",
-     "subject": "On Appropriations Language Protecting Taxpayer Funds from Abortion \u2014 to President Trump, 15 January 2019",
-     "date": "2019-01-15",
-     "url": "https://web.archive.org/web/20250702035611id_/fulcher.house.gov/_cache/files/9/7/97b62df7-88f1-44f9-bdd0-2865d5661ecd/d966b9b0ca1eb70482f77db61688169a93eeda4968a7f44bee938b813366f9c1.letter-potus-prolife.pdf"
+     "subject": "On Inviting the President-Elect to Tour the Los Angeles Wildfire Damage \u2014 to President-Elect Trump, 13 January 2025",
+     "date": "2025-01-13",
+     "url": "https://web.archive.org/web/20250124173311id_/schiff.senate.gov/wp-content/uploads/2025/01/1-13-25-ca-member-letter-invite-donald-trump-to-visit-la-fires-1.pdf"
     },
     {
-     "thumb": "thumbs/CHNN2UZYZ6UD43TY2RVWD4ZPFKUD2ZNB.webp",
-     "member": "Tammy Baldwin",
-     "member_id": "B001230",
-     "to": "Department of Health and Human Services",
-     "subject": "On Ending the Lifetime Ban on Blood Donations by Gay Men \u2014 to Secretary Sebelius, 6 May 2010",
-     "date": "2010-05-06",
-     "url": "https://web.archive.org/web/20250206030515id_/baldwin.senate.gov/imo/media/doc/6.6.10%20bicameral%20blood%20ban%20letter%20final.pdf"
+     "thumb": "thumbs/NBTZAL3BNF56TA62DJSOLP3OQJFQJGYX.webp",
+     "member": "Edward J. Markey",
+     "member_id": "M000133",
+     "to": "The President",
+     "subject": "On Extending the TikTok Divestiture Deadline \u2014 to President Biden, 16 January 2025",
+     "date": "2025-01-16",
+     "url": "https://web.archive.org/web/20250116230018id_/markey.senate.gov/imo/media/doc/letter_to_biden_on_tiktok_sale_deadline.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-119/data/letters-from-congress-119th.csv",
