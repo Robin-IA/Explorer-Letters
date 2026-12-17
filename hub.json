@@ -1,5 +1,5 @@
 {
- "built": "20261216190103",
+ "built": "20261217143932",
  "congresses": [
   {
    "number": 105,
@@ -301,6 +301,15 @@
      "url": "https://web.archive.org/web/20100105232457id_/mccaskill.senate.gov/files/documents/pdf/gatesletter.pdf"
     },
     {
+     "thumb": "thumbs/HJXLTIHEZFGPIBAZTN5T55TJBEAG37N7.webp",
+     "member": "Darrell Issa",
+     "member_id": "I000056",
+     "to": "Barack Obama",
+     "subject": "On Reviewing Sergeant Rafael Peralta's Case for the Medal of Honor \u2014 to President Obama, 23 January 2009",
+     "date": "2009-01-23",
+     "url": "https://web.archive.org/web/20101202055825id_/issa.house.gov/images/stories/sgt.peralta_letter.pdf"
+    },
+    {
      "thumb": "thumbs/OHS2EGVCJKMFBGIGI4BRPZKTPWGPS33Z.webp",
      "member": "Henry A. Waxman",
      "member_id": "W000215",
@@ -308,15 +317,6 @@
      "subject": "On Letting Local Educational Agencies Decide How to Spend California's State Fiscal Stabilization Funds \u2014 to Governor Schwarzenegger, Secretary Thomas and Superintendent O'Connell, 17 March 2009",
      "date": "2009-03-17",
      "url": "https://web.archive.org/web/20090430023845id_/waxman.house.gov/uploadedfiles/delegation_letter_arra_ed_funds.pdf"
-    },
-    {
-     "thumb": "thumbs/BY2BUOBY7X5PW57B3BRSDNSJZ53PDDIZ.webp",
-     "member": "Fortney Pete Stark",
-     "member_id": "S000810",
-     "to": "The President",
-     "subject": "On the Humanitarian Crisis in the Gaza Strip \u2014 to President Bush, 9 January 2009",
-     "date": "2009-01-09",
-     "url": "https://web.archive.org/web/20090115180141id_/house.gov/stark/news/111th/letters/gazaletter.pdf"
     }
    ],
    "download": "../Explorer-Congressional-Letters-111/data/letters-from-congress-111th.csv",
@@ -329,15 +329,6 @@
    "path": "../Explorer-Congressional-Letters-112/",
    "samples": [
     {
-     "thumb": "thumbs/ESK55GRVV4EDWOK74JBB2PYZEEDJNSD5.webp",
-     "member": "Fortney Pete Stark",
-     "member_id": "S000810",
-     "to": "The President, Office of Management and Budget, Paul D. Ryan and Chris Van Hollen",
-     "subject": "On Protecting Children from Poverty in Deficit Reduction \u2014 to President Obama, Director Lew, Chairman Ryan and Ranking Member Van Hollen, 7 January 2011",
-     "date": "2011-01-07",
-     "url": "https://web.archive.org/web/20110116065753id_/stark.house.gov/images/stories/112/letters/20110107childpoverty.pdf"
-    },
-    {
      "thumb": "thumbs/KCG43JOY3LUNZMC4YHHPCRQZY77EKFFM.webp",
      "member": "Claire McCaskill",
      "member_id": "M001170",
@@ -345,6 +336,15 @@
      "subject": "On the Bannister Federal Complex TCE Investigation \u2014 Missouri DNR to Mr. Hartshorn, 7 January 2005",
      "date": "2005-01-07",
      "url": "https://web.archive.org/web/20110304225105id_/mccaskill.senate.gov/files/soco/public_docs/lettersfrommdnr(jan.2005&jan.2010).pdf"
+    },
+    {
+     "thumb": "thumbs/ESK55GRVV4EDWOK74JBB2PYZEEDJNSD5.webp",
+     "member": "Fortney Pete Stark",
+     "member_id": "S000810",
+     "to": "The President, Office of Management and Budget, Paul D. Ryan and Chris Van Hollen",
+     "subject": "On Protecting Children from Poverty in Deficit Reduction \u2014 to President Obama, Director Lew, Chairman Ryan and Ranking Member Van Hollen, 7 January 2011",
+     "date": "2011-01-07",
+     "url": "https://web.archive.org/web/20110116065753id_/stark.house.gov/images/stories/112/letters/20110107childpoverty.pdf"
     },
     {
      "thumb": "thumbs/JK7RJZKNGJP4WMH3R3Q6FJOQEUSDLDWT.webp",
